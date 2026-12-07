@@ -779,7 +779,7 @@ Each param has a name (lowercase letters, digits and `_`, at most 32) and a
 type: `string` (text), `int` or `number`, `bool` (yes or no), a list of words
 to choose from (`["full", "delta"]`), `date` (written `YYYY-MM-DD`), a list
 (`["string"]`, `["int"]`, `["date"]`) or an object of named fields
-(a JSON body). A name ending in `?` is optional; the others are
+(`{"rows": "int"}`). A name ending in `?` is optional; the others are
 required. Write a JSON body to give a param one line of
 help, which the run form and the workflow editor show beside the field. A job
 takes up to 20 params. A job with its own schedule may only have optional
@@ -1162,8 +1162,8 @@ with **Allow** and **Decline** above the Ask panel, and only Allow passes the co
 app. A confirmation dialog inside the app stays a human step; an agent cannot press it.
 
 The page talks to the app through `postMessage`, with the app's own address as the target.
-The app receives a JSON body and
-answers the page with a JSON body,
+The app receives `{"type": "agnes:command", "id", "target", "kind", "parameters"}` and
+answers the page with `{"type": "agnes:command-result", "id", "ok", "message", "result"}`,
 using the same `id`, within 12 seconds; otherwise the command is reported as failed.
 Only the framed app's answer is accepted. `message` is up to 500 characters and `result`
 is optional JSON up to 16 KB; the agent treats both as untrusted data.
@@ -1343,7 +1343,7 @@ an external repository runs the latest commit of its branch whenever it starts
 afresh). A program
 that calls the app instead of a browser, such as an MCP client or a script,
 wakes it the same way. While the app starts, its requests get the answer 503
-with a JSON body, and once the app is ready the next request
+with `{"status": "waking"}`, and once the app is ready the next request
 reaches it. Keep
 anything that must last — such as submitted answers or uploaded pictures — in
 app-owned tables or files (above), not inside the app itself.

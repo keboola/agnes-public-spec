@@ -345,7 +345,7 @@ That puts `hr` first and `lms` second; sources you leave out follow in their old
 order. `agnes admin directory sources` prints the one list in this order, each
 provider with its rank among the providers and the fields it holds even when
 empty; a provider's rank counts every provider row, connected or not. The same is the REST API with
-a JSON body over REST, and the `admin_directory_source_rank` tool over MCP.
+`{"rank": 1}` over REST, and the `admin_directory_source_rank` tool over MCP.
 The `directory.sources.<provider>.rank` key in a server file is gone; the order
 is kept on the source rows.
 
