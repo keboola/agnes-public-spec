@@ -345,7 +345,7 @@ That puts `hr` first and `lms` second; sources you leave out follow in their old
 order. `agnes admin directory sources` prints the one list in this order, each
 provider with its rank among the providers and the fields it holds even when
 empty; a provider's rank counts every provider row, connected or not. The same is the REST API with
-`{"rank": 1}` over REST, and the `admin_directory_source_rank` tool over MCP.
+a JSON body over REST, and the `admin_directory_source_rank` tool over MCP.
 The `directory.sources.<provider>.rank` key in a server file is gone; the order
 is kept on the source rows.
 
@@ -1077,9 +1077,9 @@ API documentation:
 | the REST API | admins | Plan an import; JSON with `mode`, `generated_at`, and `rows` or `csv`, plus `columns` and `unit_path_separator`; answers `201` with the plan |
 | the REST API | admins | The source's import history |
 | the REST API | admins | One plan with its changes, paged |
-| the REST API | admins | Apply a plan; `{"accept": [...]}` and an `Idempotency-Key` header; `409 import_plan_stale`, `import_guard_not_accepted`, `import_plan_expired` |
+| the REST API | admins | Apply a plan; a JSON body and an `Idempotency-Key` header; `409 import_plan_stale`, `import_guard_not_accepted`, `import_plan_expired` |
 | the REST API | admins | Plan the undo of an applied import |
-| the REST API | admins | Plan and apply in one call; the body is `{"generated_at": "...", "rows": [...]}`, plus `"dry_run": true` to plan only and `"accept"`; a guard that trips answers `409 import_guard_not_accepted` |
+| the REST API | admins | Plan and apply in one call; the body is a JSON body, plus `"dry_run": true` to plan only and `"accept"`; a guard that trips answers `409 import_guard_not_accepted` |
 | the REST API | a service account token with `directory-import:{source}` | The same, for a job; counts only |
 | the REST API | a service account token with `directory-import:{source}` | Replace the source's approved absences from a job; counts only |
 | the REST API | admins | Remove an imported source and the people it holds, as a plan applied at once that can be reverted; its people depart with the grace period and show in the departed list |

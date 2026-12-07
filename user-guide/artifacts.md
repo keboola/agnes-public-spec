@@ -1979,10 +1979,10 @@ notification when a query your reports use is certified again: who certified it,
 what changed and which of your reports use it. You do not have to do anything.
 
 A date parameter can move with the day instead of staying on the publish day.
-Write it as `"today"`, `{"days_ago": N}`, `{"months_ago": N}` (the first day of
-the month N months ago, `0` is this month), `{"month_end_ago": N}` (the last day
-of that month, `1` is the end of last month) or `{"year_start": N}` (1 January N
-years ago). A negative N looks forward: `{"months_ago": -1}` is the first day of
+Write it as `"today"`, a JSON body, a JSON body (the first day of
+the month N months ago, `0` is this month), a JSON body (the last day
+of that month, `1` is the end of last month) or a JSON body (1 January N
+years ago). A negative N looks forward: a JSON body is the first day of
 next month. Dates are counted in UTC and worked out again at every refresh, so a
 "current pipeline" with `"as_of": "today"` or "the last 12 closed months" with
 `"date_from": {"months_ago": 12}, "date_to": {"months_ago": 0}` stays current

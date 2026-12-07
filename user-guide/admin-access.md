@@ -339,8 +339,7 @@ ID or an email), attach an access policy to the table.
     `x-agnes-signature` header is `sha256=` and the hex HMAC-SHA256 of the raw
     body with the secret you store with `agnes admin access-requests
     webhook-secret-set` (or the REST API; it
-    is never shown again). Answer 2xx with `{"request_id": "...", "status_url":
-    "https://..."}`; the reader sees the id and, if it is https, the link. Any
+    is never shown again). Answer 2xx with a JSON body; the reader sees the id and, if it is https, the link. Any
     other answer, a refused address or a timeout shows the reader an error and
     lets them try again.
   - One open request per reader, package and table; a declined request does not
@@ -348,8 +347,7 @@ ID or an email), attach an access policy to the table.
     files a request from a signed-in browser session, a CLI login token or a
     personal token.
 - **Reporting a decision.** the REST API
-  with `{"request_id": "<the id you answered>", "decision": "approved" |
-  "declined", "note": "..."}` closes the request. A declined request shows to the
+  with a JSON body closes the request. A declined request shows to the
   reader as **Declined** with the note (plain text, up to 500 characters). It
   never grants access: add the person to a group yourself, and the request
   clears on their next visit. Call it with an admin token, or give a service

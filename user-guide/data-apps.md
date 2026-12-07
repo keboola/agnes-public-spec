@@ -779,8 +779,8 @@ Each param has a name (lowercase letters, digits and `_`, at most 32) and a
 type: `string` (text), `int` or `number`, `bool` (yes or no), a list of words
 to choose from (`["full", "delta"]`), `date` (written `YYYY-MM-DD`), a list
 (`["string"]`, `["int"]`, `["date"]`) or an object of named fields
-(`{"rows": "int"}`). A name ending in `?` is optional; the others are
-required. Write `{"type": ..., "help": "..."}` to give a param one line of
+(a JSON body). A name ending in `?` is optional; the others are
+required. Write a JSON body to give a param one line of
 help, which the run form and the workflow editor show beside the field. A job
 takes up to 20 params. A job with its own schedule may only have optional
 params, because a scheduled run passes none.
@@ -1046,7 +1046,7 @@ comes back as untrusted data with the app's status code. Only the agents you
 allowed (**Limit to these agents**) can call it.
 
 A parameter may list its allowed values in `oneOf` (or `enum`), for example
-`{"name": "status", "type": "string", "oneOf": ["open", "paid"]}`. Agnes refuses any other
+a JSON body. Agnes refuses any other
 value at call time with `422 invalid_parameter` (naming the `parameter` and what is
 `expected`), the same way through the REST API, the CLI and the tools, so the app only
 sees values it declared. This applies to the parameters of views, actions and UI targets.
@@ -1063,7 +1063,7 @@ let an agent read data that is not registered in Agnes and is never copied into 
 example rows your app reads live from another system. Declare a `GET` action, check the
 caller's rights in your app from the signed `X-Agnes-Viewer` identity (a refusal, such as
 `403`, comes back to the agent as the app's status code), and answer with JSON rows (a list
-of objects, or `{"rows": [...]}`). Agnes then adds a `table` (`columns`, `rows`, `row_count`,
+of objects, or a JSON body). Agnes then adds a `table` (`columns`, `rows`, `row_count`,
 `truncated`) next to the raw `body`. Nothing is stored in Agnes; the answer is limited to
 64 KB, so aggregate in the app or let the action take paging parameters (an offset and a limit)
 that the agent sets, and keep every page under 64 KB. When the agent reads in a chat, the answer it received is part of that chat's history, like any other message in it.
@@ -1162,8 +1162,8 @@ with **Allow** and **Decline** above the Ask panel, and only Allow passes the co
 app. A confirmation dialog inside the app stays a human step; an agent cannot press it.
 
 The page talks to the app through `postMessage`, with the app's own address as the target.
-The app receives `{"type": "agnes:command", "id", "target", "kind", "parameters"}` and
-answers the page with `{"type": "agnes:command-result", "id", "ok", "message", "result"}`,
+The app receives a JSON body and
+answers the page with a JSON body,
 using the same `id`, within 12 seconds; otherwise the command is reported as failed.
 Only the framed app's answer is accepted. `message` is up to 500 characters and `result`
 is optional JSON up to 16 KB; the agent treats both as untrusted data.
@@ -1343,7 +1343,7 @@ an external repository runs the latest commit of its branch whenever it starts
 afresh). A program
 that calls the app instead of a browser, such as an MCP client or a script,
 wakes it the same way. While the app starts, its requests get the answer 503
-with `{"status": "waking"}`, and once the app is ready the next request
+with a JSON body, and once the app is ready the next request
 reaches it. Keep
 anything that must last — such as submitted answers or uploaded pictures — in
 app-owned tables or files (above), not inside the app itself.

@@ -2270,7 +2270,7 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   conversation also records Agnes's own errors found in it (Failure
   Signatures), with no AI call. Conversations analysed before that was recorded
   get theirs when you start the backfill by hand: the REST API with
-  `{"kind": "session-failure-signatures-backfill"}` (add
+  a JSON body (add
   `"payload": {"limit": 5000}` to take more than 1,000 conversations a run).
   Each run continues where the last one stopped and reports how many
   conversations it checked, how many had moved on since they were analysed, and
