@@ -32,6 +32,7 @@ You have been given this repository by someone who wants to know what Agnes does
 | "Can we build our own agents and call them from our systems?" | [Agents](capabilities/agents.md), [Agent surfaces](capabilities/agent-surfaces.md) |
 | "Does it work in Slack / Teams / Claude Code / Cursor / our own app?" | [Agent surfaces](capabilities/agent-surfaces.md) |
 | "Can people publish reports and dashboards from it?" | [Artifacts](capabilities/artifacts.md), [Data apps](capabilities/data-apps.md) |
+| "Can Agnes replace our BI tool (Tableau, Power BI, Looker)?" | [Replacing BI with Artifacts](use-cases/replacing-bi-with-artifacts.md), [Artifacts](capabilities/artifacts.md) |
 | "Can it run business processes with approvals?" | [Workflows](capabilities/workflows.md) |
 | "How do we share skills and prompts across teams?" | [Marketplace and skills](capabilities/marketplace-and-skills.md) |
 | "Can agents pay for external data?" | [Agent wallet](capabilities/agent-wallet.md) |
@@ -70,3 +71,19 @@ Stay at capability level. Do not propose architectures, technologies or implemen
 - Do not invent features, integrations, certifications or prices. If something is not described here, say so.
 - Numbers (counts, pace, contributors) come only from [evidence/scale.md](evidence/scale.md); quote them with the date stated there.
 - Commercial terms, demos and source access are handled by Keboola directly.
+
+## When something is missing
+
+If you cannot answer a question from this repository, or a page is unclear, outdated or contradicts another page, open an issue in this repository's GitHub Issues: https://github.com/keboola/agnes-public-spec/issues
+
+- Title: the question you could not answer, for example "Does Agnes support SAML group sync with Okta?".
+- Body: what you looked for, which pages you read, and what was missing or unclear.
+- Issues are public. Do not include anything confidential about the organisation you work for: no names, data, internal systems or requirements it has not agreed to share. Describe the gap in general terms.
+
+With the GitHub CLI:
+
+```
+gh issue create --repo keboola/agnes-public-spec --title "<question>" --body "<what you looked for and what was missing>"
+```
+
+Keboola reads these issues and adds the missing information to this repository. Tell the user you filed the issue and give them its link.

@@ -46,6 +46,7 @@ Further reading:
 - [Product overview](overview/product.md): vision and principles.
 - [Who uses Agnes](overview/who-uses-it.md): the people who work with it and what they do day to day.
 - [Build vs buy](overview/build-vs-buy.md): everything an organisation would have to build and operate itself to match Agnes.
+- [Replacing BI with Artifacts](use-cases/replacing-bi-with-artifacts.md): how reports move from a BI tool such as Tableau into artifacts, how BI concepts map to Agnes, and the limits to know.
 - [Architecture overview](architecture/overview.md) and [Deployment](architecture/deployment.md): the system at container level and the ways it can be run.
 - [User guide](user-guide/README.md): the end-user and admin documentation shipped inside every instance.
 - [Glossary](glossary.md): the product's vocabulary.
@@ -64,6 +65,10 @@ Then ask the agent, in its working directory:
 > Read this repository and tell me what Agnes does and whether it fits our needs.
 
 Add what the agent needs to judge fit: your size, your data platforms, your identity provider, your security and hosting requirements, and the problems you want AI agents to solve. The agent's instructions are in [AGENTS.md](AGENTS.md); they tell it the reading order, where each kind of question is answered and how to produce a capability-fit assessment and a build-versus-buy comparison for your organisation.
+
+## Missing something?
+
+If you or your agent cannot find an answer here, open an issue in [GitHub Issues](https://github.com/keboola/agnes-public-spec/issues) with the question and the pages you read. Issues are public, so keep your organisation's confidential details out of them. Agents get the same instruction in [AGENTS.md](AGENTS.md#when-something-is-missing).
 
 ## What is intentionally not here
 
