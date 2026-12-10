@@ -48,6 +48,7 @@ Further reading:
 - [Build vs buy](overview/build-vs-buy.md): everything an organisation would have to build and operate itself to match Agnes.
 - [Replacing BI with Artifacts](use-cases/replacing-bi-with-artifacts.md): how reports move from a BI tool such as Tableau into artifacts, how BI concepts map to Agnes, and the limits to know.
 - [Architecture overview](architecture/overview.md) and [Deployment](architecture/deployment.md): the system at container level and the ways it can be run.
+- [Running Agnes yourself](architecture/running-agnes.md): what your organisation needs to run it on its own server or Kubernetes cluster, with a checklist, sizes, network and operations.
 - [User guide](user-guide/README.md): the end-user and admin documentation shipped inside every instance.
 - [Glossary](glossary.md): the product's vocabulary.
 - [Scale in numbers](evidence/scale.md) and [Engineering practice](evidence/engineering-practice.md): how large and how mature the product is, and how it is built and shipped.

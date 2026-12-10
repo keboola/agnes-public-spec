@@ -38,7 +38,8 @@ You have been given this repository by someone who wants to know what Agnes does
 | "Can agents pay for external data?" | [Agent wallet](capabilities/agent-wallet.md) |
 | "What does it cost to run, and how do we control model spend?" | [Operations and cost](capabilities/operations-and-cost.md) |
 | "How is it configured and administered?" | [Administration](capabilities/administration.md) |
-| "Can we host it ourselves, on-premises, in our cloud?" | [Deployment](architecture/deployment.md) |
+| "What do we need to run it ourselves?" "Does it run on Kubernetes?" "What leaves our network?" | [Running Agnes yourself](architecture/running-agnes.md) |
+| "Can we host it ourselves, on-premises, in our cloud?" | [Running Agnes yourself](architecture/running-agnes.md), [Deployment](architecture/deployment.md) |
 | "How big and how mature is it? How often does it ship?" | [Scale](evidence/scale.md), [Engineering practice](evidence/engineering-practice.md) |
 | "What would it take to build this ourselves?" | [Build vs buy](overview/build-vs-buy.md) |
 
