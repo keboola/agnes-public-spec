@@ -1,5 +1,7 @@
 # Deployment
 
+This page summarizes the options. For what your organization needs to run Agnes itself, with a checklist, sizes, network and operations, read [Running Agnes yourself](running-agnes.md).
+
 ## Deployment models
 
 Agnes is self-hosted: each organization gets its own instance, and every instance runs the same container image and the same code.
@@ -8,6 +10,7 @@ Agnes is self-hosted: each organization gets its own instance, and every instanc
 |---|---|---|
 | **Managed** | A hosting provider runs the instance for the organization | A dedicated cloud environment per customer, provisioned from versioned infrastructure as code; persistent data with daily snapshots; secrets in a cloud secret manager; uptime checks and alerting; automatic upgrades |
 | **Self-hosted on own infrastructure** | The organization | Docker Compose on any Linux host (own VM, own hypervisor, or any cloud), with a documented on-premise runbook covering host preparation, secrets, bring-up, TLS from the organization's own CA, a verification checklist and the list of outbound connections |
+| **Self-hosted on Kubernetes** (in preview) | The organization | A Helm chart on the organization's own cluster, with its own Postgres and object storage; see [Running Agnes yourself](running-agnes.md) |
 
 **On-prem parity.** The managed and self-hosted paths run identical application code. An on-premise instance needs no account with any cloud provider; cloud services (object storage, a cloud secret manager, managed Postgres, cloud model endpoints) are optional integrations with a self-hosted alternative or a way to run without them.
 
