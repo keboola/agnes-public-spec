@@ -506,6 +506,46 @@ message box without sending it.
 Conversations you had in the app's former Ask panel are under Agnes in
 Agents; an old link to one opens it on the chat page.
 
+## Put an app's pages in the left menu
+
+An app's owner, a collaborator or an admin can put the app's pages in
+everyone's left menu. Open the app's settings and choose **Left menu**, then
+switch on **Show in the left menu**. While it is on, the app hides its own
+list of pages inside Agnes.
+
+- **Pages** is one list of every page the app declares. The switch at the start
+  of a row puts the page in the menu; a page left off is still reachable from
+  links inside the app and from the section's **More pages** row.
+- **Drag** a row to reorder it, and to the right to put it under the page above
+  it, up to three levels. Each row's **⋯** menu does the same from the
+  keyboard (**Move up**, **Move down**, **Nest under**, **Move out of**), and on
+  the drag handle Alt with the arrow keys moves and nests the row.
+- **⋯ › Show to** narrows a page to the owner, admins, collaborators or groups
+  you pick; a narrowed page carries a tag in the list. This only decides who
+  sees the entry in the menu: anyone who can open the app can still open the
+  page from a link. **⋯ › Icon** picks the page's icon in the menu, or
+  keeps the one the app declares. The icons of the Agnes tools (Home, Inbox,
+  Agents, chats and search) are left out, and a page that declares one shows the
+  app icon instead, so a page never looks like one of them;
+  a page with no icon shows a small dot, and its first letter when the menu is
+  collapsed.
+- A section has a name and **Show the section to**. **Add a section** adds
+  another, up to ten. Leave a section's name empty to list its pages in the menu
+  without a heading, outside any section. A section with more than eight pages switched on at
+  its top level gets a warning: nest some or split them.
+- **Preview** shows the menu as Admins, Collaborators or Everyone see it; a page
+  shown only to a group is left out of the Everyone preview.
+- **Where in the menu** is **Below Agnes tools** (the default) or
+  **Top, main navigation**. Only an admin can put an app on top, and one app at
+  a time: its sections then come right after Home and Inbox, and the
+  Agnes tools fold into one group under them, which each person can fold
+  or open in their own menu.
+
+In the menu, each page is a full row with its icon. A page with pages under it
+has an arrow that folds them, and the section's name, beside the app's mark,
+folds the whole section. A section without a name has no heading row. With the menu collapsed to icons, each page shows its
+own icon. Who sees the menu follows who can open the app.
+
 ## Pin an app or a tab
 
 When your admin has turned it on, an app opened inside Agnes can be
@@ -1227,7 +1267,12 @@ with its own token (the a server setting variable, which the running app and eve
 - **`key`** (in the path) is the app's own stable name for the thing, such as a document number.
   Sending the same key again updates the same Inbox item and reopens it if it was closed, so a job
   that runs every hour does not pile up copies.
-- **`to`** is `owner` (the default) or `admins`. `admins` is allowed only for an app an admin owns.
+- **`to`** is `owner` (the default), `admins`, or a list of email addresses, such as
+  `"to": ["dana@example.com", "lee@example.com"]`. `admins` is allowed only for an app an admin owns.
+  A list names up to 50 people, and each one must be someone the app is shared with: its owner, a
+  collaborator, or a person or group it is shared with. If any email is not, nothing is sent and the
+  answer is `422 notification_recipients_not_shared` with the refused emails. Closing the key closes
+  it for everyone it went to, so once one approver decides, the others see it closed too.
 - **`needs_you`**: `true` counts it under **Needs you** on Home, `false` (the default)
   puts it under Updates. Use `true` only for what a person has to act on.
 - **`severity`** is `info` (the default), `warning` or `critical`; `title` is one line up to 200

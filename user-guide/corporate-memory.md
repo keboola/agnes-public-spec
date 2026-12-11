@@ -120,7 +120,7 @@ Agnes may show you a question colleagues asked that nobody has answered yet, whe
 - **Answer** opens a box for your answer. Your answer is checked like any fact you teach Agnes before it reaches anyone else.
 - **Not me** means you won't be asked that question again.
 - You can also ignore it; it goes away when you send your next message.
-- **Don't ask me questions like this** turns these questions off. You can turn them back on in Settings → Memory under **Questions from colleagues**.
+- **Don't ask me questions like this** turns these questions off. You can turn them back on in Settings → Memory under **Questions from colleagues** while Company Memory is on.
 
 You are never asked a question you asked yourself, one outside the memory domains you can read, or one meant for a team you are not in. Questions about a person, pay, HR, health, legal matters or one client's business are never offered. Questions don't appear in agents' conversations, shared or private conversations, or anything run by a schedule or the API.
 

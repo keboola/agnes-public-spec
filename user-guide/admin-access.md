@@ -362,6 +362,46 @@ ID or an email), attach an access policy to the table.
   data_package_access_decision data_package_access_decision`). The right cannot
   be given to Everyone, and the token needs the default scope.
 
+- **Package owners propose access.** An admin can name an **owner group** on a data
+  package (`agnes admin data-package edit <package> --owner-group <group id>`, or
+  `owner_group_id` on the REST API); any group works,
+  including one synced from your identity provider. The owner group is set through
+  the API or the CLI, not in the web UI. Naming an owner group gives it no access to
+  the package: it only lets its members propose who the package is shared with,
+  whether or not they can read it themselves. Sharing the package with the
+  whole workspace is not part of a proposal and stays as it is. A system group
+  (Everyone, Admin, Super Admin) cannot be proposed; the package's grants to
+  system groups are kept in the list it sends as they are. With
+  an instance setting on in Instance settings,
+  its members see **Propose access** on the package page, including on the page
+  that says the package is not shared with them yet, and send the full list
+  of groups the package should be shared with (an empty list proposes removing every
+  group, and one proposal can add up to 500 groups the package is not shared
+  with yet; removals are not limited). Agnes delivers it to the same
+  signed webhook as access requests, as `{"event": "package_access_proposal",
+  "proposal_id", "package_id", "package_slug", "submitted_by", "owner_name",
+  "owner_team", "groups": [{"id", "name", "member_count", "source", "external_id"}],
+  "requested_at"}`; `source` (`okta`, `entra` or `google`) and `external_id` (the
+  provider's group id; a Google group's email address) appear on synced groups
+  only. Answer 2xx with
+  a JSON body; the `request_id` must be
+  unique among proposals, and an answer that repeats one is treated as a failed
+  delivery. A proposal that was not delivered stays waiting, and **Retry** on the package
+  page sends that same proposal again unchanged, with the same `proposal_id`,
+  submitter, groups and delivery id; once it was delivered or decided, Retry
+  sends nothing and shows its current state. Apply the adds and
+  removals yourself with the grants API, then report the result with the decision
+  call above, sending `"event": "package_access_proposal"` with the `request_id`
+  (a request and a proposal can share an id, and without `event` an id that
+  matches both answers `409 ambiguous_request_id`): `approved` closes the proposal
+  as applied. An answer without a usable `request_id` counts as a failed delivery
+  and the proposal waits for a retry. Agnes never
+  applies a proposal. The switch cannot be turned on without
+  an instance setting set to `webhook`, an https webhook URL, the
+  stored secret and a service account holding **Data package access decisions**;
+  turning it off closes every waiting proposal. Deleting the person who sent a
+  proposal keeps it. Postgres app-state only.
+
 A policy protects future reads. It does not recall copies. If a table was
 copied to laptops before you attached a policy, those copies are removed at
 each person's next `agnes pull`. Snapshots and exports already taken stay
@@ -417,6 +457,10 @@ With it on:
   including themselves, but not those of a person who is still active or of a
   protected account. Things owned by a service account or the platform stay manageable
   by every admin.
+- **Artifacts are this way for every admin**, with super admin mode on or off:
+  the admin role does not open another person's artifact, share it or take it
+  over while its owner is active. Sharing done before stays as it is. Viewing a
+  page as another person still shows what that person sees.
 - **Transcript access** lets someone read other people's conversations and
   what is derived from them: Analyst sessions, session
   analysis, the conversation export, other people's agent runs, the evidence
@@ -440,8 +484,7 @@ With it on:
   super admin mode is off.
 
 Anyone signed in can see who the super admins are, to know whom to ask when
-something needs one: run `agnes super-admins`. The Artifacts page lists them
-when it refuses the **All on instance** view.
+something needs one: run `agnes super-admins`.
 
 A super admin grants a right to a group on Access. For
 Transcript access and Audit log access the group need not consist of admins: a
@@ -551,13 +594,18 @@ This is a safety net, not a guarantee. A trusted source can still hold text an o
 
 *(Technical example omitted from the public copy.)*
 
-From a chat, an MCP connector or a default `agnes init` workspace, an admin's
-lists of collections and files to grant (and of facts, ingest runs and an
-agent's reach) show only what that admin can open themselves; another person's
-private collection is left out. Grants and revokes still work there. To see
-and manage every collection and file, use the Access page in
-the browser, a regular personal access token, a workspace set up with
-`agnes init --as-admin`, or the CLI for an hour after `agnes auth elevate`.
+With super admin mode off, an admin needs the owner to share another person's
+private collection before granting access to it or its files. Once the owner
+shares it, use the Access page in the browser, a regular
+personal access token, a workspace set up with `agnes init --as-admin`, or the
+CLI for an hour after `agnes auth elevate` to manage its grants. From a chat,
+an MCP connector or a default `agnes init` workspace, the lists of
+collections, files, facts, ingest runs and agent reach show only what the
+credential can open.
+
+With super admin mode on, a Content admin needs access through ownership or
+a share. A signed-in super admin can manage grants for another person's
+private collection and files.
 
 `grant batch` applies a list of changes all together or not at all: if any item is
 refused, nothing changes and every refused item is listed with the reason. The file

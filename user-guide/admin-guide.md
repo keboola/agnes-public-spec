@@ -76,6 +76,10 @@ Each source card on Data sources shows the source's
 sync status. The **Sync** cell links to the run log. Credentials for data
 sources are kept encrypted in Instance secrets.
 
+When a source needs a connection credential and none is stored, the **Needs
+fixing** notice names the source. If exactly one source is affected, the
+notice opens that source's settings.
+
 The **Source connection** field in the Edit panel of a Keboola table on
 Tables says which Keboola project the table is read from. It opens on the
 table's own connection; a table registered without one shows **Default Keboola
@@ -119,6 +123,12 @@ three kinds of table:
 - **Synced copies** (query mode `local` or `materialized`): the server keeps
   a copy on a schedule, and analysts can copy it to their laptops with
   `agnes pull`.
+  While a materialized Snowflake table is saved, DuckDB keeps its working
+  memory within the **Materialize memory limit** setting (Snowflake group,
+  2048 MiB by default) and spills to disk past it where it can. The Snowflake
+  driver and the file writer use some memory on top. Lower the limit if saving
+  a large table still restarts the app; raise it if a table fails to save with
+  an out-of-memory error.
 - **Live** (query mode `remote`): every query goes straight to the source
   and nothing is copied. This suits very large tables. On Tables a live
   table reads "Live" in the Sync column, with no sync time, row count or
@@ -1468,7 +1478,8 @@ session analysis and company memory search keep using it.
 The one thing left for you is the access key. This page has no field for it. A
 super admin stores it from the command line:
 `agnes admin search-key set --value-stdin`, then checks the models with
-`agnes admin search-models check`. Until the key is stored, new text matches by
+`agnes admin search-models check`. The command reports an index statistics
+timeout separately from the model results. Until the key is stored, new text matches by
 words only. A key already stored for another model service is sent to this one
 until you replace it, so remove it before you choose **Keboola GPU**.
 
@@ -2265,7 +2276,7 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   the owners by storage with their kind and state, and the publish surface
   with its coverage. **Exposure** counts artifacts by who can open them and
   lists those open outside the company, searchable by owner, email or
-  artifact id (and by title when you can read every artifact); **Turn off public link** ends one
+  artifact id (and by title when your sign-in has full admin access); **Turn off public link** ends one
   link after you give a reason: the old link and its link words stop
   working for everyone who has them, sharing with groups, people and guests
   stays, and the owner gets your reason and can turn a new public link on. **Live data** shows data modes, data identities and the code
@@ -2306,9 +2317,15 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   one artifact although its service account may not serve them: the person, the
   artifact, the service account and its tables, who allowed it and until when.
   An approval that no longer holds says why, also one that a newer approval
-  replaced. A title shows only where you can open the artifact. Search by person or
-  filter by state. **Revoke…** takes one away; the
-  person keeps the document. Allow data in the artifact's Share dialog. The same
+  replaced. A title shows where Artifact handover would show it. Search by person or
+  filter by state. **Allow data…** finds an artifact by title, owner or link, also one you
+  cannot open, and lists the people who need data approval and the tables they would see; it shows
+  none of the artifact's content. The security check of per-reader data
+  has no page of its own for an admin who cannot open the artifact: read it with
+  `agnes artifact code-review <id or link>` and decide with `agnes admin artifacts code-review`. Its findings
+  can quote short pieces of the artifact's script; an artifact without per-reader data answers you as any
+  other one you cannot open. **Revoke…** takes one away; the
+  person keeps the document. The same
   list: `agnes admin artifacts data-approvals` and the
   `admin_artifacts_data_approvals` tool.
 - Improvement: what Agnes learned from
@@ -2639,8 +2656,9 @@ conversations in a week never read as a swing. Since launch starts on the
 (as YYYY-MM-DD), or at the first analysed conversation when it is empty. The
 same range sets the trend column of the Conversation Taxonomy.
 
-To keep a record of how adoption grew, for example at launch, after two months
-and after three, use **Snapshots** below Success over time:
+While session analysis is on, use **Snapshots** below Success over time to keep
+a record of how adoption grew, for example at launch, after two months and
+after three:
 
 - **Take snapshot** saves, as of now or of a day you pick, how many
   conversations there were and how many people had them, and the success rate,

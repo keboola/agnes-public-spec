@@ -41,6 +41,10 @@ waits for you when you go to another conversation and back, until you close the
 app, switch servers or sign out. When the iPhone Duo stands half open like a laptop, the list is on the lower
 half; while you type, the conversation or the search you type in takes the whole upper half.
 
+To give a conversation or an artifact the whole screen, hide the list: tap **Hide the list**, or swipe the
+list to the left. The same button, or a swipe to the right from the left edge, brings it back. The app remembers your
+choice in every tab. While you look at a Space, the list stays: it holds the Space's contents.
+
 Everything else - your Library, editing or sharing artifacts, managing apps,
 team channels, the rest of your Inbox and settings - stays on the web. It
 needs iOS 17 or later.
@@ -310,6 +314,8 @@ list down to refresh it.
   a message twice on its own. If the server saved your message but the agent did not receive
   it, the message stays in the conversation and the app says so; ask again in
   a new message if you still need the answer.
+- **A conversation you have not used for a while.** The agent needs up to half a minute to get ready and the app
+  says so. You can send your message meanwhile.
 - **Stopping.** While the agent is answering, a stop button appears beside the
   send button. It stops the current answer; messages that are waiting are
   answered next.

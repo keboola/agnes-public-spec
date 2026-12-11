@@ -302,7 +302,7 @@ Every list in Agnes shows only what you have access to. "I can't see it" usually
 ## Tips
 
 - **Start from the package page.** Its descriptions, example questions and gotchas are the fastest way to learn what a dataset can answer.
-- **Use the table page before asking a complex question.** Preview the data and check the columns so you can name the right fields in your prompt.
+- **Use the table page before asking a complex question.** Preview the data and check the columns so you can name the right fields in your prompt. Use **Query the full table** for the CLI command or help writing one.
 - **Filter live tables early.** A date range and a short list of columns keep answers fast and within the cap.
 - **Check the definitions.** Before you calculate a business number, see whether a canonical definition exists. See [Metrics, definitions and the glossary](metrics-and-definitions.md).
 - **Report gaps.** If a description is wrong or missing, tell your admin. Good descriptions make every agent's answers better.
@@ -310,6 +310,8 @@ Every list in Agnes shows only what you have access to. "I can't see it" usually
 ## From the command line
 
 If you use the Agnes CLI (see [The Agnes CLI and Claude Code](cli-and-claude-code.md)), the same information is available in your terminal:
+
+Use `agnes catalog --refresh` to read the current table registry. An admin still needs to register a missing table before it can appear in the catalog.
 
 ```bash
 agnes library list --section data_package   # the data packages you can use
@@ -323,6 +325,18 @@ agnes pull                                  # download or refresh your local cop
 ```
 
 `agnes query` runs on your computer when the table has been copied there. Otherwise it runs on the server automatically and prints a note saying where it ran. For large `remote` tables, `agnes snapshot create` copies a filtered subset that you can query locally.
+
+### Query a table from its page
+
+Under **Query the full table**, copy the command into your terminal. It uses the registered query name, which can differ from the title you see on the page.
+
+If the page links here instead of offering a command, use the query name it shows. In DuckDB SQL, put double quotes around names with spaces, punctuation or a reserved word, for example a query. Pass the SQL as one argument to `agnes query` using your shell's quoting rules.
+
+When a query runs directly in BigQuery, Agnes can replace an unquoted registered name with its warehouse path. For example, for a live BigQuery table registered as `order` whose query can run natively in BigQuery:
+
+*(Technical example omitted from the public copy.)*
+
+Server scope skips the local copy. The server still chooses the query engine. For other live tables whose names require quoting, ask your admin to register them under names that work without quotes.
 
 ### Documents are read as data, not instructions
 

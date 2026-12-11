@@ -81,7 +81,7 @@ A few things in a conversation are worth knowing:
 - **Skills and commands.** Type `/` at the start of the message box to see
   the skills and commands available to you, then keep typing to filter.
 - **Jumping between conversations.** Press **Ctrl+K** (**Cmd+K** on a Mac)
-  on any page, or choose **Search** in the navigation, and type part of a
+  on any page, also while you read an artifact, or choose **Search** in the navigation, and type part of a
   conversation's title to open it.
 - **Single-key shortcuts.** With the message box empty, press **Esc** to
   leave it; the next key can then be **/** to go back to the message box.

@@ -237,13 +237,17 @@ existing collection whose name looks blank or edit its other details.
 
 **A collection you create is private to you** until you share it (an
 instance can be set to share collections that admins create with *Everyone*
-from the start). You, the
-admins and anyone you share it with can read it.
+from the start). You and the people you share it with can read it. With super
+admin mode off, admins can open shared collections. With the mode on, a
+Content admin needs a share to open someone else's collection. A signed-in
+super admin can open private collections.
 
-**Share a collection** with its **Share** dialog in the Library.
+Open a collection's details in the Library to see how it is shared.
+**Share a collection** with its **Share** dialog if you can manage access.
 You can share with groups you are a member of and with *Everyone* (every
-account, including people who join later). To share with another team, ask
-an admin. Each group gets one of two levels:
+account, including people who join later). With super admin mode off, share the
+collection with one of your groups first if you need an admin to grant access
+to another team. Each group gets one of two levels:
 
 - **Reader** can find, open, search and download the documents.
 - **Editor** can also upload, replace, move and delete them. *Everyone* can

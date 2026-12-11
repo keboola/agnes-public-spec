@@ -5,6 +5,12 @@ Fixes for the most common problems (missing data, wrong-looking answers, expired
 Most problems in Agnes come down to access, freshness or a definition.
 Start with the question that matches what you're seeing.
 
+## Agents, Artifacts or Inbox could not load
+
+The list shows a reason and offers **Try again** when the problem might be
+temporary. It reloads that list in place. If the message says it could not
+reach the server, check your connection and try again.
+
 ## I can't find a table, data package or skill
 
 Agnes only shows you what your groups have been given access to. If

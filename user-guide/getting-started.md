@@ -63,6 +63,11 @@ ask whoever invited you, or the administrator the page names under **Need
 access?**. An emailed link opens a page that shows your address; choose
 **Sign In** there to finish.
 
+If another app opens a sign-in link for a particular page, open the same link
+in the browser where you are already signed in. Pages on the same Agnes
+address open directly. A sign-in invitation lets you choose the invited
+account, and a hosted app can ask you to sign in again.
+
 Depending on how your instance is configured, your first sign-in lands you
 either in your conversation with Agnes in Agents or on Home, which walks you through the setup. You
 can always go straight to your conversation with Agnes.

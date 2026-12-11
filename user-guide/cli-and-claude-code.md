@@ -82,7 +82,8 @@ sign in once with that password in the browser, set a new one on the page it
 takes you to, then run the command again.
 
 An admin who needs their admin access from the CLI for a short task, such as
-exporting someone else's artifact, runs `agnes auth elevate`. It adds a token
+merging knowledge graph entities, runs `agnes auth elevate`. It does not open another
+person's artifact, except for a super admin while super admin mode is on. It adds a token
 with full access that lasts one hour (`--minutes` sets 5 to 1440), the CLI uses
 it until it expires and then goes back to your normal sign-in on its own.
 Unless your admin changed it, you approve each elevation in the browser: the

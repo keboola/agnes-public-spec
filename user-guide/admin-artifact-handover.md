@@ -27,13 +27,15 @@ server stops early the dialog continues on its own, and **Back to the
 artifacts** lets you run the rest again.
 
 A protected account's row is marked "Super admin only" and has no action. An
-artifact you cannot read shows as "Private artifact". **Find a person** opens
-the same dialog for anyone, active or not.
+artifact whose details you may not see shows as "Private artifact". **Find a person** opens
+the same dialog for anyone. For a person who is still active it only lists the
+artifacts: they offer an artifact to its new owner themselves, from its
+settings. While super admin mode is on, a super admin can move them too.
 
 When you deactivate someone on **People**, the dialog shows how many artifacts
 they own (or says it could not check, never zero). After deactivating, it offers
 **Hand over N artifacts to…** straight away. The single transfer on an artifact's
-own page warns about live data before you confirm.
+own page, for the admins who may open it, warns about live data before you confirm.
 
 ## Find the artifacts
 
@@ -60,9 +62,24 @@ move one at a time and the result is listed per artifact: `moved`,
 `failed` with the reason, or `new_owner_inactive`. The command exits with an
 error when anything failed or is still owned by the person; run it again and
 the artifacts that moved are reported as `already_owned`. Any admin can do
-this; an agent credential cannot. Run from a chat, a batch can wait for you on
+this for a deactivated person, and for an account that is not a person; an
+active person's artifacts come back as `forbidden`. An agent credential cannot. Run from a chat, a batch can wait for you on
 a card: the command then stops, says so, and continues where it left off when
 you run it again after choosing **Run it**.
+
+## What they left in the bin
+
+An artifact in the bin does not move, and an account that still owns one cannot
+be deleted. Delete what a deactivated person left there for good, without opening
+it:
+
+```bash
+agnes admin artifacts inventory --status trashed --owner <person>
+agnes admin artifacts purge <id> --reason "account closed" --yes
+```
+
+This cannot be undone, and works only for a deactivated person whose account is
+not protected.
 
 ## What stays and what needs setting up again
 

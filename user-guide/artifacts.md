@@ -634,7 +634,7 @@ their live content is not embedded in the homepage.
 
 An Editor of the homepage can organize members they can read. To give someone
 missing source access, open that source's sharing controls or request access
-from its owner. Only the source owner or an admin can grant it. Removing a
+from its owner. Only the source owner can grant it. Removing a
 member from a space does not delete it or change anyone's access.
 
 ### Finding your way with the space map
@@ -789,12 +789,14 @@ and the inline **Sharing** section also say who will get the numbers:
   changes nobody sees the data, also the people you add now. Where your admin
   has turned on **Live data decided per person**, a person is not in this list:
   only that person does not see the data, and everyone else keeps it.
-- In **Share**, an admin can then choose **Allow data…** for the people who need data approval,
-  and who of them when there are several. The dialog lists every table and view the service account reads for this
+- An admin then chooses **Allow data…** on Data approvals,
+  picks the artifact by its title, owner or link, and who of the people who need data approval to
+  allow. They need not be able to open the artifact, and do not see its content. An admin who owns it
+  finds the same choice in **Share**. The dialog lists every table and view the service account reads for this
   artifact; they see everything it reads from them, also when a view behind the
-  same name changes later. **Share and allow data** saves it, with an end date if
+  same name changes later. **Allow data** saves it, with an end date if
   you set one. Beside the person it then says who allowed the data and until
-  when, and an admin can **Revoke data…** it.
+  when, and an admin can revoke it on Data approvals.
 - An approved person sees the numbers only in their own browser. Their agents,
   the CLI and other tools do not get them. The approval lasts as long as the
   share. It stops when the artifact reads another table, its service account or
@@ -802,7 +804,7 @@ and the inline **Sharing** section also say who will get the numbers:
   an admin allows the data again.
 - **Save** adds everyone it can. People who need data approval are left out,
   keep the access they had and stay listed with what to do: an admin
-  allows them the data in **Share**, where **Live data decided per person** is
+  allows them the data in **Data approvals**, where **Live data decided per person** is
   on, or adds them to a group the account may serve. A group or Everyone the account may
   not serve is still refused, and then nothing is saved. When nothing could be
   saved, **Save** is disabled and says why. If the check fails, choose **Try
@@ -861,7 +863,7 @@ An artifact open to **everyone signed in** shows as workspace-wide when you
 check its sharing, even if you also added groups or people. A **public link**
 is not workspace-wide access: it stays behind its password and your admins'
 external-access setting, so sharing reports it as a public link instead. An
-artifact in the bin can be opened only by its owner and admins, whatever its
+artifact in the bin can be opened only by its owner, whatever its
 settings say.
 
 ### Access end dates
@@ -885,7 +887,7 @@ someone already opened, a file they downloaded, a notification already sent and
 a cover image cached up to five minutes earlier are not taken back.
 
 The date needs access to end, so share with the group or person first. The
-owner and admins can set, change and clear dates; an Editor cannot change who
+owner can set, change and clear dates; an Editor cannot change who
 Everyone reaches while it has a date. The date is separate from **Valid until**,
 which says how long the document's content stays valid and does not remove anyone's access.
 
@@ -1027,10 +1029,15 @@ decided. You ask only to read it; the owner chooses your role when sharing
 again for seven days. You can only ask while you are signed in and hold the
 current link; a link that was rotated no longer works for this.
 
-An admin can open the page of an artifact that is not shared with them to
-manage it, but cannot read its content. The artifact page, the quick look and
-the version comparison (**Side by side**) then say it isn't shared with you and offer
-**Request access**, which opens the same request page.
+The admin role does not open another person's artifact. An admin opens it like
+anyone else, when it is theirs, shared with them or public, and otherwise asks
+with **Request access**. The role alone does not let them share it, restore it
+from the bin or take it over while its owner is active either. They still find
+it, with its title, owner and sharing, in the **Inventory** under
+Artifacts, turn off its public link and hand over the
+artifacts of a person who left. An artifact owned by a service account stays
+open to admins. While super admin mode is on, a super admin keeps access to
+every artifact.
 
 When your administrator has turned on the Request access context, the page also
 shows who owns the artifact, who your request goes to and when the artifact was
@@ -1055,8 +1062,9 @@ request closes while you are answering it, Agnes refreshes its status
 and removes the decision buttons. If the live-data account may not serve the requester, **Approve** is disabled with the reason and the request stays open; you can still decline it. If something blocks the live data for everyone, you can approve, and a warning says the person can open the artifact without the data. Approving someone whose earlier access ended opens the artifact again in the role you choose. The Inbox disables **Approve** the same way. If you change the artifact's sharing so the
 person can already open it, the request closes by itself. Opening the artifact
 to everyone or making it public counts too: a request email you received
-earlier then opens a page saying the person already had access. Admins see and can
-answer the requests of artifacts whose owner has been deactivated.
+earlier then opens a page saying the person already had access. When the
+owner has been deactivated, admins see and answer the requests instead: they
+can share as Reader only, and never answer their own.
 To check or share from a terminal, use `agnes artifact share ARTIFACT --user EMAIL --check` (nothing is saved) and `--skip-uncovered` (save everyone the live data may serve and list the others).
 From a terminal, use `agnes artifact access-requests` (`approve --role commenter` gives a role other than Reader).
 
@@ -1691,7 +1699,7 @@ Stored credentials are never shown again, not even to admins.
 
 ## Exporting an artifact
 
-An Editor (or an admin) can download a whole artifact as one ZIP file. Unzip it
+An Editor can download a whole artifact as one ZIP file. Unzip it
 and open the folder as a vault in Obsidian, or read it in any Markdown editor:
 `Home.md` and one file per Page show what each Page displayed when you exported,
 and a `README.md` explains the rest. Images, video, audio and files you uploaded to the
@@ -2314,22 +2322,19 @@ Actions need an agent the reader may run. Read what a version declares with
 
 Tabs above the list are views of your artifacts: **All**, **Mine**
 (what you own), **Shared with me** (what was sent to you or one of your groups),
-**Watching**, **Recent** (what you opened lately), and for admins **All on
-instance** (while super admin mode is on, only a super admin can open it). Each
+**Watching** and **Recent** (what you opened lately). Each
 starts from its own, empty set of filters. **Shared with me** leaves out what
 everyone on Agnes can open; those are in **All**. Search sits in the page
 header, and the tab row stays at the top of the page while you scroll.
 
 Artifacts opens on the view you used last, among **All**, **Mine**, **Shared
-with me**, **Recent** and **All on instance**. A link that names a view, such as
+with me** and **Recent**. A link that names a view, such as
 **All artifacts** on Home, opens that view instead. The choice is kept in this
 browser only.
 
-An admin's extra reach over other people's artifacts belongs to the browser and
-to a full-surface personal token, such as the one-hour one `agnes auth elevate`
-adds. A chat agent, an MCP connector and the token
-`agnes auth login` stores see artifacts as any other person would, so someone
-else's private artifact is not found there and **All on instance** is refused. A
+The list shows an admin what it shows anyone else. To find any artifact on the
+instance, an admin opens the **Inventory** under Artifacts or runs
+`agnes admin artifacts inventory`. A
 chat cannot be opened about an artifact that is not shared with you, even from
 the browser, because its agent could not read it.
 
@@ -2845,7 +2850,7 @@ it on the `section:` line as `[sec_… @ revision N]`, and you or your assistant
 open exactly that section of that revision with
 `agnes artifact page section <artifact> <page> <section-id> --version N` (page
 `home` for the home document). You get the address only where you may read the
-section's source: on the home document that takes Editor access, an admin's reach,
+section's source: on the home document that takes Editor access
 or, for an agent, an explicit content grant from the owner. Otherwise the line says why there is none: `no_markdown`
 (no Markdown source), `too_many_sections`, `not_a_section` (the match is in the
 decision log or a Page description), `no_source_access`, `stale` (the search

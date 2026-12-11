@@ -111,7 +111,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 ### Ownership, trash and restore
 
 - **Ownership offers**: the owner offers an artifact to one active colleague; it moves only when they accept, and the previous owner stays an Editor. Before accepting, the recipient sees only the title, sender and note.
-- **Trash**: Editors can trash; only the owner or an admin sees, restores or permanently deletes. A trashed artifact's links answer "does not exist"; restoring brings them back as Draft.
+- **Trash**: Editors can trash; only the owner sees, restores or permanently deletes. A trashed artifact's links answer "does not exist"; restoring brings them back as Draft.
 
 ### Offline copies on iPhone (in preview)
 
@@ -130,8 +130,8 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 ## Governance and security
 
-- **Roles**: only the owner or an admin shares, makes a link public, sets a password, rotates the link, restores or permanently deletes.
-- **Admin content boundary**: an admin can manage an artifact not shared with them but cannot read its content; they request access like anyone else.
+- **Roles**: only the owner shares, makes a link public, sets a password, rotates the link, restores or permanently deletes.
+- **Admin content boundary**: the admin role does not open, share or take over another active person's artifact; an admin requests access like anyone else. Admins still see the inventory, turn off public links, hand over a deactivated person's artifacts, permanently delete what that person left in the trash, and approve live data. A super admin keeps access to every artifact while super admin mode is on.
 - **Isolated rendering**: author HTML is served from a separate reader host, sandboxed so it cannot reach any network but its own reader host, not indexed by search engines and not cached.
 - **Instance-wide controls**: admins can turn public links off (public artifacts then open only for the people they are shared with and return unchanged when re-enabled); guests have an emergency off that ends every guest session at once.
 - **Live data**: per-reader data always runs with the reader's own access; shared data runs under an account limited to groups it may serve; an author losing approval holds their versions' per-reader data at once.

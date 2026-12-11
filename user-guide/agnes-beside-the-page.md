@@ -8,15 +8,17 @@ It replaces the separate chat page: your conversations with Agnes are in Agents,
 
 It is on Workflows, Artifacts, Apps, the Library (tables, metrics, documents, collections), People, the Inbox and the admin pages. It is not on the Agents page, where the conversation is the page.
 
-Where it sits is one choice for every page, made in the window's **⋯** menu:
+Closed, Agnes is always the message box at the bottom of the page, centred under what you are reading (on a page with a list beside an open record, under the record), the same box you type into when the window is open and in the same place. Click it and type; Enter sends your message and opens the window with the answer. What you typed stays in the box when the window opens or closes. The small Agnes button at the right end of the box opens the window without typing, and on a record with an **Agnes** button in its header, that button shows whether the window is open and closes it on a second click.
 
-| ⋯ item | Open | Closed |
-| --- | --- | --- |
-| **Move to right side** (the default) | a panel on the right; the page narrows so nothing is covered | a round Agnes button in the corner of the page |
-| **Move to bottom** | a panel on the bottom edge of the page, centred and as wide as the conversation, which the page makes room for; drag its top edge to make it taller or shorter | a bar at the bottom centre that names what is on the page ("Ask Agnes about this workflow…"), with the microphone at its right end where voice is available |
-| **Float** | a window you move and resize freely | a round Agnes button in the corner of the page |
+Where the window opens is one choice for every page, made in its **⋯** menu:
 
-The right side needs the page to keep enough room beside it; on a smaller window it opens floating instead. Click the button or the bar (or start typing on the bar) to open it. On a list with the open record beside it, such as the Inbox, the bar sits under the record.
+| ⋯ item | Open |
+| --- | --- |
+| **Move to right side** (the default) | a panel on the right; the page narrows so nothing is covered, and the message box moves into the panel |
+| **Move to bottom** | a panel on the bottom edge of the page, centred and as wide as the conversation, which the page makes room for; the message box stays where it was and the conversation grows above it; drag its top edge to make it taller or shorter |
+| **Float** | a window you move and resize freely |
+
+The right side needs the page to keep enough room beside it; on a smaller window it opens floating instead.
 
 ## The window
 
@@ -24,21 +26,21 @@ The header says Agnes, with the topic under it. On the right are:
 
 - **+** starts a new topic.
 - **⋯** holds the three placements (the current one checked), **Open in Agents**, which opens the same topic full size on the Agents page, and **Reset position and size** while the floating window has been moved or resized.
-- **Minimize** (–) folds the window back into the button or the bar; nothing is lost, and Esc does the same.
+- **Minimize** (–) folds the window back into the message box at the bottom; nothing is lost, and Esc does the same.
 
-On the right side the page keeps its own scrollbar at its right edge, left of the panel. The floating window opens at its default size over where the button or bar was. Drag the header to move it and its corner to resize it; the size stays until you change it, and **Reset position and size** in **⋯** (or a double-click on the header) puts it back. An open window, floating or docked, opens again when you reload. On a phone-sized screen (under 768px wide) Agnes is always the round button when closed and opens as a sheet along the bottom, about two thirds of the screen tall; drag its top edge (or use the arrow keys on it) to make it taller or shorter, between about a third and most of the screen, and it stays that height. There **⋯** holds only **Open in Agents**, and the choice you made on a larger screen stays as it was.
+On the right side the page keeps its own scrollbar at its right edge, left of the panel. The floating window opens at its default size over the message box. Drag the header to move it and its corner to resize it; the size stays until you change it, and **Reset position and size** in **⋯** (or a double-click on the header) puts it back. An open window, floating or docked, opens again when you reload. On a phone-sized screen (under 768px wide) Agnes is always the round button when closed and opens as a sheet along the bottom, about two thirds of the screen tall; drag its top edge (or use the arrow keys on it) to make it taller or shorter, between about a third and most of the screen, and it stays that height. There **⋯** holds only **Open in Agents**, and the choice you made on a larger screen stays as it was.
 
-While Agnes answers with the window closed, a dot pulses on the button or the bar's sparkle (on the Dashboard the round button shows for it), also after you reload the page, and the bar (or the button's tooltip) says "Agnes is answering · Open"; once the answer is in, the dot stays and it says "Agnes replied · Open" until you open the window.
+While Agnes answers with the window closed, a line above the message box says "Agnes is answering · Open" with a pulsing dot (on a phone, and on the Dashboard, the dot is on the round button and the words are its tooltip), also after you reload the page; once the answer is in, the dot stays and it says "Agnes replied · Open" until you open the window.
 
-An answer follows you. If you move to another kind of page while Agnes is answering, the window there says so on a line under its header ("Agnes is answering in Artifacts", then "Agnes replied in Artifacts"), and **Open** switches the window to that topic. The closed bar or button on every page says "Agnes is answering · Open" while that answer is coming and "Agnes replied · Open" once it is in and unread, wherever you asked, and opens on that topic; there the box says "Reply in this Artifacts topic…". A long message stays at six lines in the box and scrolls inside it. You can send your next message while Agnes is answering: with text in the box, Enter or Send sends it and it waits under the answer as **Queued · answered next**; with the box empty, the button stops the answer.
+An answer follows you. If you move to another kind of page while Agnes is answering, the window there says so on a line under its header ("Agnes is answering in Artifacts", then "Agnes replied in Artifacts"), and **Open** switches the window to that topic. The line above the closed message box (or the round button) on every page says "Agnes is answering · Open" while that answer is coming and "Agnes replied · Open" once it is in and unread, wherever you asked, and opens on that topic; there the box says "Reply in this Artifacts topic…". A long message stays at six lines in the box and scrolls inside it. You can send your next message while Agnes is answering: with text in the box, Enter or Send sends it and it waits under the answer as **Queued · answered next**; with the box empty, the button stops the answer.
 
 ⌘J (Ctrl+J on Windows and Linux) opens and closes it from anywhere on the page. Esc closes it wherever you are on the page, unless a menu or dialog is open; with a half-typed message the first Esc only leaves the box.
 
 ## Which conversation it is
 
-It is always your own Agnes, your default agent. Each kind of page has one [topic](agent-topics.md) that all its pages share: all artifacts talk in the topic "Artifacts", all workflows in "Workflows", and the same for Apps, Library, People, Inbox and Admin. The Dashboard talks in your main conversation.
+It is always your own Agnes, your default agent. Each kind of page has one [topic](agent-topics.md) that all its pages share: all artifacts talk in the topic "Artifacts", all workflows in "Workflows", and the same for Apps, Library, People, Inbox and Admin. The Dashboard talks in your main conversation. Once you have talked in a conversation, it stays in the window as you move to other pages: a question asked on Inbox is still there on Artifacts, and the page you are on only changes what your next message is about (the box says "Reply about this artifact…"). **+** starts a fresh conversation; it shows once the current one has messages. The Dashboard always opens in your main conversation.
 
-Every message you send carries the page you sent it from: what kind of thing it is, which one, its title and the tab you have open. The window and the Agents page show it as a small line above your message that links to the page ("About Weekly CFO brief", "About your artifacts", "About Dashboard"). So "this" means the thing in front of you, and you can move from one artifact to the next and keep talking.
+Every message you send carries the page you sent it from: what kind of thing it is, which one, its title and the tab you have open. The window and the Agents page show it as a small line above your message that links to the page ("About Weekly CFO brief", "About your artifacts", "About Home"). So "this" means the thing in front of you, and you can move from one artifact to the next and keep talking.
 
 - A topic is shown by its page and its subject: "Artifacts · Margin check in the CFO brief". On the Agents page its row shows the subject with "Artifacts · 03:28" under it, and the open conversation shows the subject with a small "Artifacts" label before it. **+** starts a new one, shown as "Artifacts · New topic" until your first question names it; nothing is created until you send something.
 - An empty topic says what it is about ("Ask Agnes about this artifact.") and suggests a few questions for that kind of page.
@@ -66,6 +68,8 @@ Ask about something on the page you are looking at ("show me step 3", "where is 
 ## On a workflow and under an app
 
 A workflow's own page also has the workflow designer, which can propose changes to the workflow and apply them. There is still one window: its header switches between **Agnes** (the sparkle) and **Designer** (the workflow mark), the window keeps its place, size and shape, and only its content changes, while the other assistant keeps its conversation. If the Agnes window is open when you arrive (for example because Agnes opened the workflow for you), it stays open on the same conversation; otherwise the designer opens as before. Your browser remembers which one you picked last on a workflow page. There is one window and one place for it (right, bottom or floating): moving it while one assistant is shown moves it for the other too, on every page. ⌘J (Ctrl+J) and Esc belong to the one shown. An app keeps its own Ask under the app, and there the bar steps aside so there is one conversation, not two.
+
+An artifact's own page works the same way: the header switches between **Agnes** and **This artifact**, Agnes focused on the document in front of you. This artifact answers about the page and version you are reading, takes text you select in the document ("Ask Agnes" on a selection), and, if you can edit, proposes changes you publish when ready; if you can only read, it offers to leave a comment instead. The toolbar's Agnes button opens the window on This artifact. Your browser remembers which one you picked last on an artifact page.
 
 ## On the Dashboard
 

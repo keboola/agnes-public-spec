@@ -21,6 +21,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 
 - [Finding and adding data](finding-data.md): Use the Library to see which data you can use, add what you need, and find out what to do when a table is missing.
 - [Making files available: what to index and who can read it](files-and-access.md): Best practices for bringing files and SharePoint documents into collections, what indexing does with them, what to leave out, and how to decide who can read them.
+- [Proposing who a data package is shared with](package-access-proposals.md): How members of a data package's owner group propose the groups it should be shared with, and what happens to the proposal.
 - [Connecting your Google account for BigQuery](connect-bigquery-account.md): Connect your own Google account once, so BigQuery shows you exactly what your account may see.
 - [Metrics, definitions and the glossary](metrics-and-definitions.md): Find your organization's agreed definitions of metrics and business terms, make sure answers use them, and report an answer that looks wrong.
 - [Knowledge and memory](corporate-memory.md): How Agnes keeps your organization's shared knowledge, what the agent is given, how knowledge gets added, and how to keep a session out of it.
@@ -54,7 +55,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Connect Grok Bot with your company sign-in](grok-bot-company-sign-in.md): Add Agnes to Grok Bot through your company's sign-in page, so the Bot works as you with the tools your admin allows and no token to paste.
 - [The Agnes app for iPhone](iphone-app.md): Talk to your agents from your iPhone, see what needs you, get notified, read artifacts and open apps - sign in to this server, open a conversation or a topic, answer approvals and stop an answer.
 - [Sending your Claude Code and Codex sessions](session-telemetry.md): What `agnes telemetry enable` sets up, what is sent to Agnes, who can read it, and how to stop.
-- [Push notifications on your iPhone](push-notifications.md): Get a push notification on your iPhone when an answer is ready, an approval or question is waiting for you or something arrives in your Inbox, and manage the phones that receive them.
+- [Push notifications on your phone](push-notifications.md): Get a push notification on your iPhone or Android phone when an answer is ready, an approval or question is waiting for you or an alert arrives, and manage the phones that receive them.
 
 ## Help and privacy
 
