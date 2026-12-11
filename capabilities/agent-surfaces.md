@@ -18,7 +18,7 @@ Agnes is one harness reached from many places. The same person, with the same ac
 
 - Zero-install chat with Agnes and with named agents; every chat runs the full harness (skills, marketplace plugins, sub-agents, the `agnes` CLI) in a per-session sandbox.
 - Live answers with tool steps, interactive tables and charts, a single-number answer card with its sources, follow-up suggestions, file attachments and files handed back.
-- Approval and question cards, stop an answer, send messages while an answer is being written, recover after reloads, lost connections and server restarts without losing the turn.
+- Approval and question cards, stop an answer, send messages while an answer is being written, and reconnect after reloads and lost connections. If the server restarts mid-answer, the answer is marked as interrupted, the part saved so far stays, and the person asks again for the rest.
 - Automatic model choice per message, or a model the person picks where the admin allows it.
 - Copy a full transcript (with secrets in headers masked), share results through the Library or as an artifact.
 - Everything else in the product: Library, artifacts, data apps, workflows, Inbox, settings and administration.

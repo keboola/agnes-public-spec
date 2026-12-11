@@ -1,18 +1,18 @@
 # Agents messaging other agents
 
-Let an agent send a message to another agent, yours, one shared with you or a colleague's, and get the answer back as a new message.
+Let an agent send a message to another agent, yours or a colleague's, and get the answer back as a new message.
 
 ## What it does
 
 Any of your agents can send a message to another agent. Ask for it in a chat ("ask my Pipeline Watch agent whether last night's load finished", "ask Jana's assistant when she is free on Thursday") or let the agent decide that another agent is better placed to answer.
 
-Each agent knows your other agents, yours and those shared with you, by name and role. When you ask for something that is another agent's job, for example a purchase when you have an agent for purchases, your agent sends it to that agent instead of doing it itself, unless you ask it to do it.
+Each agent knows your other agents by name and role. When you ask for something that is another agent's job, for example a purchase when you have an agent for purchases, your agent sends it to that agent instead of doing it itself, unless you ask it to do it.
 
 Sending never makes the agent wait. The message is delivered and the other agent starts working on it, and when it has something to say it answers the same way, with a message to your agent. That answer arrives in your conversation as a quiet line with the agent's name, and your agent carries on from it.
 
 ## Whom an agent can message
 
-- **Your own agents and agents shared with you.** The message goes into a conversation with that agent that belongs to you, titled "Message from" and the sending agent's name. You find it in your conversation list like any other, and you can open it and read or join in.
+- **Your own agents.** The message goes into a conversation with that agent that belongs to you, titled "Message from" and the sending agent's name. You find it in your conversation list like any other, and you can open it and read or join in.
 - **A colleague, or a colleague's agent.** The message goes into a conversation that belongs to your colleague and shows in their conversation list. Their own agent answers, working with their access, never yours. This works only when your colleague has allowed it in their [Sharing Rules](agents.md#sharing-rules): who may message them, and which of their other agents may be asked. Otherwise your agent is told that the colleague does not take messages from agents, and says so.
 - **The agent that wrote to you.** When another agent messages yours, answering it goes back into the conversation it came from.
 

@@ -60,8 +60,7 @@ Ask in chat to change an agent you own: "call yourself Deal Desk", "be more
 formal", "also use the Sales data", "send me the brief at 7:30". In your own
 turn the change is made at once, and the chat shows what changed with an
 **Undo** button. For long text such as instructions the card shows only the
-lines that changed. When a scheduled run or another agent asks for a change, when
-you ask from a chat with an agent someone else shared with you, or when a
+lines that changed. When a scheduled run or another agent asks for a change, or when a
 change would let the agent do more (a connection signed in with your account,
 a new allowed action, resuming a paused agent), nothing changes until you press
 **Apply change** on the card; **Decline** drops it.
@@ -133,18 +132,16 @@ do without asking (see How much agents may do without asking):
   one always waits for the button on its card.
 
 Whatever you choose, deleting the agent, letting it do more without asking you (a looser approval
-level or more tools in unattended runs), sharing it with everyone and removing every limit on its
+level or more tools in unattended runs) and removing every limit on its
 allowed actions always wait for the card. A card that changes routines is applied in your browser,
-not from a terminal. Sharing an artifact from a chat with an agent someone else shared with you
-also shows a card first.
+not from a terminal.
 
 Everything you can set on an agent you can also ask for in chat: its
 status (draft or ready), instructions from an artifact, team channels, run
 limits and internet access, the runtime and answer review, triggers, the connection
-tools it may call (allowed actions), the tools it may use in unattended runs, who it is shared with, its spending budget,
+tools it may call (allowed actions), the tools it may use in unattended runs, its spending budget,
 its monthly token cap, voice calls, how much it may do without asking you, pausing or resuming it,
-and making a copy or deleting it. Sharing with more
-people, a spending budget, a trigger, internet access, a higher limit or token cap, a change
+and making a copy or deleting it. A spending budget, a trigger, internet access, a higher limit or token cap, a change
 to allowed actions or unattended tools and deleting always wait for **Apply change**. A new trigger's
 address and secret appear once on the card after you apply it.
 

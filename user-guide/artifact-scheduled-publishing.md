@@ -178,8 +178,8 @@ to mint a new service account token. The curl script prints "Token expired".
   by default 14 days before, naming the account and the token.
 - `agnes auth whoami`, run with the token, prints "valid until <date> (<n>
   days)". In the last 7 days the CLI also writes "token expires in <n> days —
-  ask an admin to mint a new token for this service account (agnes admin
-  service-account token <slug> --name <label>)" to the job's log, with the
+  ask an admin to mint a new token for <slug>@service.local with Mint token
+  under Service accounts on People (/admin/users)" to the job's log, with the
   script above on every run. With less than a day left, both state the time
   in hours or minutes.
 - To renew: an admin mints a new token for the same service account, the job

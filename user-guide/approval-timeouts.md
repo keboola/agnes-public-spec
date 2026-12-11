@@ -1,10 +1,10 @@
 # When an approval times out
 
-A request that expired stays in the chat, and you can ask the agent to try again.
+A request that expired stays in the conversation, and you can ask the agent to try again.
 
 An approval card waits a few minutes for your answer. If nobody answers in time, the agent does
-not do the action and the card stays in the chat marked **Expired**, saying what was
-not done. The agent doesn't add a message of its own about it.
+not do the action and the card stays in the conversation marked **Expired**, saying
+what was not done. The agent doesn't add a message of its own about it.
 
 Choose **Try again** on the card when you are back. It sends a short message asking the agent to
 try that action again, and the agent shows you a fresh approval card. Nothing runs until you
@@ -14,4 +14,4 @@ allow it on the new card. The agent never retries a timed-out action on its own.
 you reload the page.
 
 In Slack and Teams there is no card: the agent tells you in one short sentence that the action
-was not done. Reply there, or open the chat on the web, to ask it to try again.
+was not done. Reply there, or open the conversation on the web, to ask it to try again.

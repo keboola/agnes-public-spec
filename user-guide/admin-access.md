@@ -139,7 +139,7 @@ open group (on a narrow screen the group replaces the list, and the back
 arrow above it returns to the list): pick one to see its members and what it can use, add people (or
 invite someone who has no account yet), change a grant's tier, revoke it, or
 use **Grant access** to give the group more. When available, the owner's email
-appears under an agent's name so you can tell it apart from other agents with
+appears under a resource's name so you can tell it apart from others with
 the same name. You can also search by the owner's email. To start from the
 resource instead, open Access by resource: it
 lists everything that can be granted with the groups that hold it. Open one to
@@ -153,6 +153,12 @@ level with `agnes admin grant create <group> collection <collection id>
 --level edit` (run it again with `--level read` to lower it); `agnes admin
 grant list` shows it in the LEVEL column. Grants made before levels existed
 are Readers.
+
+A grant of **Data package quality reports** on one package lets a group's
+members, including a service account, store and remove that package's quality
+report and nothing else. Use it so a quality pipeline does not need an admin
+token; the steps are in the [Admin guide](admin-guide.md). It
+cannot be given to Everyone.
 
 Tables are shared through **data packages**, not one at a time. A table that
 is in no package reaches no analyst. Put it in a package and grant the
@@ -395,7 +401,7 @@ With it on:
 - **Content admin** is what the **Admin** group is called. Its members still
   reach all data and run the day-to-day work: people who are not protected,
   other groups, grants, data packages, the catalog, connectors, marketplaces,
-  their own and shared agents, and the usage figures (sessions, tokens, cost,
+  their own agents, and the usage figures (sessions, tokens, cost,
   tools, adoption). They still set the credentials of data-source connections,
   which stay write-only. They cannot change who is an admin, cannot change
   Instance settings or system secrets, cannot run scripts or register MCP
@@ -582,8 +588,8 @@ agent's panel, which applies to your own conversations with that agent only.
 Only an agent with access to all your data, connections, memory and plugins
 can have them. When you ask an agent without admin tools for something that
 needs admin rights, it tells you where to turn them on.
-Conversations you share with other people, someone else's agents, narrowed
-agents, and Slack or Teams conversations keep working without admin rights.
+Conversations you share with other people, someone else's agent in a
+channel, narrowed agents, and Slack or Teams conversations keep working without admin rights.
 
 ## Best practices
 

@@ -216,8 +216,7 @@ to them and who shares their manager (their colleagues, up to 20), and the agent
 for; **Show all N** opens the rest of a list in place, and a list of more than six has a search
 box. If the colleagues of someone cannot be read, the panel says so and a click tries again.
 Click a name in the panel to move
-to that person. The actions sit at the top of the panel, beside ×: **Ask ‹agent›**
-when they have an agent shared with you, the **Open profile** icon for their
+to that person. The actions sit at the top of the panel, beside ×: the **Open profile** icon for their
 full page, and in **⋯** **Start chart here** (only for someone in the
 directory) and **Report a correction…**, which opens the correction form right
 there. Esc or × closes the
@@ -227,9 +226,8 @@ An agent's card or row opens the agent's panel the same way: what it is for,
 who answers for it, the agent it sits under, the unit it leads and the agents
 under it (a click moves the panel to that person or agent) and its first
 Responsibilities. **Ask** it and the **Open agent** icon, at the top of the
-panel, show only for an agent that is yours or shared with you; for any other
-the panel says who can ask it, and an admin gets **Manage in Admin** in **⋯**. When someone has an agent shared with you,
-their panel offers **Ask** it too, and their agents open in the panel.
+panel, show only for an agent that is yours; for any other
+the panel says who can ask it, and an admin gets **Manage in Admin** in **⋯**.
 
 **My card** in the header opens your own card. A **private agents** number shows
 only on your own card and to an admin with admin rights active; on anyone else's
@@ -386,10 +384,9 @@ An owner can give an agent a place beyond the default:
   are not paused, from the agent's own page (a change an agent makes in chat is
   checked as an owner's). Placing it moves neither
   accountability nor access: the owner still answers for it, and the unit's
-  people can use it only if the owner also shares it with their group.
-- **A backup**: a colleague who answers for it when the owner cannot (one of
-  the agent's contacts where agents can ask their contacts questions), and
-  who is offered first when the owner leaves. When the backup's account is
+  people cannot use it.
+- **A backup**: a colleague who answers for it when the owner cannot (a
+  question the agent asked its owner is handed to them), and who is offered first when the owner leaves. When the backup's account is
   deactivated they stop being the backup of every agent, and the agent's page
   shows **No backup** until the owner names another.
 
@@ -397,8 +394,8 @@ You set these in two ways. On the agent's page, the **Where it belongs** section
 Unit ("Owner's unit · Controlling", or "… · follows ‹agent›" when it sits under
 another agent), Accountable person, Backup, Under, who answers for it, and the
 agents under it; as the owner you see **Change** next to Unit, Backup and Under,
-each change is applied at once and the toast offers **Undo**. The backup must
-already be one of the agent's Agent Contacts, and Under lists only your other
+each change is applied at once and the toast offers **Undo**. The backup can be
+any active person other than you, and Under lists only your other
 ready agents. Or you ask your agent in chat ("put the refund monitor under the
 controlling agent and make Petra its backup"); that change is applied at once
 with Undo, like every other change to an agent's settings, and a change asked
@@ -416,13 +413,11 @@ applied at once and the toast offers **Undo**. Everyone else who can see the
 agent reads the list. People search finds an agent by a Responsibility and shows
 the line that matched.
 
-An agent proposes its own only while agent conversations and agent chat setup
-are on (an admin switches them on in Instance settings),
-because you confirm a proposal as a setting change on a card in your
-conversation with the agent. Without them the agent cannot propose, and you write
+An agent proposes its own in your conversation with it, because you
+confirm a proposal as a setting change on a card there. You can also write
 its Responsibilities and Capabilities yourself on the agent's page; the page
-says so in a short hint. From a scheduled run, or from a chat of someone the
-agent is shared with, it calls `agent_responsibilities_propose` with the full
+says so in a short hint. From a scheduled run, or from a conversation someone
+else has with the agent in a channel, it calls `agent_responsibilities_propose` with the full
 list it wants, and `capability_propose` for one Capability. The owner gets a card
 in their conversation with the agent, with the agent's reason, and nothing
 changes until they apply it; a proposal waits 24 hours, an agent has at most
@@ -451,10 +446,9 @@ prints the same words and `--json` and MCP carry the `status` field.
 An agent can lead a unit of agents: a Refunds desk, say, with the agents that
 do refunds under it. The unit sits under the lead agent's own unit in the Unit
 filter and in the chart, marked **Agent-led**, and shows the lead agent and the person who
-answers for it. When the lead is an agent you cannot see (not shared with you,
+answers for it. When the lead is an agent you cannot see (someone else's agent,
 or still a draft), you do not see the unit at all, in the Who menu, the chart or
-search, nor the agents under it; its owner, the people the lead is shared with
-and admins see it. Its members are the agents under its lead, and only agents: a
+search, nor the agents under it; its owner and admins see it. Its members are the agents under its lead, and only agents: a
 person is never a member, so nobody reports to an agent. It counts toward its
 parent unit's agents, not its people.
 
@@ -546,8 +540,8 @@ confirmed Capability above a Responsibility line. Capabilities grant nothing
 and change no delegation.
 
 Capabilities come with the **People section**, which an admin switches on in
-Instance settings. An agent proposes its own only while
-agent conversations and agent chat setup are on.
+Instance settings. An agent proposes its own in your
+conversation with it.
 
 ## From the command line and MCP
 
@@ -657,8 +651,7 @@ two things that need an admin:
   deactivated, their agents are listed, each with a choice of "Backup · ‹name›"
   or "Manager · ‹name›", only while that person's account is active; a person's
   own Default agent is never listed. **Transfer** moves each agent on its own:
-  it keeps its configuration, schedules, memories and the groups it is shared
-  with, its run history moves to the new owner, and from then on it reaches
+  it keeps its configuration, schedules and memories, its run history moves to the new owner, and from then on it reaches
   only what the new owner can; its live agent tokens are revoked and its
   webhooks removed. An agent whose transfer fails stays in the list with the
   reason, and one with no candidate links to Admin → Agents. When super admin

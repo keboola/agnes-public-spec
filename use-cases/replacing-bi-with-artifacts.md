@@ -177,9 +177,9 @@ Status: in preview.
 What it gives the organisation:
 - Reader, Commenter and Editor roles for people and groups; everyone signed in or a public link with an optional password and access end dates.
 - Access requests, and guests from outside the organisation invited by email to one artifact (in preview).
-- Spaces that group artifacts without granting access.
+- Spaces that group artifacts without granting access (in preview).
 
-Status: available; the single Share dialog, guests and role choice on access requests are in preview.
+Status: available; the single Share dialog, guests, Spaces and role choice on access requests are in preview.
 
 ### Number verification (in preview)
 
@@ -200,7 +200,7 @@ Status: in preview.
 | User filters, row-level security | Per-reader data with row and column rules | Same when readers hold table access; plus a security check per version |
 | Embedded credentials | Service account for shared data | Same; plus an admin-set audience |
 | Creator / Explorer / Viewer | Reader / Commenter / Editor on each artifact | Different: no one-to-one mapping. Tableau site roles are licence capabilities; Agnes roles apply to one artifact. A Commenter cannot change a report, only an Editor can; anyone allowed to create artifacts can have an agent build a separate one |
-| Projects and permissions | Sharing, groups, Spaces | Different: Spaces organise artifacts but grant no access; access is granted to each artifact |
+| Projects and permissions | Sharing, groups, Spaces (in preview) | Different: Spaces organise artifacts but grant no access; access is granted to each artifact |
 | Certified data source | Verification status per number, Check numbers (in preview) | More: verification per number shown |
 | Subscriptions | Watches, webhooks, Artifact updates (in preview) | Less: no scheduled snapshot email |
 | Data-driven alerts | Webhooks and watches on document events | Less: no threshold alerts on numbers |

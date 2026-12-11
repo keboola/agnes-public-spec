@@ -65,8 +65,8 @@ Once something is in your stack, it follows you:
   has — the built-in ones plus, where your instance delivers them to chat,
   the ones in your stack — and pick one directly.
   A plugin arrives there whole: a helper script or command-line tool it
-  ships beside its skills is available to the chat agent too. On an instance
-  whose chat runs on the Copilot engine, a plugin brings its skills, its
+  ships beside its skills is available to the chat agent too. A plugin brings
+  its skills, its
   commands, its agents (the chat agent can hand a piece of work to one, in
   your own private chat as well), its
   MCP servers (each call to one of those servers' tools asks for your approval
@@ -86,6 +86,20 @@ Once something is in your stack, it follows you:
   it without restarting.
 - **Your agents.** An agent uses only the plugins and skills you enable under
   **Capabilities** at Agents.
+
+## Use a skill in an external assistant
+
+Open the skill in Plugins and check **Skills over MCP**. A compatible assistant can discover a skill after you add it to your stack (or your organization makes it required) and an admin approves the version for external use. Follow the connection guide to check which setup your client supports.
+
+To approve a version, open the skill as an admin, check its instructions and reference files, then copy its approval key. In Instance settings, add the key to **MCP access → Approved skill versions**. A key covers one edition of all the files. When the current package changes, it disappears from the MCP catalog until an admin approves the new version or restores the approved package. Remove a key to stop serving that edition. Turning off **Skills over MCP** stops serving the whole catalog.
+
+The native catalog currently accepts a `SKILL.md` and UTF-8 Markdown reference files. Use the Agent Skills format with a name matching the skill directory. Keep private documents and credentials in the systems that already control access to them. Reference these systems through tools in the skill's instructions. An assistant can retain previously downloaded instructions. Agnes checks access on every tool call, including after an approval is withdrawn.
+
+### Try it with documents synced from SharePoint
+
+Create a skill in the Builder with this description and a read-only procedure. Publish it through your usual review and distribution workflow. Test with a collection and document the pilot user can read.
+
+*(Technical example omitted from the public copy.)*
 
 ## Connections to other systems
 

@@ -38,7 +38,7 @@ give your group access to chat.
 
 ## Chat
 
-Write to the bot as you would write in New chat. While Agnes
+Write to the bot as you would write to Agnes on Agents. While Agnes
 works, Teams shows that it is typing. In a channel, where Teams shows no
 typing, a "working on it" note appears as soon as Agnes takes your
 question, and the answer replaces it. The first answer in a new conversation
@@ -67,9 +67,10 @@ that source in Agnes on the web. When Agnes suggests follow-up
 questions, they show as buttons under the answer; click one to ask it. The
 buttons work only for the person who asked and only in the current
 conversation: after `new`, or for someone else, the bot says so instead of
-asking. Each answer links to **Open in web chat**, which opens the
-conversation in Agnes on the web, where it is listed with your other
-chats and marked **Teams DM**, and shows the full answer.
+asking. Each answer links to **Open the conversation**, which opens the
+conversation in Agnes on the web, on the Agents page, where it
+is listed with your other conversations and marked **Teams DM**, and shows the
+full answer.
 
 When Agnes creates files during an answer, the bot sends download
 links for them in your 1:1 chat. The links expire after a while; the files

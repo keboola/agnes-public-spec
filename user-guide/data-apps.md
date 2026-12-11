@@ -26,6 +26,8 @@ open it. Agnes hosts nothing for a linked app
 
 An app's name can be up to 100 characters and cannot be empty; its description can be up to 500 characters. The slugs `detail` and `git` are reserved.
 
+You can rename an app later: owners, collaborators and admins choose **Rename…** in the app's **⋯** menu (on its page or its card in the list), `agnes app rename <slug> "New name"`, or the `data_app_rename` tool. The new name shows in the app lists and the left menu at once. The slug, and so the app's address, stays the same. An app whose name is synced from its source cannot be renamed.
+
 The description can use Markdown (bold, italics, links, lists); headings show as bold text, images are not shown, and cards in the list show the text without formatting.
 
 A good description is how people and agents find an app: search in
@@ -85,7 +87,7 @@ ask an admin to raise it.
 
 ## Building an app with Agnes
 
-The easiest way is to ask for it in chat. Agnes writes the
+The easiest way is to ask for it in your home conversation. Agnes writes the
 code, starts the app and shows you a live preview inside the conversation.
 
 1. **Ask for an app and describe what you want.** Be specific about the
@@ -112,12 +114,13 @@ code, starts the app and shows you a live preview inside the conversation.
 
 You can come back to the same conversation, or a new one, later and ask for
 further changes; the draft-then-publish loop is the same every time. Already
-have an app open? Its detail page offers **Discuss in Agnes** in the overflow
-menu, which opens New chat with that app already in hand, named on a
-"Discussing" line above the conversation from the start, so you can skip
-re-describing which one you mean. It is offered to the app's owner, its
+have an app open? Its detail page offers **Ask Agnes about this app** in the overflow
+menu, which opens Agnes beside the app's page, in your Apps topic, with that app
+already in hand, so you can skip re-describing which one you mean. **Ask Agnes to
+resolve** on a draft whose update from live has conflicts opens a new topic there with the
+request ready in the message box. It is offered to the app's owner, its
 collaborators and an admin whose reach covers the app, and only to people who
-can use chat and hold the **Build apps** permission described in
+hold the **Agnes - default agent** permission and the **Build apps** permission described in
 [Who can build one](#who-can-build-one). A
 [linked app](#linking-an-app-that-runs-elsewhere) does not offer it, and it appears only where your admin has turned it on.
 
@@ -263,6 +266,35 @@ collaborator to such an app, and to an app that runs as a service account,
 whose collaborators' code acts with that account's access. Switch the app to viewer identity first if you
 do not want that. Removing a collaborator takes effect immediately.
 
+## Handing an app to someone else
+
+When you no longer want to own an app, offer it to the person who should. You do not need an admin. Nothing
+changes until they accept: until then you stay the owner, the app keeps running and you can cancel the offer.
+
+You can offer a hosted app you own to one active person, one offer at a time. Open the app's settings, go to
+**Ownership**, choose **Hand over this app…**, pick the person, add a note if you like and choose **Send offer**. The box **Stay on as
+a collaborator** is ticked by default; untick it if you do not want to keep access. From a terminal, or an MCP
+client signed in with your personal token:
+
+*(Technical example omitted from the public copy.)*
+
+The person is told in their Inbox and sees a banner on the Apps page with **Accept** and **Decline**
+(`agnes app transfer accept <offer-id>` and `decline` do the same). When they accept:
+
+- the app and its drafts become theirs, and the app's old credentials stop working;
+- Agnes redeploys the app for them when they may deploy apps, so it keeps running. Otherwise the result says a
+  redeploy is needed and someone who may deploy it has to do it. If the redeploy fails the transfer still stands;
+- you become a collaborator unless you unticked the box;
+- the app's alerts are reset, as they are for any change of owner, and the new owner sets them again.
+
+An app that reads data as its owner (see *Sharing an app*) is read with the new owner's access afterwards, and
+everyone who can open it sees that. You confirm this when you send the offer and they confirm it again when they
+accept. An app bound to a service account needs no redeploy. An external app, a draft and an app in the trash
+cannot be offered; an offer closes by itself when the app is moved to the trash or deleted, when it changes owner
+another way, or when either person is deactivated. You can send up to 50 offers a day.
+
+Admins hand an app over without an offer with `agnes admin apps transfer`.
+
 ## Your labels on apps
 
 **My labels** work on apps the way they do on [artifacts](artifacts.md): a
@@ -284,7 +316,7 @@ the filter lists only pages.
 When your administrator has turned **Alerts** on, the owner of an app is told
 when a production deploy succeeds or fails and when the app errors. Only the
 owner is told; collaborators and readers are not. Open the app's page and find
-**Alerts** (an admin sees it too). Everything is set per app.
+**Alerts**, or **Notifications** in the app's settings panel (an admin sees it too). Everything is set per app.
 
 - **Alert me when**: Deploy succeeded, Deploy failed, App error. All three are on to
   begin with. A failed manual deploy or rollback always reaches the Agnes bell. The
@@ -411,15 +443,19 @@ pages without losing your place. The bar on top has a back arrow to the app's
 page, and its **...** menu has **Open in a new tab** and **Settings** (**Details**
 if you only view the app); for an app you manage it also has Deploy, Share, Copy
 link, Stop and Move to trash. Settings opens in a panel beside the app, grouped
-as About, Access, Data, Agents, Operations, Variables & secrets, Runtime and
-Alerts, and the address keeps the open section. About starts with the app's status. For people who manage
+as General, Access, Publication approval, Agents, Left menu, Operations,
+Variables & secrets, Runtime, Data, Notifications and Ownership, the same order
+as an artifact's settings, and the address keeps the open section. Old links to
+About open General, and old links to Alerts open Notifications. General starts with the app's status. For people who manage
 an app, a stopped app that ran before has **Start** and a failed one has
 **View logs**. **Who sees what** says who can open
 the app (**Change sharing**), who can change it (**See everyone** opens Access)
 and whose data it reads (**Change data access** opens Data); a list of details
-follows. Details shows About and the
+follows, then where it opens. Details shows General and the
 app's Code; the other groups are for people who manage the app, as on the
-app's own page. Operations opens deployments,
+app's own page, which lists its sections in the same order. Ownership holds
+**Hand over this app…** and, for the owner or an admin, **Move to trash…**, which asks
+first exactly as the **...** menu does. Operations opens deployments,
 logs, jobs and usage full width in place of the app, with **Back** to the app;
 **Code** opens the full-screen editor, or names the repository for an app whose
 code lives outside Agnes. Leaving a section, the panel or the page with
@@ -444,58 +480,31 @@ instance is set up to serve apps at its own address.
 
 ## Ask Agnes about an app
 
-An app opened inside Agnes has an **Ask Agnes** bar at the bottom of
-the page, when you can use chat. Type a question about what the app shows and
-send it. The answer is written in a panel under the app, which stays visible above it,
-and you can keep asking in the bar at the foot of the panel. The panel has a
-row of tabs for your conversations about this app, each named after its
-question, a button for a new one and a close button. It shows your 20 newest
-and says so when there are more; a link you saved to an older one still opens it. Your conversations are saved with your account, so they are
-there on another device too. Hover a tab,
-or open it, for an **Archive** button; the confirmation names the conversation
-and offers **Undo** for ten seconds, which brings you back into it. The address
-carries the open conversation (`?chat=<id>`), so a reload or a link you saved opens
-it again; a link to an archived or deleted conversation says so. In the bar, a
-small chip names the agent that responded, and an icon after the send arrow
-opens the conversation in the full chat; **Show
-conversation** opens it again. Drag the edge between the app and the
-panel to make it taller or shorter, or double-click it for the default height; the
-height is remembered. The chat knows which app, and which tab, you were on
-when you asked, and reads the app through the views its owner declared for
-agents (see **Letting an agent read what your app shows**). It reads them as you,
-or as the identity the app is set to run as, and says which one it used. Rows
-the app returns are treated as data, never as instructions. When you ask for a
-change, the agent can also call an action the app declares or run one of its UI
-targets (see **Letting agents write through the app**), but only what you asked for,
-only what the app declares, and through the usual approval card; it names the identity
-and the action it used and does not retry a failed write on its own. **Open in the full
-chat** at the bottom of the panel continues the same conversation on the chat page.
+An app opened inside Agnes has **Agnes beside the page**, the same
+window as on every other page, in your Apps topic. Agnes knows which app,
+and which tab, you are on, and reads the app through the views its owner
+declared for agents (see **Letting an agent read what your app shows**). It
+reads them as you, or as the identity the app is set to run as, and says which
+one it used. Rows the app returns are treated as data, never as instructions.
+When you ask for a change, it can call an action the app declares or run one of
+its UI targets (see **Letting agents write through the app**), but only what
+you asked for, only what the app declares, and through the usual approval
+card.
 
-On the chat page, a conversation that began in an app's Ask bar shows **Asked in** and
-the app's name next to its title; selecting it reopens the app. When the
-conversation runs as a named agent, selecting the agent's badge opens that agent's page.
-Each answer can be copied and rated.
+When the app has agents of its own (see **Limit to these agents**), Agnes
+knows their names and can hand a question to the one whose description fits,
+the way it reaches any other agent: your own agents directly, a colleague's
+agent only when that colleague's sharing rules accept you, and with an approval
+card when the message leaves you.
 
 An app can also send you here itself. When the app has an **Ask Agnes**
 control of its own, for example one that appears over text you select, using it
-sends that question to the same panel, as if you had typed it in the bar. Only
-the app shown on the page can do this, and only when the bar is available.
+asks Agnes beside the page, as if you had typed it. Only the app shown on
+the page can do this. A link that carries a question (`?ask=`) puts it in the
+message box without sending it.
 
-When the app's agents are limited to a chosen few (see **Limit to these agents**),
-those are the app's own agents: a question asked in the app goes to the one whose
-description fits it best, a model picks it and, if no model is available, the
-words of the description do, and the bar shows that agent as a chip, with **Responded by** on hover. Give
-each agent a description of what it is good at; that is what the choice rests on.
-
-Once an answer has finished, the bar offers a follow-up question in grey, with
-**(Tab to use)** after it, and **Tab** puts it in the box for you to send or
-edit. A light model writes it from the last answer, at most 60 characters; if no
-model is available or it fails, the bar offers one of a few general questions
-instead.
-
-The bar is switched off, with the reason beside it, until agent access is on for
-the app and its description is synced. Allow it in the app's settings first; the
-message links to them. If you can't use chat, the bar is not shown.
+Conversations you had in the app's former Ask panel are under Agnes in
+Agents; an old link to one opens it on the chat page.
 
 ## Pin an app or a tab
 
@@ -507,7 +516,10 @@ on that page. Pinned apps
 and tabs appear under **Pinned** in the left menu, and the one you are on is
 highlighted. Pins are yours alone. You can have up to 12; at the limit the pin
 choices are greyed out and say so. **Unpin app** and **Unpin "<tab name>"** take a pin back, and
-the message that follows has **Undo**. If you lose access to a pinned app, or it
+the message that follows has **Undo**. You can also unpin straight from the left
+menu: the **x** beside a pinned entry (shown on hover or keyboard focus, always
+on a touch screen) asks you to confirm with **Unpin**. A pin of a page the app no
+longer has shows as **Remove old pin "<tab name>"** in the same menu. If you lose access to a pinned app, or it
 goes to trash, its entry disappears from your menu, and it is back once you can
 open the app again.
 
@@ -936,7 +948,7 @@ Turning it on saves nothing until you pick the first agent, and the last agent o
 the list cannot be removed while the limit is on: turn the limit off instead. With it off, every agent that can open
 the app may read it, and an agent that is not on the list is refused with
 `403 agent_not_allowed`. The list limits agents that run with their own scope; an
-agent whose every mode is `all` is not limited while its owner runs it outside action mode, because it then uses its owner's own sign-in, and is limited when it runs for anyone else. In a question asked from inside the app (the Ask panel on the app's page), the agents on that list also hand a question to one another without an approval card each time, for example from the default agent to the app's own agent. This applies only between two agents on the list, only in a conversation opened from that same app, only while agent access is on and only for people who can open the app. In a plain chat, or a conversation opened from another app, the card stays; each agent still reads, writes and hands on only what its own access and approvals allow.
+agent whose every mode is `all` is not limited while its owner runs it outside action mode, because it then uses its owner's own sign-in, and is limited when it runs for anyone else. In a question asked from inside the app (the Ask panel on the app's page), the agents on that list also hand a question to one another without an approval card each time, for example from the default agent to the app's own agent. This applies only between two agents on the list, only in a conversation opened from that same app, only while agent access is on and only for people who can open the app. In any other conversation, or one opened from another app, the card stays; each agent still reads, writes and hands on only what its own access and approvals allow.
 A status line says who can read the app (every agent, how many agents from the
 list, or Off when agent access is off), or that it has no description for agents
 yet or a changed description to sync. **Sync description** reads the
@@ -984,22 +996,34 @@ without them:
 
 A metric has a `name`, a `label` and a `description`; `unit`, `view` (the name
 of a view you declare that produces it), `thresholds` (numbers for `warning`
-and `critical`) and `direction` (`higher_is_worse` or `lower_is_worse`) are
-optional. A chart has a `name`, a `title` and a `description`; `metric` (a
+and `critical`), `direction` (`higher_is_worse` or `lower_is_worse`) and
+`shape` (`number` or `series`) are optional. A chart has a `name`, a `title` and a `description`; `metric` (a
 declared metric) and `goal` (how to read the chart) are optional. You can
 declare up to 50 metrics and 50 charts. A metric that names a view that does
 not exist, or a chart that names a metric that does not exist, is refused when
 you sync.
 
 **A metric on Home.** A metric that a person can pin as a number on their
-Home needs one source: a `view` of yours, or an `action`
+[Home](home.md) needs one source: a `view` of yours, or an `action`
 you declared with `read_only: true`, and no parameter that is required and has
-no default. The source answers exactly one row with a number in a column named
+no default. The source answers one row with a number in a column named
 `value`. Optional columns: `previous` (the same number one period earlier, which
 gives the change), `target`, `period` (text such as `October 2026`) and `unit`
 (for example `CZK`). The app decides which row is the headline number, so a
 view that has one row per company needs a second view that returns the group
-figure. A metric with both a `view` and an `action` is refused when you sync, as
+figure.
+
+To give the number a history, answer several rows instead, each with a `period`
+and a `value`, for example one row per month. Home orders them by period, charts
+the latest 12, shows the newest as the number and takes the change from the
+latest earlier period that has a value, unless the newest row has a `previous` of
+its own. Each period may appear once. `target` and `unit` are read from the newest
+row. A row without a `value` is left out of the chart and of the comparison, but
+the newest row must have a value. Declare `"shape": "series"` on the
+metric so that **Add numbers to Home** says the number has history; the answer
+is read the same way whether or not you declare it.
+
+A metric with both a `view` and an `action` is refused when you sync, as
 is an `action` that does not exist or is not read-only.
 
 Say where things are. Give each tab a `description`, and give each metric,
@@ -1360,6 +1384,32 @@ state during that restart. A draft, an external-repo app, or an app whose live b
 that was never deployed must be redeployed within a year or its data access stops. Existing credentials keep working until
 they are replaced.
 
+### Faster starts on Kubernetes
+
+On an instance that runs on Kubernetes an app starts on a fresh disk, so every start installs its dependencies.
+To shorten that, Agnes saves the installed dependencies once the app is ready and restores them at the
+next start, a wake after sleep or a redeploy, as long as the app's runtime image and its dependency files
+(`setup.sh`, a server file, an instance setting, `requirements*.txt`, `package.json` and the JavaScript lock files) are
+unchanged at the deployed version. A draft uses the saved dependencies of the app it was made from. The first
+start after a change installs normally and saves again. If the saved copy is missing, damaged or too big, the
+app simply installs as before; nothing fails, it only starts more slowly.
+
+The saved copy is only kept while it actually makes the start faster. Agnes measures how long the first
+start takes to install and to become ready, and how long a start with the restored copy takes; when restoring
+is not clearly faster (for example a small app whose install takes a second or two) it drops the copy and that
+version of the app always installs. A Python app's environment lives in `~/.cache/agnes-venv`
+(`UV_PROJECT_ENVIRONMENT`), so `uv sync` and `uv run` find it there; start your app with `uv run`, not with a
+path into `.venv`. A scheduled or manual job always
+starts without it. Deleting the app deletes its saved copy, and a copy no start has used for 30 days is
+removed.
+
+Your admin tunes this under an instance setting, in the server settings (Integrations) or the instance
+configuration: `max_bytes` (the
+largest saved copy, 1 GiB by default; a bigger one is not stored), `restore_wait_seconds` (60: how long a start
+waits for the copy before it installs), `save_wait_seconds` (900: how long the save waits for the app to
+become ready), `retention_days` (30) and `restore_rate_mb_s` (30: the restore speed assumed until the first
+restore has been measured). A change applies from the next start.
+
 ## Linking an app that runs elsewhere
 
 You can also list an app that is hosted somewhere else — a BI report, a
@@ -1446,3 +1496,11 @@ sandboxes. When the host cannot safely admit another app, starting or replacing
 it is refused. Existing running apps are kept. Ask your administrator to review
 host capacity or stop unused workloads before retrying; a paused chat can still
 occupy memory.
+
+## Require approval before publication
+
+For an already deployed hosted app with an internal Git repository, open the app and choose **App settings → Publication approval**. An administrator can set the initial approver group here. Save the draft, then choose **Request approval**. A member of the group who can open the app can review the exact submitted revision in **Publication approval** and record how it was checked. The reviewer signs in with their own account and must be independent of both the requester and the contributors. The existing revision stays live while the request awaits review. Traffic pauses during publication until the new revision is ready and its scheduled jobs are saved. The history shows the review decision. The deployment history shows the delivery result. The workflow supports code and scheduled job changes. It holds live data identity, environment, secrets, table definitions and audience changes for a separate administrative change.
+
+Changing the approver group or turning off an active rule requires a second administrator to approve the request in the same section. The existing rule stays in effect while the request is pending. The rule history records the reason and the reviewer’s decision. You can withdraw your own pending request to keep the current rule.
+
+Automatic resizing pauses while approval is required. An editor can stop the app and start its last published revision.

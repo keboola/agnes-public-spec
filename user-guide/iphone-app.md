@@ -5,14 +5,14 @@ Talk to your agents from your iPhone, see what needs you, get notified, read art
 The Agnes app for iPhone is a small, native way to talk to your agents
 when you are away from your computer. It does a few things well:
 
-- opens on **Home**: what needs you, the numbers you watch and today's meetings
+- opens on **Home**: what needs you, your numbers, what your agents finished and today's meetings
   and issues, each with a short brief on request;
 - lists what needs you - questions from agents, approvals and other work
   waiting on you - and opens each item where you handle it;
-- starts a new conversation with Agnes from the round Agnes button;
+- starts a new conversation with Agnes from the message box on **Home**;
 - notifies you when an agent answers or needs your approval or answer;
-- shows the agents you can talk to, with a dot on those that have something
-  new for you;
+- shows the agents you can talk to, with their last message and a dot on those
+  that have something new for you;
 - opens an agent's main conversation, lets you switch to one of its topics or
   start a new topic;
 - sends your message and shows the answer as it is written, with the agent's
@@ -27,8 +27,9 @@ when you are away from your computer. It does a few things well:
 - lists the apps you can open and opens them in Safari.
 
 The tab bar has three tabs: **Home**, **Team** (your agents and their
-conversations) and **Artifacts**. **Apps** and **More** open from the
-**Apps and more** menu on **Home**.
+conversations) and **Artifacts**. Everything about your account, and **Apps**,
+opens from the person button on each tab. After an update the
+app shows once what is new; you find it again under **What’s new** in **Account**.
 
 On the open iPhone Duo, and on a large iPhone held sideways, **Home**, **Needs
 you**, **Team** and **Artifacts** show their list beside what you chose. An artifact
@@ -68,10 +69,9 @@ sign-in screen and asks you to sign in again.
 ## Several servers
 
 The app can stay signed in to more than one Agnes server at once, for
-example your company's server and a test server. Open the account menu
-(your profile icon) on the Home, Needs you, Team, Artifacts or Apps list: under
-**Servers** it lists every server you are signed in to, with the number of new
-items waiting on you there, for example *your-agnes.example.com (3)*. Choose one to switch to it;
+example your company's server and a test server. Open **Account** (the person
+button): under **Servers** it lists every server you are signed in to, with the number of new
+items waiting on you there. The one on screen has a check mark. Choose another one to switch to it;
 the app then shows that server only, from its **Home**. **Add
 server** asks for the address of another server and signs you in the same
 way as the first time; signing in again to a server you already use
@@ -122,8 +122,7 @@ After your first sign-in the app explains what notifications are for and then
 asks iOS for permission. Allow them to be told when an agent answers or needs
 your approval or answer, even when the app is closed. If you refuse, the app
 works the same, you just do not get notifications; you can change your mind
-later: choose **Turn on notifications** in the account menu (your profile
-icon) or in **More** (it opens the iPhone's Settings when iOS has
+later: choose **Turn on notifications** in **Account** (it opens the iPhone's Settings when iOS has
 already been told no).
 
 Tapping a notification about a chat opens the **Team** tab on that conversation
@@ -169,7 +168,7 @@ phone's passcode first; nothing is sent if the
 check is cancelled. On a phone
 without a passcode such a request can only be approved on the web.
 
-Under **Notifications** in the account menu choose, for each server, **Everything**
+Under **Notifications** in **Account** choose, for each server, **Everything**
 or **Only what needs me**. The choice appears once the server supports it and
 returns to **Everything** when you sign out or someone else signs in to that server.
 
@@ -193,22 +192,34 @@ locked takes only that notification with it; the others stay.
 **Home** is the first tab, one page you scroll. Pull it down to refresh it.
 Each part loads on its own, and a part this server does not offer is left out.
 
+At the top Agnes greets you by the first word of your name. **Ask Agnes anything** below it opens the
+message box; the suggestions under it, when this server has some for you, put their question into the box, where you can change it before you
+send it.
 - **Needs you** shows up to three items waiting on you, each with its title,
-  first line and age. Tap one to open it where you handle it. **Show all**
-  opens the full **Needs you** list; its **Home** button brings you back.
-- **Monitored indicators** shows up to four of the numbers you follow, with their
-  value, the change since the previous value, their period, the metric, app,
-  artifact query or usage number they come from and how old they are. A number that is out of date or has no value
-  right now says so. A change against a previous value of zero shows the
-  difference, not a percentage. New findings about these numbers show one line
-  each; a finding counts as delivered to you only once its line was on screen
-  while the app was open with nothing over it, and again when it changes. When indicator monitoring is off or follows nothing, the numbers you
-  pinned to Home on the web show instead.
+  first line and age. Tap one to open it where you handle it. Tap the heading, or **Show all** when there is more,
+  to open the full **Needs you** list; its **Home** button brings you back. If you are an admin, what waits on any admin
+  of this server is one row, **Needs an admin**, with its count.
+- **Your numbers** shows, as tiles, the same numbers as **Home** on the web: the ones an
+  admin set, the ones you pinned and the ones you follow, in the same order and
+  with the name, chart, comparison and target you chose there. The first four
+  show; **Show all** opens the rest, up to 30. Each number loads on its own, so
+  one that fails leaves the others alone. A number that is out of date, could
+  not be refreshed or that you can no longer see says so. New findings about
+  these numbers show one line each; a finding counts as delivered to you only
+  once its line was on screen while the app was open with nothing over it, and
+  again when it changes. With nothing pinned or followed, a line at the end of **Home** says where to pin numbers.
+- **Done for you** lists what your agents' schedules finished in the last seven
+  days, newest first, up to four: the agent, when it finished, the first
+  sentence of the result and how much of it waits on you. Tap one to open its
+  conversation.
 - **Today** lists today's meetings from your calendar and the issues assigned
   to you, when you connected them on the web. Tap one for a short brief of
   what changed since last time, with the sources it rests on and when it was
   prepared; briefs are prepared only when you ask, a few per minute. When a
   connection is missing or expired, a line says so with **Connect on the web**.
+
+**Your numbers** and **Done for you** follow the order you set on the web's
+**Home**. A section you hid on the web still shows here.
 
 The app keeps the last Home it loaded on the phone, for this server and
 account only, so without a connection it shows those values with
@@ -216,30 +227,28 @@ account only, so without a connection it shows those values with
 separately. Signing out, signing in again as someone else
 or a sign-in the server no longer accepts removes them.
 
-The **Apps and more** menu on **Home** opens **Apps** and **More**.
-
 ## Asking Agnes
 
-The round **Ask Agnes** button on **Home**, **Team** and
-**Artifacts** opens a short message box. Write your question and press
-**Send**: the app starts a new topic with Agnes, your default agent,
+**Ask Agnes anything** on **Home** and the Agnes button in
+**Artifacts** open a short message box. Write your question and press the
+arrow: the app starts a new topic with Agnes, your default agent,
 sends the message there and opens it in **Team**. Nothing is created until you
-press **Send**. In an artifact, **Ask Agnes** in the artifact's toolbar does the same, and the
+press the arrow. In an artifact, **Ask Agnes** at the bottom does the same, and the
 message carries the artifact's link so Agnes knows what you are reading;
 remove the link before sending if you do not want it. An artifact saved on the
 phone carries its link even without a connection. If the connection drops while
 the topic is being started, the app does not try again on its own: it asks you
 to check **Team**, where the topic shows if it was created, before sending
 again, and your text stays in the box. A message you type or dictate after
-**Send** stays in the conversation's message box and is not sent with it. When topics are turned
+you sent one stays in the conversation's message box and is not sent with it. When topics are turned
 off on this server, the box says that a new conversation cannot be started
 from there.
 
 ## Needs you
 
-The full **Needs you** list opens from **Show all** on **Home**. It lists the work still waiting on
+The full **Needs you** list opens from the **Needs you** heading on **Home**. It lists the work still waiting on
 you, the same as the **Needs you** section of your Inbox on the web, newest
-first; pull it down to refresh it, and scroll down to load older items. The
+first, and, if you are an admin, what waits on any admin of this server last, under **Needs an admin**; pull it down to refresh it, and scroll down to load older items. The
 number on the **Home** tab and on the app icon counts only the items that arrived or
 came back since you last opened the full list, like the bell on the web, so it
 clears when you open the full **Needs you** list while the items stay listed; the
@@ -254,11 +263,21 @@ opening its full **Needs you** list there clears its part of the number on the i
 - An item that only points to an artifact to read opens the artifact in the app.
 - An approval or a question waiting in a chat opens that agent's conversation
   or topic in the app, where you answer it. A chat that is not an agent
-  conversation, or any chat while agent conversations are off, opens in Safari.
+  conversation opens in Safari.
+- A yes/no question an agent flagged for you opens in the app. Answer **Yes**,
+  or **No** and say why. If the agent changed the question meanwhile, the app
+  shows the new wording before you answer.
 - Everything else you have to act on - a question from an agent working on a
   background task, a request for access to your artifact, an offer to take
   over an artifact, workflow approvals and tasks - opens in Safari, where the
   controls to answer it are.
+
+If your server has the Brain, what waits on you there is listed under **Brain: waiting on you**,
+below your other items. Tap an item to see what it would change and to **Approve**, **Reject** or
+**Dismiss** it, with a note if you like when you reject or dismiss; items that
+cannot be settled this way open in Safari. These items are not counted in the
+number on the **Home** tab. When only the Brain has something for you, **Home**
+says how many items wait there.
 
 Opening or reading an item does not clear it: it leaves the list once the work
 is handled, by you or by someone else. When nothing waits on you the list says
@@ -266,26 +285,37 @@ is handled, by you or by someone else. When nothing waits on you the list says
 
 ## Talking to an agent
 
-The **Team** tab lists your agents. Choose one to open your main conversation with it. Pull the
+The **Team** tab lists your agents like a chat list: your personal agent and Agnes first, then agents with something new, then the ones
+that wrote last. Each row shows the last message of your main conversation and when it came. Choose one to open your main conversation with it. Pull the
 list down to refresh it.
 
-- **Topics.** If topics are on for this server, the agent's name in the header
+- **The whole screen.** A conversation hides the tab bar; go back to see it.
+  Between messages you see when they came.
+- **Topics.** The agent's name in the header
   of the conversation is a menu: choose **Main conversation** or one of your
-  open topics, or **New topic…** to start one with a title. A dot marks a topic
-  with something you have not read. See
-  Topics with an agent for how topics work.
-- **Sending.** Type your message and press the send button. The message is
-  marked as sent once the server confirms it. If the connection drops before
-  that, the app puts your text back in the box and tells you to check the
-  conversation before you send it again; it never sends a message twice on its
-  own. If the server saved your message but the agent did not receive
+  open topics, or **New topic…** to start one with a title. Each shows when it was last active, and a dot marks a topic
+  with something you have not read. A number beside the name means other
+  topics have new messages. **All topics…** also lists your done topics;
+  the **⋯** beside a topic renames it, marks it done, reopens it or deletes it.
+  Deleting cannot be undone. A done topic can be read; choose **Reopen** to
+  write in it. See
+  [Topics with an agent](agent-topics.md) for how topics work.
+- **Sending.** Type your message and press the send button. You can
+  send more while the agent is answering: each message shows **Queued** and has
+  **Cancel**. The agent may answer a waiting message together with the current
+  one. If the connection drops before the server confirms a message, or the
+  server does not accept it, it stays in the conversation with the reason:
+  **Edit** puts it back in the box, **Discard** removes it. The app never sends
+  a message twice on its own. If the server saved your message but the agent did not receive
   it, the message stays in the conversation and the app says so; ask again in
   a new message if you still need the answer.
-- **Stopping.** While the agent is answering, the send button becomes a stop
-  button.
+- **Stopping.** While the agent is answering, a stop button appears beside the
+  send button. It stops the current answer; messages that are waiting are
+  answered next.
 - **Approvals and questions.** When the agent asks for your OK or asks a
-  question, a card appears in the conversation. An approval card shows the
-  agent, the tool, what will happen and why. Your answer is sent once; the
+  question, a card appears in the conversation and stays until it is answered. An approval card shows
+  what will happen, the agent, the tool and why, with **Allow**, **Deny** and
+  **Allow for this session**. Your answer is sent once; the
   card shows that it is on its way until the agent confirms it.
 - **Older messages.** Scroll to the top to load earlier messages.
 - **Latest.** While an answer is being written the conversation follows it.
@@ -318,13 +348,13 @@ answers an approval or a question card.
   accounts.
 - **Language.** Dictation understands Czech or English. It starts in Czech if
   your iPhone's first language is Czech, otherwise in English; change it in
-  **More** under **Dictation language**.
+  **Account** under **Dictation language**.
 - **On the iPhone or on Apple's servers.** The app recognises speech on the
   iPhone whenever the iPhone can. On iOS 26 or later the first dictation in a
   language may download Apple's speech model; the microphone shows the
   progress. When the iPhone cannot recognise the chosen language itself, the
   app asks once for that language whether to send your voice to Apple's speech
-  recognition servers or keep typing; change that answer in **More**. The app
+  recognition servers or keep typing; change that answer in **Account**. The app
   does not keep the audio.
 - **Permissions.** The first time, iOS asks to let the app use the microphone
   and speech recognition. If you said no, the app shows a short note with a
@@ -353,8 +383,11 @@ Answers look the way they do on the web:
   it as your next message. A suggestion with a gap to fill in goes to the
   message box instead, so you can finish it first.
 - **Sources.** An answer that names its sources ends with a short line, for
-  example *3 sources · 1 assumption*. Tap it to see what the answer used,
+  example *3 sources · 1 to check*. Tap it to see what the answer used,
   what it named without checking, and the assumptions it made.
+  Tap a source to open it; a source that points to a passage opens at that
+  passage. When an answer ran a registered metric, changed one, or was computed
+  straight from the data, the same line or its details say so.
 - **Files.** Files the agent made in the answer are listed under it. Tap one
   to download it and share it or save it to Files.
 - **Artifacts.** When the agent creates an artifact or publishes a new
@@ -370,6 +403,15 @@ Some parts of an answer still appear only on the web: generated views, answer
 summary cards, tables and key numbers inside the steps, and the cards for
 schedules, settings changes, secrets, connections, workflows, created agents
 and hand-offs.
+
+### When an agent asks for a login or a code
+
+The conversation shows a card with the site. Tap **Enter login** or **Enter
+code**, choose **Sign me up** to let the agent make an account, or **Decline**.
+The password or code goes to your Agnes server; the agent and the chat
+never see it. The app forgets it when you send it, close the card or leave the
+app. If the app says Agnes may have received it, check before you answer
+again. The item on **Needs you** opens the same conversation.
 
 ## Reading artifacts
 
@@ -394,16 +436,15 @@ on this phone whose title matches come first. A match on a Page opens that Page.
 On a wide screen the page stays on the left and the artifact opens on the right; a Space shows its list on the left. Before you choose
 anything, the right side offers the artifact you opened last. With the iPhone Duo half open like a laptop, the artifact is above the hinge and the list below it.
 
-Choose an artifact to read it in the app. The menu with the list icon switches
-between its **Home Page** and its other Pages, and the **More** menu shares its
-reader link, opens it in Safari and, if saved copies are allowed, saves it on the phone. Ask Agnes,
-editing and sharing settings stay on the web; comments are described below.
+Choose an artifact to read it in the app. The tab bar hides while you read; go back to see it. At the bottom are **Comments**,
+**Contents**, which switches between its **Home Page** and its other Pages, and **Ask Agnes**. On a wide screen they are at the top. The **⋯** menu shares its
+reader link, opens it in Safari and, if saved copies are allowed, saves it on the phone. Editing
+and sharing settings stay on the web; comments are described below.
 A link to another artifact, in an agent's answer or inside an artifact,
 opens that artifact in the app, on the Page, version and section it points
 to; tap **Back** to return to where you were. A link to an artifact on
 another of your servers switches the app to that server and opens the
-artifact there; **Back** then stays on that server, so use the account menu to
-switch back. Sharing and opening in Safari
+artifact there; **Back** then stays on that server, so use **Account** to switch back. Sharing and opening in Safari
 then use that version too. A Space that opens on its list of
 artifacts shows that list in the app, whether you choose it in the
 **Artifacts** tab, follow a link to it or pick its **Home Page** from the
@@ -432,7 +473,7 @@ phone** only if you already have saved copies. Each of your servers decides for 
 
 Swipe an artifact's row to the right, in any list, in search results or in a Space: an arrow appears, and when it is
 filled, lift your finger and the artifact is saved. Lift it earlier and nothing happens. You can also hold the row and choose **Save for
-offline**, or open the artifact and choose it in its **More** menu. The row says when it is saving and, if it could not save, why;
+offline**, or open the artifact and choose it in its **⋯** menu. The row says when it is saving and, if it could not save, why;
 a mark then shows that it is saved. To remove it, swipe its row to the left and tap **Remove from this phone**; the app asks first. The app saves the version you can read now, with all its Pages, its images, fonts and
 chart libraries. The menu's icon is then an arrow; the menu says how large the saved copy is and offers **Remove from
 this phone**. **Save for offline** is offered for a saved artifact only when its copy is locked because the artifact or its sharing changed,
@@ -470,13 +511,13 @@ What cannot be saved by you is not saved by itself either.
   opening it again on the web that soon after the previous opening does not bring it back; a later opening does. Without a connection since the app started, the app takes the moment it next connects as the moment
   you removed it. Signing out forgets this.
 - It is checked with the server like any saved copy, so after 14 days without a check it is locked, says so in its row, and opens again after the next check.
-- A passcode on the phone is needed here too. **Offline** under **More** says when nothing can be saved now and why.
+- A passcode on the phone is needed here too. **Offline** in **Account** says when nothing can be saved now and why.
 - When a save stops because the connection dropped, you left the app or Low Power Mode started, the app tries again
   by itself while it runs.
 - **Save for offline**, in the menu of the artifact or when you swipe its row to the right, saves all its Pages and moves it to
   **Saved by you**. Automatic saving never changes an artifact you saved.
 
-**More** → **Offline** shows once saving is offered in this session or something is saved. **Save what I read** turns automatic saving off for this server
+**Account** → **Offline** shows once saving is offered in this session or something is saved. **Save what I read** turns automatic saving off for this server
 and this account; the app asks whether to remove what is under **Recently read** too, and removes nothing
 else. The choice is remembered on this phone, also after you sign out. It covers what you opened on the web too. While it is off, recently read artifacts that stay are still checked, but newer versions are not downloaded. The same place shows how much space both
 groups use, and has **Remove recently read** and **Remove all**.
@@ -518,25 +559,25 @@ A passage comment you sent is marked in the text at once, also offline, with a l
 
 Until then you can change or discard a waiting comment: open it, or swipe its row or hold it. A changed one waits for **Send** again
 and keeps its place in the order. While the app is posting it you cannot change or discard it. Waiting comments are listed in the
-artifact's comments, with their number in its row in **On this phone**, and all of them under **More**. A row says what happened:
+artifact's comments, with their number in its row in **On this phone**, and all of them in **Account**. A row says what happened:
 
 - **May not have been sent**: the connection was lost before the server answered. The app only looks whether it
   arrived and never posts it a second time by itself; open it to check and to post it. When
   it may no longer read the comments there, the row says why and the app stops looking.
 - A reason, for example that commenting is no longer open to you, the artifact is in the trash, the version or the passage is
-  gone, or the server no longer offers saved copies: the text is kept and the app stops trying. Open it to change it and press **Post**, or copy its text under **More**. When the passage is
+  gone, or the server no longer offers saved copies: the text is kept and the app stops trying. Open it to change it and press **Post**, or copy its text in **Account**. When the passage is
   no longer in the text, you choose whether to comment on the whole document with the quote, keep it or discard it.
 - **Too many comments for now**: the app tries again later by itself.
 
 Waiting comments are removed when you post or discard them and when you sign out of that server; the question before signing out says how many.
 One you pressed **Send** on never expires; one that says **Not sent** and was never sent is removed 30 days after you last changed it.
 
-A Space that opens on its list is saved with **Save for offline** in its **More** menu, or with a swipe: the list, and every artifact in
+A Space that opens on its list is saved with **Save for offline** in its **⋯** menu, or with a swipe: the list, and every artifact in
 it that you can read and that can be saved, one after another, at most 100. The Space shows **Saving 8 of 14**; you can stop, and **Save for offline**
 continues later with what is missing. **What is not saved** names the others and why. A Space inside the Space is
 not saved with it. A Space whose home is a written page is saved like any artifact, without the artifacts in it. On mobile data or in Low Data Mode the app asks first, and again when the artifacts need more than 500 MB.
 Saved artifacts of a Space are ordinary saved copies: removing the list removes only the list.
-Its artifacts stay until you remove them one by one, with a swipe, or with **Remove all** under **More** → **Offline**. A title you cannot open is kept in the list as a title only.
+Its artifacts stay until you remove them one by one, with a swipe, or with **Remove all** in **Account** → **Offline**. A title you cannot open is kept in the list as a title only.
 Without a connection the Space opens its saved list; the artifacts that are not saved say so. The list is refreshed with the checks.
 A Space is never saved with its artifacts by itself; a Space whose home is a written page is kept like any artifact you opened.
 
@@ -572,9 +613,8 @@ else and an expired sign-in remove them.
 
 ### Comments on an artifact
 
-While you read an artifact, the speech bubble at the top opens the comments of
-the Page you are reading; it is filled when some of them are open, and **Open**
-in the panel says how many. On the open iPhone Duo, and on a large iPhone held
+While you read an artifact, **Comments** at the bottom (the speech bubble at the top on a wide screen) opens the comments of
+the Page you are reading and shows how many of them are open. On the open iPhone Duo, and on a large iPhone held
 sideways, the comments take the place of the list in its column, so the artifact
 stays in full view: you can scroll it, select another passage to comment on, or
 tap a marked one while they are open. **Done** brings the list back as it was.
@@ -604,7 +644,7 @@ A link to a comment opens the artifact with that comment; when the comment
 cannot be found, the list of comments opens.
 
 Choose a comment to read its replies and to reply. **Comment on the whole
-document** writes a new one; the line above the box says which artifact, Page
+document** at the bottom of the panel writes a new one; the line above the box says which artifact, Page
 and version it is about. Type `@` and the first letters of a name to mention
 someone who can read the comment; the people you mention show as labels you can
 remove. Nothing is sent until you press **Post**, or **Send** without a connection. Pictures in comments are not
@@ -613,6 +653,13 @@ shown in the app, and a link asks before it opens.
 An Editor can choose **Mark addressed** (in the current version, with an
 optional note), **Dismiss** or **Reopen**; you can **Withdraw** your own open
 comment. Deleting a comment and adding pictures stay on the web.
+
+Under a comment and every reply you see its Reactions: thumbs up, thumbs down and
+a heart. Tap one to give it, tap it again to take it back. Press and hold to see
+who gave it. You cannot react to your own comment. In an artifact saved on the
+iPhone, or with no connection, Reactions only show. If the app says **Sign in
+again to react**, press **Sign in again**. You stay signed in and nothing saved on
+the iPhone is lost.
 
 A comment you have not posted is kept on this iPhone until you post it or sign
 out of that server, or for 30 days after you last changed it; one you pressed **Send**
@@ -624,7 +671,7 @@ without a box to write in.
 
 ## Opening apps
 
-**Apps**, in the **Apps and more** menu on **Home**, lists the apps you can open, with the same **All**, **Mine**
+**Apps**, in **Account**, lists the apps you can open, with the same **All**, **Mine**
 and **Shared with me** choice and a **Search apps** box. Choosing an app opens
 it in Safari. The first time, Safari may ask you to sign in to this server:
 the app's sign-in is not shared with Safari, so you sign in there once, the
@@ -637,11 +684,12 @@ iPhone app opens only `https` addresses, so open that app from your computer.
 The **Artifacts** tab and **Apps** appear only when artifacts or apps are on
 for this server.
 
-## More
+## Account
 
-**More**, in the **Apps and more** menu on **Home**, shows the account you are signed in with and this
-server's address. **Open Agnes in Safari** opens the server's home
-page; the rows under **On the web** open Settings, your Inbox, your Library,
+The person button on every tab opens **Account**: who you are signed in as, your **Servers**,
+**Apps**, **Offline**, waiting comments, **Notifications**, dictation, **What’s new** in the app and the app's version.
+Under **Agnes on the web**, **Open Agnes in Safari** opens the server's home
+page and the other rows open Settings, your Inbox, your Library,
 Knowledge, Workflows, Channels, the Documentation and What's new in Safari
 with one tap. Safari may ask you to sign in to this server once, because the
 app's sign-in is not shared with Safari. **Dictation language** chooses
@@ -660,15 +708,13 @@ plugin access has changed. The app then keeps the conversation readable but turn
 off the message box, shows the server's explanation above it and stops trying to
 reconnect. Start a new topic, from the notice or from the topics menu, to keep working
 with the same agent; a message the server did not take moves with you into that new
-topic. If topics are switched off on your server, an administrator needs to turn
-them on before you can start a new conversation with this agent in the app. When the
+topic. When the
 server only could not start the conversation this time, the app shows why and stops
 retrying on its own; tap **Retry** when you want to try again.
 
 ## Signing out
 
-Choose **Sign out** in **More**, or open the account menu (your
-profile icon) on the Home, Needs you, Team, Artifacts or Apps list and choose
+Open **Account** (the person button) and choose
 **Sign out** (**Sign out of** the server, when you use several). It signs
 you out of the server on screen only. The app
 asks the server to revoke its token and removes it from the iPhone either way,
@@ -694,13 +740,11 @@ access tokens**.
 
 ## If something does not work
 
-- **Agents are off on this server.** Agent profiles or agent conversations
-  are switched off; ask an administrator.
+- **Agents are off on this server.** Agent profiles are switched off; ask an
+  administrator.
 - **You do not have access to chat.** Your account can sign in but is not
   allowed to chat; ask an administrator for access. Signing in again does not
   change this.
-- **Topics are missing.** Topics are switched off on this server; your main
-  conversation with each agent still works.
 
 ## Tips
 

@@ -355,58 +355,26 @@ Microsoft account yet.
 
 *(Technical example omitted from the public copy.)*
 
-### Counts over filenames and document text
+### Count, average and group files and passages with SQL
 
-Ask your agent how many files in a Collection match a title, how many have identical
-prepared content, or how often a whole word occurs in a series. You can specify
-a date range using dates in the filenames, for example `2025-03-14`,
-`20250314` or `14.03.2025`. If a matching title has an ambiguous or missing
-date, the agent reports that the dated count is incomplete. The answer can group
-files by month and show how many contain the word. Without a title, the
-counts cover every file of the Collection, up to 256 files. One file that could not be read
-for search, such as a rejected one, makes such a count incomplete. A Collection total covers
-every matching file you can read there. A folder total requires checking file
-IDs and paths against the complete inventory and counting only the matches in that folder.
+Ask your agent for a count, a list or an average over your files: how many files match
+a title, how many have identical content, how many documents mention a phrase. The agent, or you, runs one read-only SQL `SELECT` over three tables:
+`files` (name, type, size, content hash, folder path, status, link to the source, dates), `chunks` (the
+passages with their text) and `collections` (name and the connected system a collection mirrors). Each table holds only what you may read. The query has a row
+limit and a time limit, and a query that would read too much is refused with a hint to
+filter by collection, folder or file type first. Words match whole and exactly, so
+another form of a word must be listed too, and a file without searchable text is not
+counted. An administrator can switch the tool off with `collections_sql`.
 
-For files with the same title, equal SHA-256 hashes confirm identical prepared
-text. Files with different hashes may still be revisions of the same source.
-The agent cites the original URL when available and otherwise identifies the file by its ID.
+*(Technical example omitted from the public copy.)*
 
-Use the plain title or the text inside the filename's markers in a search result,
-omitting only the final prepared extension. For example, use `Travel Policy.docx`
-for `Travel Policy.docx.md` and `Travel Policy` for `Travel Policy.md`.
-
-The calculation uses your current visible inventory and the full prepared text
-of each matching file. It works on already indexed files. If the agent cannot
-verify coverage, it reports an incomplete result. The same operation is available
-with `agnes collections document-counts` and the MCP tool `collections_document_counts`.
-
-### How many documents mention something
-
-Ask your agent how many documents mention a word or phrase, or to list every
-one. The agent answers with the number of documents you can read that contain
-it, names up to 50 of them with a passage from each, and tells you when the
-number is incomplete, for example when some files have no searchable text, such
-as spreadsheets or files still being processed. The number
-counts documents that mention the words, not documents that are about the
-subject. Words match whole and exactly, so a plural or another form is counted
-only when the agent asks for it too. In rare cases a longer word split between two
-passages of a file counts as its shorter part, so the number can be a little high.
-On a very large set of files, counting a
-very common word or a phrase of common words can run out of time, and the agent
-then has no number to give. This is on unless your administrator turns it off.
-
-From the command line, repeat the option for each form:
-
-```bash
-agnes collections search "incident" --count-mentions incident --count-mentions incidents
-```
+Equal content hashes (`sha256`) confirm identical content. Files with different hashes
+may still be revisions of the same source. The same operation is the MCP tool `collections_sql`.
 
 ### Cited lists and totals from complete pilot tables
 
 For pilot Collections with a verified source inventory, use
-`agnes collections exhaustive-query` or the MCP tool `collections_exhaustive_query`
-with your own account. It can list distinct values, sum amounts in one unit
+`agnes collections exhaustive-query` with your own account. It can list distinct values, sum amounts in one unit
 or join related records and cites the source lines and revisions.
 For supported connected XLSX workbooks, citations show the original worksheet
 and cells. Direct UTF-8 CSV files and supported plain HTML tables cite their

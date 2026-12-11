@@ -35,7 +35,7 @@ Agnes is a source-available, self-hosted AI harness. One instance serves one org
 | Storage and code | Object storage, git hosts and marketplace repositories, package and extension repositories | Data distribution, artifact files, skills, semantic models |
 | Operations | The operator's OTLP / logging backend, webhook receivers, public ACME CA | Telemetry export, signed outbound events, TLS certificates |
 
-Inbound events from external systems (Jira webhooks, Slack and Teams events, SharePoint change notifications, telephony callbacks) are signature-verified.
+Inbound events from external systems are verified before they are processed: Jira webhooks, Slack and Teams events and telephony callbacks by signature, SharePoint change notifications by a secret agreed with each subscription.
 
 ```mermaid
 flowchart LR

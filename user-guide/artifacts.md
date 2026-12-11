@@ -39,7 +39,7 @@ There are four ways in (five where your administrator has turned on the browser 
   and upload an HTML or Markdown file, or paste Markdown.
 
 - **A new report.** At Artifacts, choose **New** → **New report**. Agnes
-  opens a chat and builds a decision report from your organization's starter:
+  opens beside the list and builds a decision report from your organization's starter:
   the recommended design system and document type, and a skeleton whose numbers
   say "not configured" until Agnes connects them to your data. A decision report brings together a decision, the numbers supporting it, and the next action. The chat first looks at the catalog entries you can read, suggests decisions from them and names the metric behind each suggestion.
 
@@ -220,6 +220,27 @@ cannot embed turns the embed back into a link. Where embeds are off, the
 choice is not offered and a link that is already marked keeps its marker.
 When you publish from the editor and a Google file will only show as a link,
 the publish dialog says so.
+
+### Your defaults for new artifacts
+
+In Settings → Artifacts you choose once how your new artifacts start:
+
+- **Who can see them.** **Only me**, or **Everyone** signed in to Agnes. A public link can
+  never be a default.
+- **Language.** One or two languages. With two, your assistant writes one document in both, the
+  first one shown by default. Empty means the language of the conversation.
+- **Design system.** **Ask me**, **None**, or a specific one your assistant then uses without
+  asking.
+- **Writing style.** **None**, or a specific one.
+
+The choices also apply to artifacts your assistants create for you, and after creating one they
+tell you when it became visible to everyone. What you say about one artifact wins: ask to "keep
+this one private" and it is private from the start. Artifacts you already have do not change.
+
+With **Everyone** chosen, an artifact still starts private when nobody is driving the run that
+creates it (a schedule, a trigger, another agent, a shared Slack or Teams thread), when it uses
+shared live data, and when it is a sheet. Only you can change these settings: your assistants can read them, not change
+them. From the command line, `agnes artifact defaults` shows them.
 
 ## Writing and editing in the browser
 
@@ -436,6 +457,17 @@ goes away when you publish or discard the working copy.
   If you publish through the CLI or an agent, they can name a different design
   system than the header: Agnes refuses that (`design_system_conflict`) instead of
   guessing, so change one of the two.
+  To get the same look when you publish Markdown from the CLI, the API or an
+  agent, start the document with the same header, naming the design system by
+  its id and version (`agnes design-system show <slug>` lists them; a slug is
+  refused):
+
+  *(Technical example omitted from the public copy.)*
+
+  `--design-system` on `agnes artifact create` or `update`, or `design_system`
+  in the request, does not style a Markdown page on its own: without the
+  header it only records which design system the version was written with,
+  and the page keeps the default look.
 - **Preview.** **Preview** shows the saved text exactly as a reader would see
   it. Nothing is published.
 - **Publish.** **Publish** makes a new version of the artifact, or, for a new
@@ -541,7 +573,7 @@ approval card nobody answers. It publishes with the `artifact_create_from_file` 
 sandbox and passes the path, so a large report never has to fit in a tool argument; the file is
 read inside the sandbox. The tools call the same routes as the command line, so the same rules hold: an
 agent can only add versions to artifacts it can edit, an artifact starts private unless the agent
-asks for wider reach, and making it visible to everyone still waits for a person. List the tools
+asks for wider reach (your own **Everyone** default is not used here), and making it visible to everyone still waits for a person. List the tools
 when you ask for the schedule and they are approved for its unattended runs when it is saved.
 
 ## Let an agent edit content
@@ -933,6 +965,8 @@ what the link shows. The cover comes from one of four places, in this order:
    table with more than six columns gets no such picture.
 3. **rendered** — a screenshot Agnes takes in the background, usually
    within a minute of publishing, of a version that has neither of the above.
+   On Kubernetes each screenshot starts its own browser, so it usually takes
+   15 to 25 seconds and can take up to about a minute.
    It is never taken when readers see their own data (`viewer`), when the
    artifact reads live data from tools, shared data from a table whose access
    rule depends on the time, or has a password; setting a password
@@ -1039,6 +1073,7 @@ The idea is simple: **the author publishes versions, everyone else
 comments.**
 
 - **Passage comment** — select text on the document and comment on it. Where your administrator has turned on Spaces, selecting text in the document you are reading shows a small **Comment** button next to the selection; it opens the review page of the version you are reading with the composer already holding that passage. The button does not appear when the document menu is hidden or switched off, or when you may not comment. If the passage is not in that version, Agnes says so instead of guessing. Nothing is sent until you press **Comment** in the composer.
+- **Copy text** — select text in an artifact opened in Agnes and choose **Copy text** next to the selection to put it on your clipboard. Use it while **Comments** is open: there the selection goes straight into a new comment, so the keyboard shortcut does not copy it, and the **Comment** button is not shown because you are already commenting.
 - **Passage link** — select text in the document you are reading and choose **Copy link** next to the selection. The link opens the version you were reading scrolled to that passage, highlighted for a few seconds, so it keeps pointing at the same text after the author publishes a new version. A link to a document that keeps its own place in the address (a tab, a view) keeps that place too. The link gives nobody access: whoever opens it still needs to be able to read the document. If the passage is not in that version, or appears there more than once, the document says so and stays where it is. Every reader gets the button, except while presenting or viewing as another person; in the classic reader it needs the document menu, and it is not offered when the author hides **Copy link** under *Menu shortcuts*. If your browser blocks the clipboard, the link is shown for you to copy. A passage link you already have still works with the menu off, and still lands on the passage when you first have to sign in or enter the document's password.
 - **Document comment** — a longer note about the whole version, for example
   a full suggested rewrite. This is also what a reader's own AI assistant
@@ -1156,6 +1191,14 @@ in the older one) and a small counter steps between them. Both versions
 scroll together while **Scroll both versions together** is ticked; untick it
 to scroll each one on its own. This works the same in the compare dialog on
 the artifact's page and on the visual diff page of the artifact's link.
+In the full-page viewer on a phone, **Side by side** shows one version at a
+time at full height, the newer one first. The **v1 | v2** switch at the top
+shows the other one at the same place, and **Change…** beside it picks another
+older or newer version to compare; with more than six versions it has a
+**Find a version…** field. The counter shows the changes between the two versions,
+and its arrows step through the changes in the version shown, going on from
+where you are after you switch. Turning the phone or resizing the window past
+768 px keeps your place.
 
 ### Collecting answers from a form in the document
 
@@ -1218,12 +1261,11 @@ comment, whether its quote is still there, appears more than once, or is gone.
 
 An Editor sees **Incorporate into a new version** on every open comment of
 an artifact that still takes versions (not Final, not in the trash). It opens
-a chat with Agnes about that artifact, pre-filled with a request to
-work exactly that comment into a new version and mark it addressed there.
-The request is **never sent by itself** — read it, change it if you like,
-and send it when you are ready; you can also type something else instead.
-The comment's title is shown beside the chat's *Discussing:* line so you can
-see which one the request is about.
+Agnes beside the artifact in a **new topic**, with a request to work
+exactly that comment into a new version and mark it addressed there ready in
+the message box. The request is **never sent by itself**: read it, change it
+if you like, and send it when you are ready; you can also type something else
+instead.
 
 Agnes then reads the comment, edits the current source and asks for
 your **approval** before it publishes the new version and again before it
@@ -1244,9 +1286,9 @@ Where redesigned artifact settings are enabled, the management page has three vi
 - **Connections**: knowledge links, Pages and Spaces. Space membership does not grant access to independent members; Pages inherit the parent artifact's access.
 - **Settings**: sharing and comment permissions, reader experience, publication and validity, live data, Ask Agnes, webhooks and ownership.
 
-The right column shows saved access, named recipients where you may see them, owner, your role, live data and the content and design systems of the published version. Your private labels and watching options stay under **For you**. Collapsed sections summarize saved outcomes: **Spaces** names the spaces the artifact is in ("In 2 spaces: Sales, Q4", "Not in any space") or says it is a space and how much it holds, and **Sharing** adds the collaboration rules you changed from a new artifact's ("Comments private · Asks for answers"). Switching views or collapsing sections keeps unfinished settings; leaving the artifact asks before discarding them.
+The right column shows saved access, named recipients where you may see them, owner, your role, live data and the content and design systems of the published version. Your private labels and watching options stay under **For you**. Switching views or collapsing sections keeps unfinished settings; leaving the artifact asks before discarding them.
 
-**Publication & review** saves **Draft** or **Final** with its validity settings. A reminder may use the instance default, be off or have a custom lead time; an administrator's enforced lead time cannot be overridden. Final remains editable and does not change sharing or live-data access.
+**Lifecycle** saves **Draft** or **Final** with its validity settings. A reminder may use the instance default, be off or have a custom lead time; an administrator's enforced lead time cannot be overridden. Final remains editable and does not change sharing or live-data access.
 
 **Reader experience** offers document only, a document
 with presentation available from its menu, or presentation first. Reader-menu
@@ -1258,7 +1300,7 @@ section still open that section. The right column holds owner and personal
 context; personal labels and watches do not configure the document for other
 people.
 
-**Publication & review** contains the published phase, **Valid until** and
+**Lifecycle** contains the published phase, **Valid until** and
 reminders. Owners choose a **Reminder agent** from the agents they can run;
 an existing assignment is preserved when it is not in the available list.
 When validity ends, the page flags the content for checking while
@@ -1271,7 +1313,7 @@ and organize its Pages or space members without reopening it as Draft.
 The status stays Final unless you explicitly change it. Without this feature,
 the existing Final content protection remains in effect.
 
-**Add to the Brain.** When the Brain is on, marking an artifact Final can also add it to the Brain as a **Brain Artifact**. Every place that marks Final (the artifact page, the list, the status bar in the reader and the bulk bar) opens the same small window. It shows who can read the artifact, an **Add to the Brain** box that is ticked, and a description you can edit; the description is what search and the Brain page show about it. Agnes picks the domain; you do not. Untick the box for a plain Final. Only the owner or an admin can add; an editor sees **Ask the owner to add it to the Brain.** and the artifact is still marked Final. In a bulk action the box applies to all selected artifacts you own, and the descriptions stay as they are.
+**Sourced for the Brain.** When the Brain is on, marking an artifact Final can also make it a source for the Brain, a **Brain Artifact**. Every place that marks Final (the artifact page, the list, the status bar in the reader and the bulk bar) opens the same small window. It shows who can read the artifact, a **Sourced for the Brain** box that is ticked, and the artifact's **Summary**, which you can edit. Conversations check it before other artifacts, only for people who can open it, and read the summary to decide whether to open one; search and the Brain page show it next to the artifact. It is the artifact's own summary, so a change here shows everywhere. Agnes picks the domain; you do not. Untick the box for a plain Final. Only the owner or an admin can source it; an editor sees **Ask the owner to source it for the Brain.** and the artifact is still marked Final. In a bulk action the box applies to all selected artifacts you own, and the summaries stay as they are.
 
 A Brain Artifact shows a **Brain Artifact** badge with its domain and a **Remove** button for the owner, an admin or a Domain Owner of that domain. Removing it leaves the artifact Final and keeps an admin's batch from adding it again. Moving it back to Draft or to the trash takes it out of the Brain. Brain Artifacts are listed on their Brain's page and found first in search; nothing is pushed into conversations.
 
@@ -1515,14 +1557,14 @@ browser at a few sizes can miss layouts, interactions and slow content.
 ### When a render does not run
 
 A render that could not run says so with `status: failed` and a reason, for
-example `timeout` or `runner_unavailable`; a request while too many renders
-wait is refused with `render_queue_full`. That says nothing about the page
+example `timeout` or `runner_unavailable`, and `agnes render` exits with code 1;
+a request while too many renders wait is refused with `render_queue_full`. That says nothing about the page
 itself. A failed render is not retried by itself; ask again.
 
 ## Decisions
 
 Comments say what people think; **decisions** record what was decided. Open
-the **Decisions** card on the artifact's page to see them, newest first: each
+the **Decisions** tab in the artifact's panel to see them, newest first: each
 has an outcome (accepted, rejected or deferred), who decided and when, the
 version it belongs to and, when an Editor linked them, the comments it came
 from. Expand a row for the full statement and rationale. Everyone who can
@@ -2033,7 +2075,10 @@ older than one refresh period, are from an earlier day, or the last update
 failed, the status bar and the artifact viewer's data menu say **Numbers as
 of** *time* (the time the oldest number on the page was fetched), add **The
 last update failed.** when it did, and name the numbers that are not shown or
-not computed yet. Numbers from an earlier day keep the period they were
+not computed yet. On a report that opens all its numbers in one request, the
+artifact viewer also says why the numbers you just opened were not shown, for
+example that you have no access to the data behind them or that a usage limit
+was reached. Numbers from an earlier day keep the period they were
 computed for: a report set to *today* shows yesterday's figures for yesterday
 until the new ones arrive, and their verification says the dates moved. If
 fetching newer numbers fails for a passing reason (the tool timed out, was
@@ -2134,6 +2179,14 @@ or not the report shows its document menu:
   expired. The **Connect** link next to it opens
   Connections for that tool in a new tab; connect,
   come back and reload the report.
+- **Which** *tool* **account should this page read?** (with the tool's name).
+  You connected that tool more than once, for example a work and a personal
+  account, and Agnes never picks one for you. The notice lists your
+  accounts by their names: choose one and the numbers load with it. The
+  choice is kept for this report and only for you; other reports ask on their
+  own. Change it later in the **Data** menu of the report, or on the page the
+  status bar links to in a shared report. If you disconnect the account you
+  chose, the report asks again. With one account connected nothing is asked.
 - **No access to** *tool* **for these numbers.** The tool, your access to
   it, or the report's permission to use it was turned off. Connecting again
   does not help; ask the report's author or your admin.
@@ -2414,7 +2467,7 @@ design system. Publishing opens the new artifact. On the Systems tab,
 **What can you make here?** (the ⓘ button) lists what you can ask for, under
 **Pages** (Report, Deck, Living page, Live dashboard) and **Apps** (Team tool,
 Form). Pointing at one shows a short animation of the result and the prompt;
-**Ask Agnes** opens a new chat with that prompt filled in, and the copy button
+**Ask Agnes** opens your home conversation with that prompt filled in, and the copy button
 copies it. Where Apps are off it's called **What can artifacts do?** and lists
 the pages only. When All or Mine is empty, the same choices show
 in full, with **New page**.
@@ -2579,23 +2632,29 @@ those labels are shown first on every row.
 
 ### The artifact viewer
 
-Where an admin has turned on the new artifact viewer, selecting an artifact
-on the Artifacts page opens it in Agnes on the whole screen, with live
+Selecting an artifact on the Artifacts page opens it in Agnes on the whole screen, with live
 data and forms working as on its own link. A slim bar on top has Back, the
-title, its status, the version picker (pick an older version to read it in
-place), **Ask Agnes**, **Present** (full screen, Escape to leave),
-**Share**, a **⋯** menu with the links to copy, **Watch…**, **Settings…**,
-**Rename…**, the link and password actions and the trash, and the panel
-button at the far right. Where the web editor is on, an Editor also sees a
+title (click it for the artifact's menu), its status, the version picker (pick an older version to read it in
+place), the **Comments** button with the number of open comments, which opens
+the panel, **Ask Agnes** and, for the owner, **Share**. The title's menu
+has **Present** (full screen, Escape to leave), **All versions…**, the links to
+copy, **Watch…**, **Settings…** (**Details…** if you can't manage the
+artifact), **Rename…**, the link and password actions and the trash. Where the web editor is on, an Editor also sees a
 pencil: it opens the editor, or editing with Agnes when the page has
 content the editor can't keep, and on a Final artifact it opens Settings so
 you can reopen it as a draft first. One notice under the bar tells you what changed
 since you last looked, that you are on an older version, that someone asked
-for access, or that the artifact is in the trash. The panel button opens the
+for access, or that the artifact is in the trash. The **Comments** button opens the
 panel on the right, next to the artifact (on a smaller screen the left menu
-folds while it is open), with four tabs: **Comments** (narrow them with the filter
-button), **Versions** (with **Compare**), **Decisions** and **Details**
-(summary, related artifacts, facts and your tags). In **Comments** the box
+folds while it is open), with the tabs **Comments** (narrow them with the filter
+button) and **Decisions**, plus **Suggested changes** and **Source** on a Brain
+page that has them, and a **Agnes** tab that **Ask Agnes** opens. The artifact's versions (with **Compare**) and its details
+are not in the panel: they are sections of the sheet that **Settings…** or
+**Details…** opens. Its **Details** section shows the summary, **Related**
+(the artifacts linked by hand, its **References** and what it is **Referenced
+by**, with **Show map**, described below),
+**About** (owner, version, your role and dates) and **My labels**; its
+**Versions** section lists every version, with **Compare**. In **Comments** the box
 for a new comment sits at the top. While the tab is open, selecting text in
 the artifact puts it straight into that box; if you have already started
 writing, your comment stays on its passage and **Move it there** moves it to
@@ -2606,9 +2665,13 @@ order their highlights appear, then comments whose passage isn't on the version
 you're reading. Newest first and oldest first are the other choices. Clicking a
 highlight in the artifact scrolls the panel to its comment, and **Reply** works
 on resolved and dismissed comments too. **Settings…** opens one
-sheet for who sees it, comment rules, lifecycle, readers, Ask Agnes,
-live data, who opened it and notifications; each change applies as soon as
-you make it, with no Save button.
+sheet grouped as General (name, lifecycle, summary, related, nearby
+artifacts, about and your labels), Access (sharing, link, comments and who opened it), Publication
+approval, Versions, Reader view (how it opens, presentation, the document menu
+and Ask Agnes), Space and pages, Data, Notifications and Ownership; a
+group you have nothing in is left out, and someone who only reads it sees
+**Details…** with the groups they can see. Each change applies as soon as you
+make it, with no Save button.
 
 Under every comment and every reply you can give a Reaction: thumbs up, thumbs
 down or a heart. All three always show under every comment and reply: a
@@ -2616,12 +2679,15 @@ Reaction nobody gave is a faint grey icon, and once someone gives it, it turns
 amber (the thumbs) or red (the heart) with its count, and yours is also shown
 pressed. You give one Reaction per comment; click it again to take it back, or
 click another to switch. Rest the pointer on a count
-to see who reacted. Anyone who may reply can react, on open and resolved
+to see who reacted; on a phone or tablet, press and hold the Reaction instead (a
+Reaction you can't change shows who gave it, and why you can't change it, when you
+tap it). Anyone who may reply can react, on open and resolved
 comments alike, but never to their own comment, where they only show.
 Nobody is notified of a Reaction, and deleting a comment removes its Reactions.
 You can always take back a Reaction you gave, even after comments close. Only
-you, in your own browser, can react: a token, the command line or an assistant
-acting for you cannot.
+you can react, in your own browser or in the iPhone app: the command
+line, another token or an assistant acting for you cannot. If the app says
+**Sign in again to react**, press **Sign in again** there.
 
 A reader opens the version readers see; an Editor reads the current version,
 and the version picker says which version readers see when it is another one.
@@ -2670,8 +2736,9 @@ same menu at any time. A link inside the document to another page or version
 of an artifact opens it in the viewer when you click it; where the browser
 can't tell it was your click, you are asked first. In the **⋯** menu, **Copy
 link** copies the page and version you are reading, **Print…** opens the
-document on its own in a new tab to print it, **Open in Agnes chat**
-starts a chat about it when Ask Agnes is not offered, and **About
+document on its own in a new tab to print it, **Ask Agnes about this
+artifact** opens Agnes beside it when the page has no Agnes button of
+its own, and **About
 artifacts** explains artifacts; an author can hide the copy link, chat and
 About items from readers. A comment's author and an Editor can delete it, and
 **Copy link** on a comment copies a link straight to that thread. When a space
@@ -2802,41 +2869,35 @@ own, opening a result that matched on a Page opens that Page. Only the first
 five results are shown, and **Show N more results** reveals the rest of the
 results that are loaded.
 
-Artifacts can point at each other. The **Knowledge map** card on an artifact's
-page shows those relations two ways, switched with the **Map | List** control
-(Map is the default, and your last choice is remembered in this browser). The
-List view has three lists:
+Artifacts can point at each other. Open an artifact, click its title, choose
+**Settings…** (or **Details…** if you can't manage it) and go to **Details**: its **Related**
+section lists the connections in up to three groups, each with its count:
 
-- **Related** — artifacts an Editor linked by hand. Editors can search for an
-  artifact they can open and add it, or remove a link; it shows on both
-  artifacts.
-- **References** — artifacts this document links to. Agnes finds them by
+- **Related**: artifacts an Editor linked by hand. Editors add one with
+  **Add related** (search for an artifact you can open) and remove one from
+  its row's menu; the link shows on both artifacts.
+- **References**: artifacts this document links to. Agnes finds them by
   itself whenever a new version is published.
-- **Referenced by** — artifacts whose documents link here.
+- **Referenced by**: artifacts whose documents link here.
 
-You only see links to artifacts you can open; the others are left out
-entirely.
+Each row opens that artifact. A group with nothing in it is left out, and with
+no connections at all the section says "Nothing linked to or from it yet." You
+only see links to artifacts you can open; the others are left out entirely.
 
-The Map view draws the same connections, plus the artifact's decisions. It shows this artifact in the middle with the artifacts it is connected to
-around it: thin solid lines are related links, solid arrows are references, dotted
-lines are decisions and dashed arrows mean one decision supersedes another. This artifact is the larger blue square, a final artifact a green circle and a draft an amber circle. A legend under the map names every colour and line style it uses. The side panel shows the selected node
-(this artifact at first) and its connections grouped by type. Each
-artifact in the panel is a link to that artifact's page, and a decision opens in
-the Decisions card; hover or focus a row to highlight its node, and use the
-coloured dot to select it instead. Click an artifact on the map to select it, which keeps its neighbours in
-focus and fades the rest, click the empty background to go back to this artifact,
-and double-click to open one. Zoom with the zoom buttons or Ctrl/Cmd and scroll, so
-the page keeps scrolling normally. *Force* and *Rings* switch between a free layout
-and rings around the centre; large maps start as rings until you choose, and your choice is remembered in this browser. Decisions recorded on the artifact
-appear as diamonds coloured by outcome (purple accepted, red rejected, orange deferred, grey once superseded), linked to the
-artifact; selecting one offers *Show in Decisions*; a selected artifact other than this one offers *Open artifact*. With no connections the
-card says so.
+When the artifact has links or decisions, **Show map** opens the **Knowledge map**: it
+draws the same connections, plus the artifact's decisions, with this artifact
+in the middle and the artifacts and decisions it is connected to around it,
+each as a dot coloured by kind. Scroll to zoom. Click a dot to select it: under
+the map you see what it is (for example *Artifact · Final* or *Decision ·
+Accepted*) and its title, with **Open artifact →** for an artifact or **Show in
+Decisions** for a decision, which closes the map and opens the Decisions tab.
+Click the empty background to clear the selection, and **Close** to leave the
+map.
 
-The **Links to share** card lists where the artifact can be opened: the reader
-link, the review link, the presentation link and the raw link, each with a
-copy and an open button. The arrow beside **Copy link** in the page header
-copies any of the four. In the command line the Knowledge map is
-`agnes artifact connections`.
+The links to share the artifact (the reader link, the review link, the
+presentation link, the raw link and the link for a screen) are in the title's
+menu: **Copy link**, and the others under **More links**. In the command line
+the connections are `agnes artifact connections`.
 
 ## Following and presenting
 
@@ -2879,8 +2940,8 @@ copies any of the four. In the command line the Knowledge map is
   fresh its live data is. Below that: *Copy link* (and, if you own the
   document, *Share*, which opens the sharing dialog) and *Comment*, then
   *Present as slides*, *Version history* and *Download Markdown*, then
-  **Ask Agnes** (or *Open in Agnes chat*) to ask questions about
-  the document or have Agnes work with its data — see the next
+  **Ask Agnes**, which opens the artifact's page with Agnes beside
+  it, to ask questions about the document or have Agnes work with its data — see the next
   section — and *Copy for an AI assistant*, which copies the link with
   instructions for your own assistant.
 - In any chat, an answer built from an artifact lists it by title in its
@@ -2891,7 +2952,8 @@ copies any of the four. In the command line the Knowledge map is
   [Artifacts in a conversation](chats.md#artifacts-in-a-conversation).
 - **Present** shows an artifact as slides — choose *Present as slides* in the
   document menu. A deck that runs its own slide controls opens as its
-  author built it, and *Present as slides* still works.
+  author built it, and *Present as slides* still works. A slide smaller than
+  the screen is enlarged to fill it, keeping a margin, up to twice its size.
 - **On a phone**, a deck of fixed-size slides shows each slide whole, scaled
   to fit. Held upright, the deck becomes a scrollable stack of full-width
   slides, with a short hint to turn the phone; the arrows and the slide list
@@ -2924,31 +2986,30 @@ reloading the page.
 
 ## Asking Agnes about an artifact
 
-Each artifact has **one conversation** per reader in New chat, with
-the document shown beside it.
+**Agnes** on the artifact's page at Artifacts, **Ask
+Agnes** in the document menu and an old link to the chat page all open
+**Agnes beside the page**, on the artifact's own page, in your Artifacts
+topic. Agnes knows which artifact you are looking at, and which version
+when it is not the current one, and the topic is under Agnes in
+Agents like every other. *Incorporate into a new version* on a
+comment starts a new topic there with the request ready in the message box;
+nothing is sent until you send it.
 
-**Ask Agnes.** Where an Editor has turned it on (the artifact's
-*Ask Agnes* panel), the artifact's page at Artifacts and
-the document menu offer **Ask Agnes**. It opens the chat with the
-document docked beside the conversation and picks up where you left off:
-your latest conversation about this artifact, or a new one if you have none.
-**Discuss in Agnes** (and *Incorporate into a new version* on a
-comment) lands in the same conversation whenever Ask Agnes is turned
-on for the artifact; where it is not, it opens a regular chat with the
-artifact already in hand, as before. The conversation also appears in your
-chat history like any other.
+**Editing with Agnes.** If you can edit the artifact, the window's header
+has a switch, **Agnes | Editor**. **Editor** is the assistant that changes
+the document for you: ask a question or describe a change, highlight a passage
+to send it along, or use a quick edit from the selection menu. Its changes go
+to your private draft, each answer says what changed and offers **Restore**,
+and nothing reaches readers until you publish. The editor page offers the same
+switch. A reader sees only Agnes.
 
-- **Every write asks.** Agnes can comment, reply or publish a new
-  version from this conversation, but each write waits for your
-  **approval** first — there is no *Allow for session* here.
-- **The Editor's settings follow the conversation.** If an agent is pinned
-  to the artifact, Agnes answers with that agent's instructions,
-  including the format and structure it asks for. When
-  the artifact's chat is turned off, or the pinned agent changes, the
-  conversation is **closed**: it says why, and **Start a new conversation**
-  opens a fresh one under the new settings.
-- **New conversation** next to the *Discussing:* line starts over about the
-  same artifact; the old conversation is kept as it is in your history.
+Where your instance cannot keep Agnes beside the page (your admin has
+turned agents off), these links open the chat page instead, and the Editor
+stays in the panel beside the document.
+
+**Earlier conversations.** Conversations you had in the artifact's own
+Agnes panel before it moved into the window are in Earlier conversations
+in the left menu; someone who can edit finds theirs again under **Editor**.
 
 **The document beside the chat.** The docked pane shows the document at its
 current version (or the version you were reading when you chose Ask
@@ -2987,9 +3048,6 @@ can read there instead. The pane has its own **Select** control:
   chip says the image is unavailable. A chart that cannot be copied (blank,
   or drawn from another site's images) is sent without a picture the same
   way. Your administrator can lower how many pictures a selection sends.
-- In a conversation about an artifact the agent picker is hidden, because the
-  artifact's own setup decides how Agnes answers, and the header reads
-  **About this artifact**.
 - A question Agnes refuses because of its selection (the version is
   gone, or you can no longer read that artifact) stays in the conversation
   marked **Not sent**, with the reason. **Restore** puts the question back
@@ -2998,20 +3056,16 @@ can read there instead. The pane has its own **Select** control:
 - On a narrow window the pane covers the conversation; close it to read the
   answer and bring it back with **Show beside chat**.
 
-Where Ask Agnes is not turned on, the document menu offers **Open in
-Agnes chat** instead, which opens a regular chat with the artifact
-already in hand.
-
 **Older Ask Agnes conversations.** Conversations started on the
 separate Ask Agnes page that earlier versions had are in your chat
 history and can be continued there under the rules they started with;
-**Continue in a new chat** beside its *Discussing:* line copies one into a
-regular chat with the full set of tools.
+**Continue in a new topic** beside its *Discussing:* line copies one into a
+new topic with Agnes, with the full set of tools.
 
 **Attach it to any chat.** In a conversation you are already in, the **+**
 menu next to the message box has **Artifact**: pick a document you can
 read (or paste its link) and it goes with your next message, as a chip. See
-[Chats, files and sharing](chats.md#attaching-files).
+[Conversations, files and sharing](chats.md#attaching-files).
 
 ### Everything about an artifact in one read
 
@@ -3039,8 +3093,8 @@ agnes artifact knowledge <id> --max-chars 60000
 When readers open an artifact in a chat, an Editor can give them a head
 start: up to **five suggested questions** — short, concrete questions a
 reader would ask about this document. Readers see them as **one-click
-chips** right under the message box of the artifact's conversation — opened with
-**Ask Agnes** or **Discuss in Agnes** — while the conversation is
+chips** right under the message box of the artifact's conversation in its
+Agnes panel while the conversation is
 still empty. Clicking a chip **fills the question into the message box** — nothing
 is sent until the reader presses Send, so they can edit it first. The chips
 disappear once the conversation has its first message. With no questions
@@ -3094,3 +3148,11 @@ account rather than with your own token, so it keeps working when you leave; see
 Wherever a command takes `<id>`, the reader link works too. In Claude Code,
 the bundled artifact publishing skills let your assistant create, update and
 comment on artifacts for you.
+
+## Require approval before publication
+
+An administrator can set an approver group in **Publication approval** for a supported, already published single-page artifact. In the artifact viewer, open the title menu, choose **Settings**, and select **Publication approval**. Publish from the editor to request review of a revision. The current version remains visible to readers. An independent reviewer can inspect the submitted source and record their decision and evidence in the same section. If the title menu offers **Details**, open it to find **Publication approval**. The history shows which requests were published or returned for changes. This workflow covers changes to the report content and title. Its existing live query definitions, actions and audience stay fixed while publication approval is enabled.
+
+To turn approval off or change the approver group, submit a rule change with a reason. A different administrator reviews it in **Publication approval**. The current rule remains in effect until that person approves. The rule history records the request and decision. You can withdraw your own pending request to keep the current rule.
+
+People who have made material edits in the editor against the current published version are excluded from reviewing a change based on that version, even if someone else submits it. Edits prepared outside the editor can be attributed only to the person submitting them. Artifact requests that were still waiting for a decision when contributor tracking was introduced need to be submitted again.

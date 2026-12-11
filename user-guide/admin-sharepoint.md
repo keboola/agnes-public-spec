@@ -20,6 +20,13 @@ what to index and how to plan access in general, see
   the scopes in one collection share their readers.
 - A **crawl** reads the scopes, converts each document to text and indexes
   it. Later crawls read only what changed.
+- Selecting a whole site includes its **Site Pages** library. You can also
+  select that library on its own. Published modern pages are searchable by
+  title and authored text, with a link back to the page in SharePoint.
+  Drafts, audience-targeted web parts and content loaded by embedded apps
+  are omitted. The connection's read model applies to pages as it does to
+  other documents. In the Document read model, run **Read permissions now**
+  when the Site Pages library is first included.
 - People find the documents when they search or ask the agent, if they may
   read them. Who may read them depends on the **read model**: the collection
   sharing you set (*Collection*, the default) or SharePoint's own permissions
@@ -32,12 +39,19 @@ permission there.
 
 Your tenant's IT does these steps; Agnes cannot do them for you.
 
-1. **An app registration in Microsoft Entra** for Agnes, with a
-   **certificate**. You need the tenant ID, the client (application) ID, and
-   the certificate with its private key as PEM (the private key exported
-   unencrypted, PKCS#8). A client secret is enough for indexing content, but
-   the *Document* read model needs a certificate, and a secret expires, so
-   ask for a certificate from the start.
+1. **An app registration in Microsoft Entra** for Agnes, with the
+   certificate Agnes gives you. Generate it first (see
+   [Connect step by step](#connect-step-by-step), **Generate certificate**):
+   Agnes keeps the private key and you download only the public
+   certificate, a `.cer` file. Send that file to IT and ask them to upload it
+   under the app registration's **Certificates & secrets**, then to send you
+   back the tenant ID and the client (application) ID. The thumbprint
+   Agnes shows is the one Entra shows after the upload. Do not make the
+   certificate yourself or ask IT for a private key. If the client insists on
+   their own certificate, **Upload certificate** takes it with its private key
+   as PEM (unencrypted, PKCS#8). A client secret is enough for indexing
+   content, but the *Document* read model needs a certificate, and a secret
+   expires, so use a certificate from the start.
 2. **Read access to the sites you connect.** The recommended setup is
    Microsoft Graph `Sites.Selected` and SharePoint `Sites.Selected`, with the
    site role `read` granted on every site you connect (one grant serves
@@ -112,6 +126,17 @@ answers worse, and the crawl takes longer.
 - **Slow files.** One file may take 5 minutes plus 20 seconds per MB to
   convert, up to 30 minutes, and then counts as failed. Change the base in
   **Per-file conversion time** (an instance setting).
+- **Image files.** The crawl can read text from PNG, JPEG, GIF and WebP files
+  in selected SharePoint libraries and folders. **Transcribe images with AI**
+  in Instance settings controls this for both SharePoint
+  and collection uploads. When enabled, the configured model receives the image
+  and its transcription becomes searchable with a link to the original file.
+  Existing images may take several syncs to appear. New changes keep syncing
+  while the initial image scan runs.
+  If SharePoint repeatedly denies access or fails to confirm an image's folder,
+  the initial image scan stops retrying the affected location after three attempts.
+  Other changes keep syncing. Once access is restored, reindex the affected
+  folder from the Library to pick up its existing images.
 - **Scans.** A scanned PDF is read by scan OCR
   (an instance setting, on by default when a model credential is
   configured; it sends each page of a
@@ -183,12 +208,26 @@ change travels, and what hides a document, is in
    ask whoever runs the server.
 2. **Connect.** On Data sources choose **Add
    source**, then **SharePoint** and **Continue**. If **Connection method**
-   appears, choose **Connect a SharePoint tenant**. Fill in **Tenant ID** and
-   **Client (application) ID**, choose **Upload certificate** under
-   **Credential** and paste or upload the certificate and its private key.
-   **Server certificate** is listed only when the server's operator has
-   provided a certificate in its environment; otherwise upload yours.
-   Choose **Connect**.
+   appears, choose **Connect a SharePoint tenant**. Name the connection and,
+   under **Credential**, keep **Generate certificate**: Agnes creates
+   the key pair, keeps the private key in its vault and downloads only the
+   public certificate (a `.cer` named after the connection) to your computer.
+   - **No IDs from IT yet:** leave **Tenant ID** and **Client (application)
+     ID** empty and choose **Generate certificate**. Send the `.cer` to IT.
+     When they send back the IDs, open the connection on Data sources and
+     choose **Enter the tenant and client ID**.
+   - **IDs already known:** fill them in and choose **Connect**. The `.cer`
+     downloads and the next step names it; the folder tree loads once IT has
+     uploaded it and granted consent.
+
+   **Upload certificate** is for a client who brings their own certificate and
+   private key. **Server certificate** is listed only when the server's
+   operator has provided a certificate in its environment. To replace a
+   generated certificate, open the connection, choose **Update…** under
+   **Credential** and **Generate and replace**; the connection stops working
+   until IT uploads the new one. **Download certificate** there gets the
+   current one again, and **Upload your own certificate instead** in the same
+   dialog takes a certificate the client made.
 3. **Scope.** If the app has `Sites.Selected`, add each granted site under
    **Add a site by URL** first. Then tick the sites, libraries or folders to
    index. Each scope you tick in the connect flow becomes its own
@@ -283,7 +322,7 @@ change travels, and what hides a document, is in
   read only when every table part was. A table part whose rows yield no facts
   is read once more, and if it is still empty the run's report counts it under
   empty table parts.
-- **Relationships from table rows** in Instance settings (off by default) reads
+- **Relationships from table rows** in Instance settings (on by default) reads
   a table row as a statement. When a row names both ends of a relationship in
   your ontology, such as a deal and its client, extraction records that
   relationship and quotes the row as its evidence, for every row of the table.
@@ -291,7 +330,7 @@ change travels, and what hides a document, is in
   relationship is recorded. A column header that names some other relation,
   such as a competitor, records none. Documents already read get the rule only
   when you read them again.
-- **Revised table row rule** in Instance settings (off by default) replaces
+- **Revised table row rule** in Instance settings (on by default) replaces
   the rule above, whether or not it is on. A column header that only names the
   kind of thing in its column, such as Material, fits every relationship your
   ontology has between those kinds. A relationship that records something
@@ -300,7 +339,7 @@ change travels, and what hides a document, is in
   relationship fits, the row records it; when two or more fit and the header
   doesn't say which, the row records none. Documents already read get the rule
   only when you read them again.
-- **Ask again about short table replies** in Instance settings (off by default,
+- **Ask again about short table replies** in Instance settings (on by default,
   needs **Read long tables in parts**) reads a table part once more when its
   reply yields facts from fewer than half of the rows that can state one: rows
   of a table whose header names two kinds of thing your ontology relates, or a
@@ -309,7 +348,7 @@ change travels, and what hides a document, is in
   document** (2 by default) and **Table re-asks per pass** (200 by default) cap
   how many are made, and the run's report counts table parts asked again and
   re-asks skipped by the cap.
-- **Attribute types and allowed values** in Instance settings (off by default)
+- **Attribute types and allowed values** in Instance settings (on by default)
   shows extraction each attribute of your ontology with its type, its allowed
   values and its description, instead of its name alone, so attributes that
   differ only in their values are no longer confused. An attribute can take
@@ -317,8 +356,7 @@ change travels, and what hides a document, is in
   with `vocab: <name>`. A value outside the list is still kept, and the run's
   report counts it per attribute under off-vocabulary values. Documents
   already read get the longer prompt only when you read them again.
-- **Coverage manifest** in Instance settings (off by default, on for a new
-  instance created from the instance module) records, for each
+- **Coverage manifest** in Instance settings (on by default) records, for each
   document extraction reads, what it said that no kept fact holds: table rows
   no fact ties, and amounts, ids and person names no fact holds. It stores
   positions in the document and counts, never the document's text, and it
@@ -326,7 +364,7 @@ change travels, and what hides a document, is in
   This release shows admins counts only. The run's report counts documents flagged, rows untied and flags
   by kind, and the extraction page shows documents flagged and rows untied
   next to the facts count.
-- **Coverage second pass** in Instance settings (off by default) acts on that
+- **Coverage second pass** in Instance settings (on by default) acts on that
   manifest. For each document whose table rows or amounts were left unheld,
   extraction makes one more model call over only those lines, with the
   document's opening and the facts already kept for them, and keeps what it
@@ -374,8 +412,10 @@ change travels, and what hides a document, is in
   example one per customer folder), a folder created next to them later is
   never crawled. **Completeness** on the source card, or `agnes admin
   sharepoint completeness <connection-id>`, lists these as **uncovered
-  folders**. Add the ones you want with **Add folders**. A scope on
-  the parent folder covers every new subfolder instead.
+  folders**. Add the ones you want with **Add folders**; on a connection
+  in document mode the files already in an added folder arrive within
+  minutes, with no crawl. A scope on the parent folder covers every new
+  subfolder instead.
 
 ## Letting the client's IT register sites
 
@@ -394,7 +434,11 @@ nothing else. This needs an instance setting on.
 3. The script calls the REST API
    with the site's URL after it grants the site, and `DELETE` with the same
    URL after it revokes it. You can do the same with
-   `agnes admin sharepoint site add|remove|list`.
+   `agnes admin sharepoint site add|remove|list`. To add many sites at once,
+   the script calls `POST …/sites/batch` with up to 100 URLs, or you run
+   `agnes admin sharepoint site add <connection-id> --from-file sites.txt`
+   with one URL per line. A site that is refused is listed and the others are
+   still added.
 
 A site the app is not granted is refused, so the token cannot widen access.
 Each new site gets its own collection, named after the site and shared with
@@ -496,7 +540,7 @@ is a few seconds slower. It has no effect in `collection` mode.
 sums and averages (an instance setting) are refused unless **Exact answers
 when permissions are read per document** (an instance setting,
 under Knowledge → Knowledge Graph in Instance settings,
-off by default) is on too. With it on, each number is worked out over the facts
+on by default) is on too. With it on, each number is worked out over the facts
 whose documents the person can open. It answers only while the graph's
 visibility mode is `any_evidence`, the default. Under `all_evidence` exact
 answers stay refused, because checking every piece of evidence against each
@@ -658,13 +702,13 @@ it stopped.
 **First load of a scope.** On a connection in document mode, a scope on a library that has never been walked
 has no documents yet: the content delta only reads changes, and a crawl of the whole connection would stall the
 libraries that are already in sync.
-With an instance setting on (the default; an admin can turn it off in the admin server config),
 `agnes admin sharepoint scope load <connection-id> <scope-id>` loads it without a crawl: it walks only that scope's
 library, then the content delta lists the library once and ingests what the connection's scopes on it cover. The
 listing keeps its place, so an interrupted load continues where it stopped, and the other libraries keep syncing
 meanwhile. Run it again to see the job that is already queued. It applies to folder and library scopes (not to a
-scope on a whole site), and `drive_already_managed` means the library was already walked, so nothing starts. Files of a
-scope added later on an already walked library are brought in with `agnes collections reindex-folder`.
+scope on a whole site), and `drive_already_managed` means the library was already walked, so nothing starts. A
+scope added later on an already walked library needs no command: the next content delta of that library, at most a
+few minutes later, lists the scope's folder once and ingests its files. The other scopes are not listed again.
 
 **Membership snapshots.** After the first walk, Agnes keeps a
 **Membership Snapshot** of every person who has signed in with their
@@ -926,6 +970,9 @@ Find a connection's ID with `agnes admin connection list --source-type
 sharepoint`.
 
 ```bash
+agnes admin connection add --source-type sharepoint --name <name>  # a connection before IT sends the IDs
+agnes admin sharepoint certificate generate <connection-id>  # make the key pair on the server, write only the .cer
+agnes admin sharepoint certificate download <connection-id>  # write the current .cer again
 agnes admin sharepoint extract <connection-id>               # run a crawl now
 agnes admin sharepoint scope list <connection-id>            # the confirmed scopes and their filters
 agnes admin sharepoint completeness <connection-id>          # documents in SharePoint vs indexed, per scope

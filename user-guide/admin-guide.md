@@ -9,6 +9,8 @@ happens. Each step links to the page where you do it. For people, groups
 and permissions in depth, see [Admin guide: people, groups and
 access](admin-access.md).
 
+Deployment operators can use `agnes migrate plan` in the running deployment environment to inventory an instance before moving it. Use the deployment's migration procedure to restore the resulting export and verify it before reopening traffic.
+
 ## Start at the admin overview
 
 Open the admin overview. It shows what needs your attention now,
@@ -56,8 +58,19 @@ The flow offers:
 | Claude Enterprise | Per-person token usage and activity from the Claude Enterprise Analytics API, with a data package where each person sees only their own rows. Setup, the row rule and what the tables hold: [Admin guide: Claude Enterprise usage](admin-claude-enterprise-usage.md) |
 | Google Drive | The Google Docs of one shared folder become documents in a Collection, kept current on a schedule. Setup, limits and what is synced: [Admin guide: Google Drive](admin-google-drive.md) |
 | Confluence Cloud | Sync pages from one space with a service account or check access for each reader. See [Admin guide: Confluence Cloud](admin-confluence.md). |
-| Jira | Real-time updates via webhooks. Site, account, project and refreshed fields in Instance settings, API token and webhook secret in its Jira secrets card |
+| Jira | Real-time updates via webhooks. Site, account, project and refreshed fields in Instance settings, API token and webhook secret in its Jira secrets card. On a Kubernetes instance the issues are kept as stored objects instead of files on a disk: see [Jira on Kubernetes](#jira-on-kubernetes) |
 | CSV and other files | No connector. Upload the file in the Library (**Add**, **Upload files**) or from **CSV / files** in **Add data**. A CSV or Excel file becomes a table you can add to a data package |
+
+### Jira on Kubernetes
+
+On an instance that runs on Kubernetes, every Jira delivery is stored as one object per issue (and
+attachments as objects) before anything else happens, and a background job then rebuilds the Jira tables in
+the lake from the stored objects. A webhook is answered only after its object is saved; if the store does not
+answer within about a minute, the webhook answers 503 and Jira retries. Deliveries that arrive while the job
+runs are applied by the next run, so a table can trail a webhook by the length of one run. Only the months that
+changed are rewritten. The Jira settings and secrets are the same as everywhere. After a database restore,
+[storage reconcile](admin-storage-restore.md) adds the issues written after the restore point
+back to the work list.
 
 Each source card on Data sources shows the source's
 sync status. The **Sync** cell links to the run log. Credentials for data
@@ -116,6 +129,10 @@ three kinds of table:
   an instance setting, 0 turns it off) is refused with a
   pointer to materialized registration; register such a table as
   materialized with a date window instead.
+  A live table is usually queryable as soon as Register answers. When the
+  server is busy with that source, Register answers "Registered; the table
+  becomes queryable when job `<id>` finishes" instead (after 60 seconds, or 5
+  seconds for BigQuery); the table appears when that job finishes.
 - **Server only**: a synced table that can be queried but is never copied
   to laptops. A row or column access policy can only be attached to a live
   or server-only table.
@@ -144,6 +161,15 @@ Instance settings is on, such a table shows a
 **Precision** mark in its sync column, naming the columns. Change the table
 to a full refresh or an incremental sync to store them exactly; the mark goes
 once the table has synced again.
+
+A table that no data source holds, such as a demo or evaluation data set, can
+be uploaded as parquet files with `agnes admin upload-table <table> <files or
+folder> [--description ...]` (technical). The first upload registers it as a live
+table, so it can carry an access policy and is never copied to laptops; a later
+upload replaces its data. Add it to a data package so people can see it. Each
+file may be at most **Largest uploaded table file** on
+Instance settings (2 GiB by default); split a bigger
+table into several files.
 
 A table that came from a spreadsheet or CSV uploaded to a collection belongs
 to that file. It cannot be unregistered or moved to another source on Tables;
@@ -231,7 +257,8 @@ the package again after the app's owner changes the app's tables.
 If you measure package quality with a tool of your own (dbt tests, a data
 catalog's score, a script), it can show its result on each package page. The
 tool sends one `quality-report/v1` JSON document per package to
-the REST API with an admin token, or
+the REST API with an admin token or a
+token that holds the package's quality report right (see below), or
 `agnes admin data-package quality-report-set <package> --file report.json`.
 Agnes stores the newest document (one measured earlier than the stored
 one is refused) and shows it; it never computes or changes a score. Every
@@ -247,6 +274,20 @@ API reference; a component's `share` is a percentage
 from 0 to 100 (`60` means 60%), and a value outside that range is refused. Reports are stored in Postgres, so on an
 instance on the DuckDB app-state backend sending or removing a report answers
 501 and package details carry no report.
+
+A pipeline does not need an admin token. Create a service account for it,
+put the account in a group, and grant that group **Data package quality
+reports** on the package: on Access, or
+`agnes admin grant create <group> data_package_quality_report <package-id>`.
+The account can then store and remove that one package's report and nothing
+else; every other package and every other admin call answers 403. Grant it on
+each package the pipeline reports for. The right cannot be given to Everyone.
+Mint the account's token without `scopes` and with the default scope: a token
+narrowed to named routes, a telemetry token or a bootstrap token cannot reach
+these calls. A service account's `PUT` answers only `package_id`, `measured_at`
+and `stored`; it does not echo the document, so the package's table list stays
+hidden from it. With `agnes admin data-package quality-report-set`, pass the
+package id; a slug needs an admin token.
 
 ### Recipes
 
@@ -401,8 +442,7 @@ What to know before you run them:
   grant is revoked, which only the client does when you disconnect it there:
   revoking the original's sessions stops it on the REST API but not on the
   streamable MCP transport, and its refresh token can get a new access token.
-- **Two personal assistants become one** while the `chief_of_staff` switch
-  is on; with it off a merge leaves both assistants as they were. Each
+- **Two personal assistants become one.** Each
   account's default agent is its personal assistant. When only the duplicate
   has one, it moves to the original whole. When both have one, the
   duplicate's is merged into the original's, and so is an older separate
@@ -557,8 +597,8 @@ compute anything, so this step pays off quickly.
 - **Semantic layer health.** Semantic layer shows
   how complete and healthy the definitions are, for example which sources
   are still missing metrics or a glossary, and whether any sync failed. Tables
-  the auto-draft sweep cannot read are covered in Admin guide: tables the
-  auto-draft sweep cannot read.
+  the auto-draft sweep cannot read are covered in [Admin guide: tables the
+  auto-draft sweep cannot read](admin-semantic-drafter.md).
 - **What analysts see.** Semantic layer is the page
   everyone uses to read metrics, glossary terms and models.
 
@@ -575,6 +615,11 @@ The importer reads `<directory>/<category>/<name>.yml`, one level deep. A
 metric with no `category:` of its own takes its directory name. Files in any
 other place, such as a top-level `metrics.yml` or a deeper folder, are not
 read, and the command lists each one as skipped.
+
+Breakdowns of a metric are written either as `sql_by_<name>:` keys or as one
+`sql_variants:` mapping of variant name to SQL. A key the importer does not
+know (a typo, or a field from another tool) is listed after the import as
+ignored for that metric; the rest of the metric is still imported.
 
 Adding definitions never removes any on its own. If the directory is your
 source of truth, `--prune` removes metrics this importer wrote before that
@@ -640,8 +685,7 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
   plugin. A stack with more files and folders needs a higher **Most plugin
   files in a chat**. A save applies to the next chat that starts, without a
   restart.
-  When chat runs on the Copilot engine (an instance setting), a plugin
-  contributes its skills, its slash commands, its agents, its MCP servers and
+  In a chat, a plugin contributes its skills, its slash commands, its agents, its MCP servers and
   its `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `UserPromptSubmit`
   and `SessionStart` hooks. Agnes runs those hooks itself, before its
   approval check, so a hook can block a tool call or add context but never
@@ -689,6 +733,8 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
   client can serve all of your Google MCP sources. A source that still uses
   the instance's Google sign-in app says so on its page; enter a separate
   client there with **Enter manually instead**, and people connect again.
+  The steps in Google Cloud are in [Admin guide: Gmail, Google Calendar and
+  other Google MCP servers](admin-google-mcp.md).
   **Connect an MCP server** also opens a catalog of known servers. Pick one
   and press **Connect**: Agnes adds the source (asking first for any value
   its address needs, such as an account name, and for a token if it uses one),
@@ -697,7 +743,7 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
   When you press **Enable**, a server that uses a shared token or none is
   read for its tools right away and the result says how many were found. A
   server that signs each person in with OAuth says "Enabled for <groups>":
-  people connect from **My connections** with their own account, and its
+  people connect on **Settings › Connections** with their own account, and its
   tools appear when the first person signs in. Tools that change data are
   included only if you turned on **Allow write tools**. To tune single tools,
   open the source from the last step. The source's page shows **Member
@@ -729,6 +775,12 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
   under Settings › Connections. Changing a source's URL, or changing it
   from OAuth back to a token, also removes agents' own credentials for it,
   like every other stored credential: the agent's owner sets a new one.
+
+  On a personal source's page, **Your connection** is your own sign-in or
+  token. Once you are connected to an enabled source, **Manage accounts**
+  opens Settings › Connections on that source, where you name your accounts
+  and, on PostgreSQL-backed instances, add another one, such as work and
+  personal.
 
   Each source shows its **Last check** on MCP sources,
   on its own page and in `agnes admin mcp source list` / `show`: whether the
@@ -801,8 +853,7 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
   with Undo in the confirmation. The read-only flag a tool gets when it is registered
   comes from the connected server and does not count. `--no-read-only` takes
   your mark back without making the tool mutating, so it stays available to
-  everyone it is granted to. Chat on the `claude-code` and `copilot` harnesses
-  then asks for an approval again unless something else already allows the
+  everyone it is granted to. Chat then asks for an approval again unless something else already allows the
   call, and a workflow can no longer read with the tool: a workflow that was
   activated while the tool was marked stops until you mark the tool again.
   A tool that can
@@ -810,13 +861,17 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
   the mark in its `READ_ONLY` column. The mark needs the Postgres app-state
   backend; on the legacy DuckDB backend the source's page says so and offers
   no mark actions.
-  A tool that returns a very large result can fill a chat's context. In
-  Instance settings, switch on **Shorten oversized MCP
-  tool results** and set **Largest MCP tool result** (default 100,000
-  characters, at least 1,000). A bigger result from a connected MCP source is
-  then shortened before the chat model sees it, and a note says so: a list
-  keeps whole items with a count, any other text is cut. It is off until you
-  switch it on, and a change applies to the next tool call.
+  **Largest MCP tool result** in Instance settings
+  limits results from connected MCP sources for agents and MCP clients
+  (default 100,000 characters, minimum 1,000). A change applies to the next tool
+  call. A result within the limit keeps its original data. A larger result
+  returns a JSON object with an instance setting set to `incomplete` and
+  an instance setting set to `result_too_large`.
+  When a read-only tool can retry with a smaller page, an instance setting
+  gives the page size to use. Keep the original filters, account and starting
+  position. Continue with the source's next page only after a complete page
+  arrives. If the read cannot be narrowed enough, report that coverage is
+  incomplete.
   A tool can also return an image, such as a dashboard view rendered as a
   picture. Switch on **Images from MCP tools** in
   Instance settings and the image reaches the agent
@@ -851,6 +906,34 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
   owner kept to themselves does not publish it, and a rescan or retry that
   would put a blocked version of such an item back in use is refused:
   override it or ask the owner for a fixed version.
+
+### Who may use Agnes and agents
+
+Two permissions decide who may talk to an agent. You find both in
+Access:
+
+- **Agnes - default agent**: a person's own Agnes. It covers their home
+  conversation and its topics, direct messages to Agnes in Slack or Teams,
+  voice, and their personal memory.
+- **Agents - Custom agents**: making agents and using any other agent. It
+  covers their agents, their topics and scheduled or
+  triggered runs, team channels, and funding an agent from the wallet.
+
+A new instance grants both to Everyone. To limit one, grant it to the groups
+that should have it and remove the Everyone grant. Admins need these
+permissions like anyone else; an upgrade grants both to the Admin group.
+
+Someone without a permission still sees **Agnes** or **Agents** in
+the menu, locked, with one line on why. They ask you for access; there is no
+request button.
+
+When a person loses **Agents - Custom agents**, their agents stop: their
+scheduled and triggered runs do not start until you restore the permission or
+transfer the agents. Nothing is deleted.
+
+Chat itself is always on. If people see "Chat is not set up on this
+instance.", the operator has not set up the chat runtime or an AI provider
+key yet.
 
 ### Let people build apps
 
@@ -937,6 +1020,35 @@ values are invalid (`hidden_invalid_keys`) or their keys are unknown
 comments, including when you save the export with `--out`. With `--json`,
 the lists are on stderr only.
 
+### Copy the whole setup to another instance (technical)
+
+`agnes admin setup export <folder>` writes this instance's setup into a folder
+of files: people and their groups, groups and their grants, settings, memory
+domains, data packages, table descriptions and access rules, semantic models,
+metrics, collections with their files, skills, agents, apps with their code,
+and Brain facts and decisions. It only reads, so you can run it on an instance
+you must not change. Use `--kinds` to export only some of them, for example
+`--kinds metrics,brain`; run it again into the same folder to refresh those
+files.
+
+Objects are named by their names and people by their email, so the folder
+reads the same on any instance and can be kept in version control. It never
+holds table rows, secrets, passwords, tokens, chats, usage or audit history,
+or the settings that tie the instance to its address, sign-in, email sender
+and outside connections. Whatever your account may not read is listed in the
+folder's `bundle.yaml` as not readable; an admin export reads everything.
+
+`agnes admin setup import <folder>` writes such a folder into this instance:
+settings, tables with their rows (from the data snapshot you pass with
+`--snapshot`), people, groups and memberships, data packages and grants,
+memory domains, models, metrics, collections with their files, skills,
+agents, apps with their code, and the Brain. Each object is created, updated
+to the folder's version, or left as it is, so running it twice changes
+nothing, and nothing is deleted. People get no password; add `--invite` to
+send each new person an invitation. Run it with `--dry-run` first to see what
+would change. The report ends with what was refused and why, for example apps
+when hosted apps are off on this instance.
+
 The settings history lists changes that were saved. A request that was refused,
 for example one from a signed-in person who is not an admin, changed nothing and is not
 listed there; it stays in the Audit log with its status.
@@ -998,10 +1110,19 @@ square mark shows only when a Logo is set, in the collapsed side menu and on the
 chat welcome. Before you save, an uploaded file shows as its kind and size, for
 example "SVG, 55 KB".
 
+**Your own name and logos.** The **Branding** group in
+Instance settings is the one place for the product name,
+its short form, your organisation's name, the logo, the square mark and the
+tab icon. A change shows on every page at the next page load, with no restart.
+To set them all at once from the command line, put them in one YAML file and run
+`agnes admin config apply brand.yaml --confirm-danger`; keys the file leaves out
+keep their current value. A field marked **Set by the server** is pinned by a
+variable on the server, which wins over this page: it shows the value in force
+and can't be changed here until whoever runs the server removes the variable.
+
 The overview's **Chat** line names the model the most recent chat turn ran
-on and warns when that model is not a current one. The model itself is set
-where the chat engine is deployed, not in Instance settings, so pass the warning
-to whoever runs the server.
+on and warns when that model is not a current one. Change it with chat's model
+settings (see **Model for chat** below).
 
 To stop uploaded collection images from leaving the instance for text extraction,
 turn off **Transcribe images with AI** (an instance setting) in
@@ -1070,6 +1191,14 @@ query timeout), and beyond **Built-in table queries waiting**
 answers `429` with `Retry-After`, and its audit record says `internal_busy`.
 Raise the number of copies only together with the server's memory limit.
 
+On an instance that runs on Kubernetes, a workflow's query and recipients steps
+read the lake through a reader of their own in the worker, closed when the step
+ends. Two more settings under **Query limits** bound them, both applied within
+seconds without a restart: **Workflow query step memory**
+(an instance setting, default `1GB`, at least `128MB`) and
+**Workflow query steps at once** (an instance setting, default 2, up
+to 16 per worker). A step that finds no free reader within 30 seconds fails.
+
 When statement preparation refuses a query over a built-in table, its audit
 record includes a hash of the statement and the built-in table IDs. Execution
 requests use an instance setting and dry runs use an instance setting.
@@ -1131,26 +1260,49 @@ the bot token also pauses mentions until Slack confirms the replacement
 bot's identity; a failed lookup does not reuse the previous bot's identity.
 Saving the same bot token again keeps the confirmed identity.
 
-To send the instance's traces (model calls, agent turns) to your own
-OpenTelemetry collector, enter its address under **Trace export (OTLP)**
-and store the collector's credential in the **Trace export — auth
-headers, test & content policy** card on the same page (or with `agnes
-admin telemetry otlp-headers set`). Both take effect within seconds,
-without a restart. **Send test** sends one test span to the collector
-right away and tells you whether it was accepted. The card also shows what
-the traces may carry — sizes only, or conversation content too. That
-policy is read-only here: it changes only in the instance's
-a server file (an instance setting). The same checks are
-available as `agnes admin telemetry otlp-test` and `agnes admin telemetry
-otlp-status`.
-When workflows are on, the same export also carries one span per finished
-workflow run and per finished step: names, states, times and counts only,
-never goals, outputs, errors or people. A span lost to a crash is not
-replayed.
-Clearing the address stops the export. The collector must be reachable at
-a public https address, unless whoever runs the server pins its address
-for the instance: a pinned collector may sit on the organization's private
-network, and the field then shows the pinned value and cannot be edited.
+### Send AI task traces to a second collector
+
+In **Admin → Instance settings → Server & operations**, **Monitoring (trace export)**
+shows the primary collector and its approved content policy. **AI task traces**
+has its own collector address, authentication headers and connection test.
+An instance can use either destination or both.
+
+1. Open **AI task traces** and choose **Collector address**. Enter the collector’s
+   OTLP/HTTP base URL and save. Agnes appends `/v1/traces`.
+2. In the same card, save the **AI collector auth headers** for this destination.
+   For Dash0, use its ingestion credential and the `Dash0-Dataset` header for
+   the intended dataset. The field accepts comma-separated `name=value` pairs.
+   Encode spaces as `%20`, including the space after `Bearer`.
+3. Choose **Send test span**. A successful response means this collector
+   accepted the synthetic span an instance setting. To verify an
+   actual task, run a chat turn or an MCP tool call and open its trace in the
+   destination.
+
+The AI collector receives timing, outcomes, model and tool identifiers and,
+for supported successful Brain lookups, the source kind and identifier. A
+source identifier can be a readable metric or query name. Prompts, answers,
+tool arguments and returned content stay out of this export, even when the
+primary collector has approval for full content. Clear the AI collector’s
+address to stop sending it traces. Changes apply without a restart.
+
+Group by an instance setting and an instance setting to follow one turn.
+A failed tool call can be followed by a successful retry. For a turn run by
+Agnes, inspect the turn’s final outcome. For an external MCP client, Agnes
+records the calls it receives. The client must send conversation and turn
+identifiers to group the calls, and export its own task span to report the
+outcome of the whole assignment.
+
+The primary collector’s content policy is read-only here. The operator sets
+an instance setting in a server file. When workflows are on,
+the primary export also includes finished runs and steps. For either
+destination, use a public HTTPS address unless the operator pins a collector
+on the organization's private network. A pinned address is read-only here.
+
+Turn on **Trace web requests** in **Monitoring (trace export)** to also send one trace
+per request the instance serves (method, page or API route and result —
+never the address's query, the request's content or who sent it). Health
+checks and static files are left out, and **Share of requests traced**
+traces only a share of the requests. A change takes effect within a few seconds.
 
 If Artifacts are on, the **Object store credentials** card on the same page sets
 the access key pair of the Artifacts object store. It shows where the
@@ -1158,9 +1310,11 @@ store's credentials come from (Vault, Environment (legacy), Default
 credential chain, or Invalid when only one key is stored) and whether the
 store is reachable, with the bucket, the endpoint of an S3-compatible
 store, and any error. A store on the `gcs` backend signs in as the server's
-own Google identity and one on the `local` backend reads the server's disk,
-so the card shows no key fields for them. Otherwise enter the
-access key ID and the secret access key and choose **Save credentials**;
+own Google identity, one on the `azure` backend signs in as the pod's Azure
+workload identity, and one on the `local` backend reads the server's disk, so
+the card shows no key fields for them. The instance operator manages the Azure
+identity and sets the account endpoint in an instance setting.
+Otherwise enter the access key ID and the secret access key and choose **Save credentials**;
 both are required, are stored encrypted, and are never shown again.
 **Clear credentials** removes them. Changes apply to the next store call,
 without a restart. The same actions are available as `agnes admin
@@ -1264,7 +1418,7 @@ using is paused and kept, so the next message resumes it where it left off.
 is removed (7 days by default); the conversation itself stays and continues in
 a fresh sandbox. **chat → docker_max_total_sandboxes** limits how many
 sandboxes one host keeps (10 by default). A running sandbox is never removed,
-so when every one is in use the new chat is refused until one frees up.
+so when every one is in use a new conversation is refused until one frees up.
 The limit applies to the Docker chat provider, whose sandboxes run on the server itself.
 
 Several features are off until you turn them on here, for example row and
@@ -1340,7 +1494,16 @@ one for two jobs, each chosen on its own in Admin › Server config:
 - **What scores sessions** (session sensitivity, built-in rater): the decision
   model instead of the AI model rates each piece of a session. It costs nothing
   in AI spend. Its probabilities differ from the AI model's, so set each
-  category's threshold for it when you switch.
+  category's threshold for it when you switch. Or choose **Decision model
+  first**: the decision model reads each piece first, and only the pieces it
+  does not clear as harmless go to the AI model, which rates them as before.
+  Most pieces then cost nothing, and a piece the decision model could not read
+  also goes to the AI model. The cut-off comes with the decision model:
+  Agnes ships one for each decision model it knows by name, and for any
+  other name every piece goes to the AI model. The Ratings list shows, in its
+  **Scored by decision model** column, how many pieces of a session the
+  decision model answered, for example "9 of 12 pieces"; a session the decision
+  model was not asked about shows "—".
 
 Set **Decision model address** (a server with Kev's `/v1/systemone` API, for
 example Kev's own an instance setting) and **Decision model name**. A super admin stores
@@ -1348,6 +1511,12 @@ the access key from the command line with `agnes admin decision-model-key set`
 and checks it with `agnes admin decision-model-key status --check`. The server's
 host must be on the deployment's model host allowlist. Messages and session
 pieces are sent to it.
+
+Agnes picks the questions and cut-offs for the decision model by its name.
+When the server serves a newer trained version under the same name at another
+address, set **Decision model head** to that version's name (for example
+`kev-agnes-v2`) together with the new address; clear it and put the old address
+back to return to the previous version. Leave it empty otherwise.
 
 When the decision model cannot be reached, the fast path skips those messages
 and says why in Loop health; the conversation is
@@ -1428,16 +1597,13 @@ Under the list, the area says which model does what:
 
 - **Model for Agnes's own work** is the model for summaries, analysis
   and checks. It does not change chat.
-- **Model for chat** depends on the chat engine of your instance. On the
-  Copilot engine it is a picker whose first option is **Automatic**:
+- **Model for chat** is a picker whose first option is **Automatic**:
   Agnes picks the light, standard or heavy tier for each message. All
   three tiers are Claude Opus 5.5 until you set them to other models. The
   other options are models of your other providers; picking one runs every
-  conversation on that one model. An agent set to its own model keeps it. On the
-  other engines it is one line that says which model chat runs on, if
-  Agnes knows it, and who sets it.
+  conversation on that one model. An agent set to its own model keeps it.
 
-On the Copilot engine the rest of chat's model settings are in the **Chat
+The rest of chat's model settings are in the **Chat
 models** group under **Advanced settings**: the model for agent runs, the
 three models **Automatic** picks from (for simple messages, harder work and
 the hardest work), the reasoning efforts and **Models people can choose**.
@@ -1450,7 +1616,7 @@ to turn on, and a saved model that no provider serves any more stays shown as
 the current value until you pick another. The area's summary at the top names
 what Agnes's own work runs on and what chat runs on.
 
-Chat does not need a Claude provider on the Copilot engine. Connect an OpenAI
+Chat does not need a Claude provider. Connect an OpenAI
 or OpenAI-compatible provider as a named provider, turn on **Route AI calls by
 task**, and pick its models for **Model for chat** and
 **Model for agent runs** (or leave either on **Automatic** and pick its models
@@ -1524,7 +1690,7 @@ ignored:
   data, so Agnes asks you to confirm it as a new subprocessor before it
   saves. A gateway's address must also be allowed by whoever runs the server;
   until it is, the save is refused. With **Route AI calls by task** on,
-  an agent on the Copilot chat engine can also run on a model from an OpenAI
+  an agent can also run on a model from an OpenAI
   or OpenAI-compatible named provider, or on a model that is not Claude from a
   Google Cloud (Vertex) one, which needs no key: set that model as the agent's
   model. Set the provider's **Reasoning effort** to **Off** to request that a
@@ -1687,9 +1853,8 @@ undo.
 
 ### Keep one entity on one Node as documents are extracted
 
-Two settings in **Server configuration**, both off by default and both on for a
-new instance created from the instance module, stop duplicates from forming in
-the first place:
+Two settings in **Server configuration**, both on by default, stop duplicates
+from forming in the first place:
 
 - **Join new names to the Node they belong to.** When extraction writes a name
   the graph has not seen, it joins the existing entity whose name is the same
@@ -1718,7 +1883,7 @@ the first place:
   member; the groups that result become review items against each other.
 
 A third setting, **Match names that only start from a different word**, also
-off by default and on for such a new instance, adds one rule to both: a name of three or more words matches
+on by default, adds one rule to both: a name of three or more words matches
 one that differs only in which word it starts from, such as "Grade-B Ripstop
 Polyester" and "Ripstop Polyester Grade-B", or "West Orchard Garden Store" and
 "Garden Store West Orchard". Swapped inner words ("Rubber Cork Grade-B" against
@@ -2023,11 +2188,11 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   the session instead of naming one participant. Restricted sessions still
   receive no internal rows.
   An agent session's scope entry is written when the session starts. It
-  names who started it and, for an agent shared with them, what that
-  person's session could reach at that moment. A session someone starts with
+  names who started it and, for someone else's agent (as in a channel),
+  what that person's session could reach at that moment. A session someone starts with
   their own default agent writes no entry while that agent is not limited in
   any way.
-  On the Copilot chat engine, a tool call chat refuses before it runs
+  A tool call chat refuses before it runs
   writes a an instance setting entry with the conversation, the tool and why
   it was refused (for example not authorized for the session, or blocked by
   a plugin hook), never the call's arguments. One turn writes at most 100
@@ -2355,7 +2520,10 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   lists the ones that need attention on the **Topic Findings** tab of
   Improvement: work there succeeds much less often than elsewhere, people
   keep running into knowledge nobody wrote down, or people keep teaching or
-  correcting the assistant. A finding closes itself once the problem has
+  correcting the assistant. With the `brain_home` switch on, this list is the
+  **Findings** tab of Admin › Brain and Health & impact is
+  its **Health** tab; Improvement no longer shows either, and their old links
+  open the Brain tabs. A finding closes itself once the problem has
   stayed away for the whole check window (30 days by default), and
   **Dismiss** takes one off the list. A Category isn't listed when one of its
   Topics already holds the same finding with the same count. A finding never

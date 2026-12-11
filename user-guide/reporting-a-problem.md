@@ -17,6 +17,9 @@ shows something you don't want to share: on some instances, anyone in the
 chat channel your admins post reports to can open it without signing in for
 30 days.
 
+Sending the same report again within ten minutes, while it is open, does not
+file a second one: you are told you already reported it.
+
 On some instances the button opens your organization's own form instead, and
 those reports are not listed in My reports.
 
@@ -25,8 +28,11 @@ which image, file or chart from the conversation to include.
 
 ## Following up
 
-My reports shows each report and its conversation, and
-**Discussed in** with a link when the report is also discussed in a chat tool.
+My reports lists your reports. Each opens on its own page with its
+conversation, and **Discussed in** with a link when the report is also discussed in a chat tool.
+**References** in the list shows a report's support ticket and the chat threads it is discussed in.
+The arrows beside its title, or ← and →, step through the list it was opened from.
+Once a report is resolved, **All** above its messages also says who resolved it.
 Search it by words from a report's title or message, or by its number (`#42`).
 The number beside the title counts the reports that match. **Filter** narrows the
 list by status (each alone or together, anything not resolved by default), category or when a report was
@@ -39,14 +45,16 @@ A report marked **Waiting for your reply** stays under **Needs you** in the
 Inbox of everyone on it until one of you replies or it stops
 waiting. When someone in
 Agnes asked, a reply sets it back to Open; when the support team asked,
-they set its status.
+they set its status. Where your admin turned it on, a report nobody answers gets
+one reminder from Support and is resolved a few days later.
 
 A report may first get an automated answer, marked **Automated**: a thanks closes it, and any other
 reply or **Ask for a person** sends it to a person. With no reply it is
 resolved after 7 working days, and a reply reopens it.
 
-You can't close your own report: reply that it is sorted. When
-support closes a report for good, your reply opens a follow-up ticket.
+You can't close your own report: reply that it is sorted. A reply on a
+resolved report reopens it. When support closes a report for good, your reply
+opens a follow-up ticket.
 
 You can attach up to five files to a comment, each up to 50 MB, or 3.5 MB on
 some instances. If your report goes to a support team, a file over 3.5 MB
@@ -73,6 +81,10 @@ If your team answers reports, My reports has an
 notification when a report is assigned to your team. Open a report to reply,
 resolve it, or reassign it to another team with a short reason; the reporter
 doesn't see who had it or why it moved.
+
+Above the messages, **Comments** shows the conversation and **All** adds,
+in time order, each move between teams and each person added or removed.
+Only staff see these events, except any marked **Reporter sees this**.
 
 **Mark waiting on reporter** asks the reporter for an answer; their reply, or
 **Back to open**, sets the report back to Open. **Mark as duplicate** resolves

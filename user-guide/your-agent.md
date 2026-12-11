@@ -4,19 +4,19 @@ Every person has one agent of their own, their Default agent, that works for the
 
 ## What it is
 
-Your Default agent is the agent every chat starts with, and it works for you. There is exactly one and it is bound to you. It works as you: with your data access, the accounts you connected and your memory. It is shown as **Agnes**. You cannot delete it or share it, and it is not listed on the Agents page, which lists your AI colleagues.
+Your Default agent is the agent every chat starts with, and it works for you. There is exactly one and it is bound to you. It works as you: with your data access, the accounts you connected and your memory. It is shown as **Agnes**. You cannot delete it, and it is not listed on the Agents page, which lists your AI colleagues.
 
-If you had a separate personal agent, or a separate agent for artifact updates, Agnes merges it into your default agent the first time you sign in or ask for it after the update, once: its conversations move to your chat history, its notes to My memory, its schedules to Agnes's panel, and instructions you had written for it become one Standing Instruction. Its open tasks and saved credentials keep working on your default agent. How much it may do without asking is not carried over: your default agent keeps its own approval level. Webhooks registered for the old agent are turned off, and its agent keys stop working. Artifact updates and your daily digest keep arriving. You change those settings on your personal agent settings. The merge is not undone if your admin later turns this off.
+If you had a separate personal agent, or a separate agent for artifact updates, Agnes merges it into your default agent the first time you sign in or ask for it after the update, once: its conversations move to your chat history, its notes to My memory, its schedules to Agnes's panel, and instructions you had written for it become one Standing Instruction. Its open tasks and saved credentials keep working on your default agent. How much it may do without asking is not carried over: your default agent keeps its own approval level. Webhooks registered for the old agent are turned off, and its agent keys stop working. Artifact updates and your daily digest keep arriving. You change those settings on your personal agent settings.
 
 ## Your home conversation
 
-One conversation is pinned at the top of your chat list: your home conversation. Your morning brief and other schedule results, updates from the artifacts you follow, the daily digest and questions handed over to you arrive there. If you had a conversation with a separate personal agent, it becomes your home conversation.
+One conversation is pinned first on Agents: your home conversation with Agnes. Your morning brief and other schedule results, updates from the artifacts you follow, the daily digest and questions handed over to you arrive there. If you had a conversation with a separate personal agent, it becomes your home conversation.
 
 After you sign in, Agnes opens your home conversation, unless your admin chose another start page.
 
 ## Set it up in a conversation
 
-Open your home conversation in chat. In your first conversation it offers to set itself up; later, say "set yourself up" or "run setup again" whenever you want to change something. It takes one topic at a time, and you can skip any of them:
+Open your home conversation. In your first conversation it offers to set itself up; later, say "set yourself up" or "run setup again" whenever you want to change something. It takes one topic at a time, and you can skip any of them:
 
 - **Your accounts.** It lists the accounts you have not connected yet as links. Open a link, sign in in your browser and come back; it checks which accounts work now. It never asks for a password or a token in the chat. You can also connect accounts on Settings › Connections.
 - **Tone and priorities.** How it should sound and what matters most to you, in order.
@@ -49,7 +49,7 @@ In Claude Code and Codex, the MCP tool `agent_ask` without an agent name asks yo
 
 ## Making agents
 
-When your administrator has turned on creating agents from chat, your agent makes another agent when you ask for one in your conversation with it: "create an agent that sends me a digest of open pull requests every Monday". It first looks at what you already have, asks at most one question, then names the agent, writes its job, gives it only the data, skills and connections that job needs and adds the schedules the job implies. Its conversation opens with its greeting and it is ready to use; it checks with you before any write, send or delete unless you said otherwise.
+Your agent makes another agent when you ask for one in your conversation with it: "create an agent that sends me a digest of open pull requests every Monday". It first looks at what you already have, asks at most one question, then names the agent, writes its job, gives it only the data, skills and connections that job needs and adds the schedules the job implies. When you said what the agent should check with you before acting, it opens with its greeting and asks nothing; otherwise it asks you that one thing in its own conversation.
 
 To change one of your agents, say it to Agnes. In your own turn the change is made at once, and the chat shows it with **Undo**. A change that lets the agent do more waits until you choose **Apply change**. More: [Creating an agent from chat](creating-agents-from-chat.md).
 

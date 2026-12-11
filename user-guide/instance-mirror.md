@@ -86,10 +86,11 @@ every copy the source no longer lists.
 ## Turning it on
 
 1. On the **source**, an administrator creates a service account, mints it a
-   token with the `read:instance-mirror` scope (the service account's page, or
-   `agnes admin service-account token <slug> --scope read:instance-mirror` from a
-   signed-in admin session), and, when super admin mode is on, grants the account
-   transcript access.
+   token with the `read:instance-mirror` scope with **Mint token** on the
+   service account's page (`/admin/service-accounts/<id>`, which
+   `agnes admin service-account create` prints), and, when super admin mode is
+   on, grants the account transcript access. Minting needs your signed-in
+   browser session, so the CLI cannot mint the token.
 2. On the **target**, store that token:
    `agnes admin mirror token set --token-file <file>`.
 3. On the target, set an instance setting to the source's address on

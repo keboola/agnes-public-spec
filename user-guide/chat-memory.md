@@ -79,7 +79,7 @@ With **Save automatically** chosen, a note is saved on its own only when a separ
 
 You see what was saved for you in three places:
 
-- **When you start your next chat**, the new chat lists each note as **Remembered:** followed by the note, with **Undo** to take it out of use and **Edit** to change the wording. The notes stay there until you send a message in a chat; starting a chat without memory hides them.
+- **In your next conversation**, before you write, the conversation lists each note as **Remembered:** followed by the note, with **Undo** to take it out of use and **Edit** to change the wording. The notes stay there until you send a message in a chat; starting a chat without memory hides them.
 - **In your Inbox**, one item says how many notes Agnes remembered about you in the last week and how many notes are waiting for you, and opens your notes.
 - **On Settings › My memory**, a note that was saved this way is marked **Saved automatically**. A note you saved yourself from **Waiting for you** carries no mark.
 
@@ -87,15 +87,15 @@ You see what was saved for you in three places:
 
 Notes keep only a few standing facts. When you ask about something from an earlier chat ("what did I say the Q3 target was?", "which table did we use last time?") and your notes do not answer it, the chat can search your own earlier conversations for it. It searches by keyword, finds the few messages that match best, and tells you when they were said. Nothing new is saved for this: it reads the conversations Agnes already keeps, for as long as they are kept. A conversation you archive is not searched until you restore it, and one you delete is gone for good.
 
-Only your own plain chats with Agnes in the web app are searched, at most your most recent 5,000 messages. Never anyone else's conversations, and never shared conversations, Slack conversations, team channels, scheduled runs, conversations with an agent or conversations started through an API key. A conversation that became private because it read data as you is searched only from another of your private conversations, so its rows never reach a conversation someone else can read.
+Only your own conversations are searched: your conversations and topics with Agnes and with every agent you can still use, and your own Slack, Teams and API conversations, at most your most recent 5,000 messages. Never anyone else's conversations, and never shared conversations, team channels, scheduled or other automatic runs. In a Slack or Teams thread, only your own messages and the answers are searched. A conversation that became private because it read data as you is searched only from another of your private conversations, so its rows never reach a conversation someone else can read.
 
-The search runs only where you alone read the answer: in your own plain chats with Agnes in the web app, and with your own token. It is not available in a shared conversation, a team channel, Slack, a scheduled run or a conversation with an agent, even one you own, because other people can read those or the agent is meant to see less than you do. An admin cannot search your conversations this way, not even while viewing Agnes as you.
+The search runs only where you alone read the answer: in your own conversation and topics with Agnes in the web app, and with your own token. It is not available in a shared conversation, a team channel, Slack, a scheduled run or a conversation with another agent, even one you own, because other people can read those or the agent is meant to see less than you do. An admin cannot search your conversations this way, not even while viewing Agnes as you.
 
 A conversation started without memory is not searched and does not search; with **Don't remember** chosen, the chat does not search your earlier conversations at all. **Don't remember** pauses the search rather than hiding conversations: the conversations you had while it was chosen become searchable again once you pick one of the other two settings. To keep a conversation out of the search, start it without memory, archive it or delete it. From Claude Code or Codex, `agnes memory search-conversations "<words>"` runs the same search.
 
 ## Start a conversation without memory
 
-Before you send the first message of a new chat, press **Chat without memory**. The chat then shows **Memory off**: it does not use your saved notes, does not search your earlier conversations, and does not save or suggest new ones. Once the conversation has started, the choice cannot be changed, and the conversation is saved like any other.
+Before you send the first message of a new topic, press **Chat without memory**. The chat then shows **Memory off**: it does not use your saved notes, does not search your earlier conversations, and does not save or suggest new ones. Once the conversation has started, the choice cannot be changed, and the conversation is saved like any other.
 
 ## See and manage your notes
 

@@ -1,13 +1,22 @@
-# Chats, files and sharing
+# Conversations, files and sharing
 
 Start and manage conversations, attach files, get results out of Agnes, and use it from Slack.
 
-## Starting a new chat
+## Starting a conversation
 
-Open New chat and type your question. A new chat opens on the same
-screen as Home: a greeting, the message box, a few suggested questions as
-cards, and **Pick up where you left off** with your three latest chats and a
-link to all of them. On an instance with nothing connected yet, admins see how
+Every conversation belongs to an agent, and all of them are on
+Agents. Open your home conversation with
+Agnes, your default agent, which is pinned first among your
+conversations, and type your question. A question you ask on Home, in **Ask or search** or
+in the command palette goes into the same home conversation. To start a
+separate conversation, start a new topic of an agent: **New topic** in the
+**⋯** menu of the agent's row on Agents or of a conversation, or
+`agnes chat <agent> --new` from the command line. When you already have the
+most open topics allowed with that agent, 20 by default, your least recently
+active topic is marked done first; you can reopen it. See
+[Topics with an agent](agent-topics.md).
+
+On an instance with nothing connected yet, admins see how
 to set it up in a note under the message box. Press **Enter** to send and
 **Shift+Enter** for a new line. While Agnes is working you can follow
 each step it takes; press **Stop** to end a turn early. When a step takes a
@@ -15,7 +24,7 @@ while to start, the waiting dots carry a short word saying what Agnes is
 doing: **Getting the agent ready…** while the agent starts up, **Thinking…**,
 or the kind of step it is preparing.
 
-When enabled, opening a new chat starts preparing it while you write. A subtle
+When enabled, opening a conversation starts preparing it while you write. A subtle
 pulse around the message field shows preparation in progress. You can keep typing
 and send your question straight away. The field stays in place while available
 data and suggested questions load.
@@ -43,12 +52,13 @@ note **This answer was stopped.** The note stays in place when you reload the
 page. When the same conversation is open in two browser tabs, a question you
 type in one tab appears in the other tab beside its answer.
 
-A few things on the new-chat page are worth knowing:
+A few things in a conversation are worth knowing:
 
 - **Starter questions.** Under the message box you will often see suggested
   questions based on what you have access to. Click one to use it.
-- **Discussing an artifact.** **Ask Agnes** and **Discuss in
-  Agnes** on an artifact open its one conversation here, with the
+- **Discussing an artifact.** **Ask Agnes** on an artifact opens
+  Agnes beside the artifact's own page. A conversation from the
+  artifact's Agnes panel, opened full size, shows here with the
   document docked beside it (**Show beside chat** brings it back, or shows
   another artifact you can read; see [Artifacts](artifacts.md)).
   Where Nearby artifacts is turned on, its **Nearby artifacts** tab lists
@@ -64,24 +74,20 @@ A few things on the new-chat page are worth knowing:
   message box for you to edit and send — nothing is sent on its own — and the chips go away once
   the conversation has its first message. See
   [Artifacts](artifacts.md#suggested-questions).
-- **Choosing an agent.** If your instance has agents turned on and you can
-  use more than one, the name at the top of a new chat is a picker. Choose
-  the agent *before* you send your first message: the conversation runs as
-  that agent for its whole life. To switch agents, start a new chat. Where
-  agent conversations are on there is no picker: a new chat is always with
-  Agnes, and you talk to another agent in its conversation on
-  Agents. See [Agents](agents.md).
+- **Choosing an agent.** A conversation runs as its agent for its whole
+  life. To talk to another agent, open its conversation in the navigation or
+  on Agents, or start a topic with it. See
+  [Agents](agents.md).
 - **Skills and commands.** Type `/` at the start of the message box to see
   the skills and commands available to you, then keep typing to filter.
 - **Jumping between conversations.** Press **Ctrl+K** (**Cmd+K** on a Mac)
   on any page, or choose **Search** in the navigation, and type part of a
   conversation's title to open it.
 - **Single-key shortcuts.** With the message box empty, press **Esc** to
-  leave it; the next key can then be **N** to start a new chat or **/** to
-  go back to the message box. Each **Esc** allows one shortcut, and any
-  other key, a click or moving to another field cancels it, so typing while
-  the message box is not selected never starts a new chat or opens the
-  skills list. That text is not captured either: click the message box, or
+  leave it; the next key can then be **/** to go back to the message box.
+  Each **Esc** allows one shortcut, and any other key, a click or moving to
+  another field cancels it, so typing while the message box is not selected
+  never opens the skills list. That text is not captured either: click the message box, or
   press **Esc** and then **/**, before you type.
 
 ### When your administrator changes the chat runtime
@@ -116,7 +122,7 @@ correctness review, and keeps that review's conclusion before returning to
 routine work. If that escalation is unavailable, the conclusion is marked
 unverified.
 
-With the Copilot engine enabled, every conversation without an explicitly
+Every conversation without an explicitly
 chosen model uses automatic model choice, including new private web chats,
 agent conversations and topics. A conversation stays on one fixed model
 instead when its agent has a chosen model, when you chose a model for the
@@ -127,8 +133,7 @@ keeps its history. You can keep working in the same conversation past one
 hour, including while an answer is in progress. Unattended work uses its
 existing model selection.
 
-With the Copilot engine enabled, the assistant can hand a piece of work to a
-subagent, as it does on the default engine, including the agents the plugins
+The assistant can hand a piece of work to a subagent, including the agents the plugins
 in your stack ship. The step shows as **Delegating to a subagent**, the
 subagent's own steps show below it, and a step that needs your approval asks
 you the same way. **Stop** ends the subagent too. A subagent runs on the
@@ -136,8 +141,7 @@ conversation's model. This works in your own private chat too, where the
 subagent uses the same smaller model as the rest of the conversation; longer
 work still goes to a background task.
 
-With the Copilot engine enabled, the assistant reads your workspace's
-instructions the way it does on the default engine: `CLAUDE.md` and the files
+The assistant reads your workspace's instructions: `CLAUDE.md` and the files
 it names with `@path`, the rules in `.claude/rules/` (a rule limited to some
 files with `paths:` joins when the assistant first works with such a file),
 and `CLAUDE.local.md`. The servers in your workspace's `.mcp.json` are
@@ -197,6 +201,12 @@ the chat explains which budget was reached. The agent's owner can adjust it
 in the agent's boundaries or execution settings. An earlier partial answer
 does not mean the remaining work finished.
 
+One answer can use a limited number of tool calls (an admin sets it; 50 by
+default). When an answer reaches that limit, the agent stops calling tools and
+writes up what it has found so far, naming what is still unfinished. A note
+under the answer says it stopped early: send a message, such as "continue", and
+it picks up where it left off.
+
 ### Following what Agnes is doing
 
 Agnes talks the way a colleague texts. It writes short messages: a line
@@ -204,8 +214,7 @@ before it starts working, a line when it finds
 something worth telling you, such as the table it picked, and a short answer
 last, with a card, chart or view under it when a number says it best. In a
 conversation with an agent on the Agents page each of these messages sits in a
-grey bubble and your own messages in a tinted one, like a messaging app; on the
-chat page and in Ask under an app the answer reads as plain text. Each
+grey bubble and your own messages in a tinted one, like a messaging app. Each
 message arrives whole, not word by word. It continues working without waiting
 for another message; any required approvals still appear for you to confirm,
 and a line it writes after you approve something shows below that approval.
@@ -216,7 +225,7 @@ answer arrives, and the steps are not listed afterwards. When the work ended
 on a step that failed, or a step came back with a warning about a definition,
 a line with the reason or warning stays. If a step needed a connection you
 don't have yet, a line says which one and links to where you can connect it.
-On the Copilot engine, a new conversation can take a few extra seconds to load
+A new conversation can take a few extra seconds to load
 your connected tools. It uses the connections you already approved.
 Sources, questions and requests for permission show as before.
 
@@ -259,14 +268,15 @@ question, with buttons named for what happens: **Share** /
 planning** for a proposed plan. Read what it wants to do before approving.
 Saying no is always safe: Agnes stops that action and tells you.
 
-Where chat runs on the Copilot engine, a request waits until you answer
+A request waits until you answer
 it. Agnes's reply ends at the request and the conversation shows that
 it needs you; you can close the chat and answer hours or days later, and
 Agnes carries on from there in a new reply. Sending a new message
 instead of answering counts as not answering: that action is not done,
 Agnes handles your message, and asks again at the end of its reply if
-the action is still needed. Elsewhere a request you do not answer within a
-few minutes expires and nothing is done.
+the action is still needed. In a terminal chat (`agnes chat`) or a team
+channel, a request you do not answer within a few minutes expires and nothing
+is done.
 
 Creating something only you can see, or a new version of your own private
 artifact, doesn't ask: the result appears in the conversation with **Open**
@@ -341,9 +351,7 @@ conversation that is still reconnecting, your text stays in the message box,
 dimmed, until the connection is back; if it does not come back, the text is
 still there to send again, and if you open another conversation meanwhile it
 waits in the conversation you wrote it for. Each conversation keeps its own
-unsent text: switching conversations shows the text you left in that one, and
-what you typed in a new chat you did not send is waiting in the message box the
-next time you start a new chat. Only the text is kept this way, not files you
+unsent text: switching conversations shows the text you left in that one. Only the text is kept this way, not files you
 attached. Unsent text is also kept if you reload the page or reopen it in the same browser,
 until the message has actually gone out; opening a link that starts the chat
 with a question puts that question in the box instead.
@@ -414,7 +422,9 @@ message tries the model again.
 On an instance with durable answers on, which is the default when Agnes runs on
 Postgres, an answer that is being written when Agnes restarts, or when the server running it is lost, ends
 as interrupted. You keep the part that had been written, and the conversation
-shows it marked as interrupted. Your question is not sent again by itself, so
+shows it marked as interrupted. When the server running it is lost, the part
+you keep is what had been saved, which can miss the last few seconds you saw
+on the page; the page reconnects by itself and shows it. Your question is not sent again by itself, so
 ask it again if you still need the answer. Work the answer had already done in
 files is kept; what was only in the assistant's memory, or a step still in
 progress, is lost. For a short moment after the restart the page says
@@ -422,6 +432,22 @@ progress, is lost. For a short moment after the restart the page says
 answer has really stopped, and then lets you continue. Only one server runs a
 conversation at a time, so a page that reaches the wrong server waits and
 retries for up to two minutes before it asks you to reload.
+
+### If the server running your conversation is lost, or your files cannot be saved
+
+An instance on Kubernetes runs more than one chat server. Each conversation is run by one of them, and
+if that server is lost another takes the conversation over within about half a minute. Before it
+continues, the new server **saves the files the old sandbox still holds**, and only then removes the old
+sandbox and continues from that save. The answer that was being written ends as interrupted, as described
+above; the files it wrote are kept.
+
+If those files cannot be saved (they are larger than the save limit, the storage did not answer, or the
+old sandbox cannot be reached), the conversation is **held**. Agnes keeps the old sandbox, because
+it holds the only copy of your files, and does not continue the conversation. A message you send is
+refused with "this conversation's files are kept in its running workspace until they can be saved; send
+the message again later", and Agnes tries to save again by itself. The files can still be
+downloaded from the conversation's files while it is held. There is no button yet to give up on a held
+conversation or to continue from the last save; if it stays held, tell your admin.
 
 ### If your plugins change while a conversation waits
 
@@ -463,9 +489,20 @@ conversation in the web app, or run the command above. A conversation whose
 agent was deleted can't continue, with or without plugins: the chat and
 `continue-without-plugins` answer `agent_deleted`.
 
-A conversation still stops and asks you to start a new one when its plugins
-changed while it was active, or when it runs on a computer and its plugins
-can't be checked.
+When a plugin is updated while a conversation is open, for example after a
+marketplace sync, nothing is refused: when the conversation is idle, Agnes
+reloads its plugins before your next message, so that message already runs with
+the current ones. If an answer is still being written, the new plugins load as
+soon as it finishes; the notice says so, and **Retry** (or sending the message
+again) picks them up.
+
+If the plugin check itself fails for a moment, the message isn't answered and
+the conversation is not locked: choose **Retry**, or send the message again,
+and the check runs again; a saved message that was not answered is sent again. If the person the conversation runs as changed, the
+notice says so and offers **Continue without plugins** or **Retry**. A person's
+main conversation with an agent continues without the lost plugins on its own.
+A conversation that runs on a computer and whose plugins changed or can't be
+checked offers **Retry** only, because the computer keeps its plugins.
 
 ### If the sandbox stops while an answer is being written
 
@@ -516,18 +553,21 @@ to see where the answer ended". When nothing is running on the server, it says
 
 You can send your next message while Agnes is answering: with text in
 the box, Enter sends it, and with the box empty the button still stops the
-answer. A message you send mid-answer shows as
-**Waiting** until Agnes takes it at the next safe point, never in the
+answer. A message you send mid-answer says **Queued · answered next** under it
+until Agnes takes it at the next safe point, never in the
 middle of a step that is running. The unfinished answer then disappears, and
 Agnes answers your earlier and your new message together in one reply.
+When the answer finishes before Agnes takes your message, the answer stays
+under your earlier message, your new message moves below it and gets its own
+answer, also after a reload.
 Several messages sent during one answer are answered together too. When they
 are separate tasks, the reply answers each in its own part. This works in the
 web chat, in conversations with agents too. Stop still stops the answer. In a
 chat shared with other people, only your own messages join your answer; a
-message someone else sends waits for its own turn and is answered as them.
-Where your administrator has turned this off, the send button is **Stop**
-while an answer is being written, and you send your next message once it is
-done.
+message someone else sends
+waits for its own turn and is answered as them. On a message that was not sent,
+**Retry** sends it again and **Discard** removes it, together with its text if
+it is still in the message box.
 
 ### If you send messages very quickly
 
@@ -606,7 +646,7 @@ An answer that cites nothing shows no row, unless it shows a table, a chart or a
 A finished answer has no row of buttons under it. What you can do with it sits where you would look for it in a messaging app:
 
 - **Copy** is in the **⋯** menu of each message bubble (see the next section).
-- **Pin to Home** is in the same menu when the answer is a single number from a query; see Home. A single number shown as a key number appears as soon as it is looked up, shows its currency when the data names one (large values are shortened, with the exact value on hover), and has its own Pin to Home in its header.
+- **Pin to Home** is in the same menu when the answer is a single number from a query; see [Home](home.md). A single number shown as a key number appears as soon as it is looked up, shows its currency when the data names one (large values are shortened, with the exact value on hover), and has its own Pin to Home in its header.
 - **Run details** is in the same menu when the answer came from a scheduled run.
 - To keep an answer as an artifact, or to have an agent do the same job again on a schedule, ask for it in your next message. Agnes offers it as a next step where it fits.
 
@@ -630,53 +670,37 @@ In a conversation you can only read, the **⋯** menu stays and offers **Copy**.
 
 ### Pointing at a table, artifact or person
 
-Type **@** in the message box to pick one of your agents (or an agent shared with you), a table or an artifact you can see (and, for admins, a person). The pick goes into your message as plain text with its id, so Agnes knows exactly which one you mean. Asking a mentioned agent for something sends it a message; its answer arrives later in the same conversation. The agent you are talking to is not offered, and a conversation about an artifact offers no agents (one about a data app does). A conversation that read data as you can message only your own agents; the agent tells you when a mentioned agent cannot be reached from it.
+Type **@** in the message box to pick one of your agents, a table or an artifact you can see (and, for admins, a person). The pick goes into your message as plain text with its id, so Agnes knows exactly which one you mean. Asking a mentioned agent for something sends it a message; its answer arrives later in the same conversation. The agent you are talking to is not offered, and a conversation about an artifact offers no agents (one about a data app does). A conversation that read data as you can message only your own agents; the agent tells you when a mentioned agent cannot be reached from it.
 
-## The chats list
+## Your conversations
 
-Chats holds every conversation you have had, with the agent that
-ran it and when you last touched it. It is where you find old work and tidy
-up.
+Your conversations are listed in the navigation by agent, with Agnes
+pinned at the top. Under each agent you find:
 
-- **Search** by title, agent name or where the conversation happened.
-- **Tabs** pick which conversations you see: **Active** (the default),
-  **Pinned** once you have some, **Archived**, or **All**.
-  Search looks inside the open tab and offers to show matches from All.
-- **Filter** narrows by agent or by where the conversation happened, when
-  there is more than one.
-- **Display** orders the list: most recent first, oldest first, by name, or
-  by agent. Pinned conversations stay at the top.
-- **Row menu** (the "⋮" on each row): **Pin** / **Unpin**, **Rename**,
-  **Archive** / **Restore** and **Delete**.
-- **Several at once.** Tick the checkboxes that appear when you hover over
-  rows, then use the action bar that appears to pin, unpin, archive, restore or
-  delete them together.
+- its **main conversation**, the one lasting conversation you have with it.
+  Your main conversation with Agnes is your home conversation: your
+  morning brief, schedule results, artifact updates, the daily digest and
+  questions handed over to you arrive there;
+- your **topics** with it, each for one matter; **New topic** in the
+  conversation's **⋯** menu starts another;
+- a group **From Slack, Teams and API** with the conversations you had with it
+  in those places, each labelled with where it came from, such as **Slack DM**,
+  **Slack thread** or **API**. Conversations from those places that were not
+  with a particular agent show under Agnes.
 
-**Archive versus delete.** Archive puts a conversation away: it leaves the
-active list, and you can bring it back with **Restore** from the archived
-view. Delete removes it for good: the conversation, its messages, the
-transcript copy an administrator could open, and what was derived from it.
-Only token and cost totals stay, with nothing linking them to you or to the
-conversation. When in doubt, archive.
+The agent's conversations pane on Agents lists the same. A topic is
+renamed, marked done, reopened or deleted from its **⋯** menu; a main
+conversation cannot be archived or deleted. See
+[Talking to an agent in one conversation](agent-conversations.md)
+and [Topics with an agent](agent-topics.md). Earlier chats in the
+web that were not part of an agent's conversation became topics of the agent
+they were with, or of Agnes; the most recent stay open and the rest are
+marked done, so you can reopen any of them.
 
-Labels on a row tell you more about it:
+A conversation keeps its title automatically once it gets going; rename a
+topic to something you will recognize later.
 
-| Label | Meaning |
-|---|---|
-| Archived | Put away; restore it from the archived view. |
-| Slack DM, Slack thread, API… | Where the conversation happened, when it was not the web chat. |
-
-A conversation keeps its title automatically once it gets going; rename it
-to something you will recognize later. A title is plain text of up to 200
-characters: line breaks, control characters and invisible formatting
-characters (such as right-to-left overrides or zero-width spaces) are refused.
-
-Where your administrator has turned on [one agent per person](your-agent.md),
-your home conversation with Agnes is pinned at the top of the list: your morning brief, schedule
-results, artifact updates, the daily digest and questions handed over to you arrive there.
-
-Your pinned and most recent conversations are also listed in the navigation
-on every page. Each one is a link: Cmd-click (Ctrl-click on Windows and Linux)
+Each conversation in the navigation is a link: Cmd-click (Ctrl-click on Windows and Linux)
 or middle-click opens it in a new tab, and right-clicking shows your browser's
 link options, such as opening it in a new window or copying the link. A copied
 link opens that conversation for you; anyone else needs it to be shared with
@@ -690,7 +714,7 @@ message; the bottom group sets something up:
 | Option | What to use it for | Limits |
 |---|---|---|
 | Upload files | Data exports (CSV, Parquet, Excel), screenshots, PDFs, Word, PowerPoint, text and Markdown files. Pick several at once; each lands in the conversation the same way as dropping it on the message box. Rename a CSV saved as `.txt` to `.csv` first; save old `.xls` files as `.xlsx` or CSV. | 20 MB each |
-| From another chat | Reuse a file you already uploaded in another conversation. | — |
+| From another conversation | Reuse a file you already uploaded in another conversation. | — |
 | Artifact | A published document you can read — a report, a dashboard, a write-up — for Agnes to read with your next message. Only where your instance has Artifacts turned on; see [Artifacts](artifacts.md). | 5 per message |
 | Spreadsheet to query | A CSV, Parquet or `.xlsx` file Agnes should query like a table. **Query it like a table** is ticked; untick it to just attach the file, and optionally name the table. Whole numbers in a CSV too large for a 64-bit integer keep their exact value. The upload confirmation names any Excel columns loaded as text because they contain mixed types. | 20 MB |
 | Skill, agent or plugin | A packaged skill, agent or plugin (ZIP or `.skill`). It goes to Plugins, private to you unless you choose to share it. | 50 MB |
@@ -701,8 +725,7 @@ example) or **drag** one onto the conversation. It appears as a chip above
 the message box and is sent along with your next message.
 After you send, the conversation shows the file as a chip with your question,
 and the file appears in the **Files** panel (in the new look, the **Artifacts and
-files** list) straight away, even if it is already open. **Show original text** under the message reveals what was sent
-to Agnes.
+files** list) straight away, even if it is already open.
 
 **Attaching an artifact.** Choose **Artifact** and pick from the list of
 artifacts you can open (the same ones as at Artifacts); the
@@ -722,23 +745,21 @@ Good to know:
 - An uploaded file is available in the conversation you added it to, and
   is listed under `uploads/` in that conversation's **Files** panel (on the
   Agents page, the agent panel's **Outputs** card). To use
-  it in another conversation, pick it from **From another chat** instead of
+  it in another conversation, pick it from **From another conversation** instead of
   uploading it again.
 - A PNG, JPEG, WebP or GIF image in the conversation's own files shows a
   small preview in the **Files** panel, in **Outputs** and in **From
   another chat**, so a screenshot can be told apart without reading its
-  name. In **From another chat**, click a preview to see the image at full
+  name. In **From another conversation**, click a preview to see the image at full
   size before you pick it. An animated image, and an image the preview
   cannot be made for, shows the file icon instead.
-- With the Copilot engine enabled, the assistant looks at an attached image,
-  and at the chart images of an artifact region you select, the same way it
-  does on the default engine. A model your administrator added from another
+- The assistant looks at an attached image, and at the chart images of an
+  artifact region you select. A model your administrator added from another
   provider that cannot see images says so and asks you to describe the
   picture instead of guessing.
 - A file you attach before sending your first message stays on the message
-  when you start a new chat from that empty conversation, and when you switch
-  agent before sending. It is only left behind if you open a conversation that
-  already exists.
+  when you switch agent before sending. It is only left behind if you open a
+  conversation that already exists.
 - A file you attach to a conversation that is already running is saved in
   the conversation's workspace under `uploads/`, and the assistant opens it
   there with its own tools. Your original is never changed.
@@ -746,7 +767,7 @@ Good to know:
   example `data.csv`. Each conversation reads its own, and adding a file in
   one never changes the other's. Adding a file with the same name to the
   same conversation again replaces that conversation's file. If you pick a
-  file **From another chat** whose name a conversation already uses for a different
+  file **From another conversation** whose name a conversation already uses for a different
   file, it is not added; upload it again under another name to keep both.
 - Some formats are not accepted — for example HEIC photos from a phone or
   Outlook `.msg` files. Save them as JPG or PDF first.
@@ -872,6 +893,8 @@ in two places:
 
 Both only ever show an artifact you are allowed to open; otherwise nothing
 about it — not even its title — is shown.
+An artifact you can open as a member opens straight on its page here; one
+you can reach only through a public link opens at that link.
 
 ## Sharing a conversation
 
@@ -948,21 +971,22 @@ card instead of plain text, and it fills in while Agnes writes it:
   next message, in the same conversation. Only the person whose conversation
   it is can use them.
 
-Slack conversations appear in Chats, labelled **Slack DM** or
-**Slack thread**. Some things — approving an action, for example — need the
+Slack conversations appear in the navigation under the agent they were with,
+or under Agnes, in the group **From Slack, Teams and API**, labelled
+**Slack DM** or **Slack thread**. Some things — approving an action, for example — need the
 web chat; Agnes posts a link to continue there when that happens.
 
 ## Tips
 
-- **One topic per conversation.** A fresh chat for a new question keeps
-  answers focused and makes Chats easier to search.
-- **Rename and pin** the conversations you will come back to.
+- **One matter per topic.** A new topic for a new matter keeps answers
+  focused and your conversations easier to find.
+- **Rename** the topics you will come back to.
 - **Save files you want to keep** to your Library rather than relying on the
   conversation.
 - **Attach the source when you have it.** A spreadsheet or PDF you already
   have is faster and more exact than describing it.
-- **Archive rather than delete** when you are tidying up — you can always
-  restore an archived conversation.
+- **Mark a topic done rather than delete it** when you are tidying up — you
+  can always reopen a done topic.
 
 ## Long messages
 
@@ -970,4 +994,4 @@ One message can contain up to 100,000 characters by default. Past the limit the 
 
 ## When a conversation is too long
 
-Every AI model reads a conversation up to a fixed size, its context window. When a conversation, together with the files and instructions that come with it, no longer fits, the answer stops and the chat says so instead of offering Try again, which would fail the same way. Start a new chat to keep going. If you attached or pasted a lot of text, attach less or upload it as a file.
+Every AI model reads a conversation up to a fixed size, its context window. When a conversation, together with the files and instructions that come with it, no longer fits, the answer stops and the chat says so instead of offering Try again, which would fail the same way. Start a new topic to keep going. If you attached or pasted a lot of text, attach less or upload it as a file.

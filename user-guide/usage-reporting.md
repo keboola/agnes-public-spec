@@ -22,7 +22,8 @@ chat message records that a message was sent and how many characters it had, not
 what it said.
 
 Every event also carries the name this instance reports itself under, so the
-receiver can tell instances apart.
+receiver can tell instances apart. Unless an administrator sets one, the name is
+the host of the instance's public address.
 
 ## What is recorded
 

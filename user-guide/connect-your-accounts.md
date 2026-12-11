@@ -49,18 +49,62 @@ Click any card to open its details. They tell you:
 - **What Agnes can do** with the connection, based on what your
   administrator enabled, and what it cannot do when the access is view only.
 - An example question to try.
-- Under **Your connection**, whether you are signed in, with the buttons to
-  connect, test or disconnect.
+- Under **Accounts**, each sign-in you have with its state, with a menu to
+  name, test, reconnect or disconnect it, and **Connect** or **Add another
+  account**.
 - Under **Technical details**, the sign-in method and the connection's
   internal name.
 
-Once connected, **Try in chat** opens a chat with the example question filled
-in, ready for you to send.
+Once connected, **Try it** asks Agnes the example question, in your main
+conversation on the Agents page, or in the window beside the page where there is one.
 
 Keboola appears as one card, **Keboola projects**, even when your company uses
 several Keboola regions. The card says how many projects you have connected,
 and its details list each region, so you connect the ones where you have
 projects.
+
+### Use more than one account
+
+Open a connected MCP card and choose **Add another account**. Give the
+account a name you can remember, such as `Work` or `Personal`, then sign in
+or enter its token. The name is shown exactly as you type it, accents and
+capitals included. Two names that differ only in accents, capitals or spaces
+(`Osobní` and `osobni`) count as the same name, and Agnes tells you when
+one is taken. Your existing account stays connected; when it has no name yet,
+the same dialog asks you to name it too.
+
+You can also ask an agent in a chat, for example “connect my work Gmail”. It
+shows a card with the name already filled in; change it if you like, then sign
+in from the card. When the sign-in you already have has no name yet, the card
+asks you to name it too, as Settings does. An account added from an agent's
+chat is one that agent may use. When you come back from signing in, the chat
+tells the agent, so you don't have to. The agent carries on with what it was
+doing, and when nothing is left, or the conversation has moved on in the
+meantime, it says what it can do for you with the new account.
+
+For OAuth sign-ins, check that you have selected the intended account at the
+provider. When reconnecting, Agnes asks you to confirm because the
+provider may not supply a verified account identity.
+
+Every connection with an account is listed the same way, by name, with its
+address when the provider shares it. A sign-in from before accounts existed
+appears as **Your <tool> account**; **Name it** in its menu gives it a name
+without signing in again. From the menu of an account you can rename it, test
+the connection, reconnect it or replace its token, or disconnect it. An
+account whose sign-in expired says **Sign-in expired** and offers
+**Reconnect**. When only some of a tool's accounts expired, the tool still
+works with the others: Settings › Connections and Plugins list it with a count
+such as **1 of 2 accounts expired** and **Reconnect**, not as a tool that
+stopped working. Disconnecting one account
+leaves the others connected. The tools your administrator enabled apply to the
+entire connector.
+
+With one account, Agnes uses it. With several, no account is the
+default: the agent picks one by its name on every call, so mention it in chat,
+for example “find this message in my work Slack account.” When it is unclear
+which one you mean, the agent asks you. Which of your accounts an agent may use
+is set under **Works with** in the agent's panel. Multiple accounts are
+available on PostgreSQL-backed instances.
 
 ### Stripe
 
@@ -129,6 +173,16 @@ they are not listed under **Needs you**:
   administrator.
 - **No longer available to you:** you still have a connection, but it is no
   longer offered to you. You can remove it from its details.
+
+## When a service limits its calls
+
+A service can limit how many calls it accepts, for example a daily quota.
+When it answers that it is limiting calls, a tool says the source "is
+rate-limiting calls" and when to try again. Until then Agnes answers
+from that limit without calling the service. The wait applies to the sign-in
+that hit the limit: on a connection with your own sign-in, other people are not
+held back; on a connection everyone shares, everyone waits. If it keeps
+happening, ask your administrator to check the service's usage limits.
 
 ## Disconnect
 

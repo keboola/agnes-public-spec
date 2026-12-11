@@ -214,7 +214,9 @@ on. The server erases your
 messages, the agent's replies and the tool inputs and outputs it already
 received from that session and keeps what the session sends afterwards without
 them; the session stays listed with its token counts, models, timing and which
-tools, skills and subagents it used. See
+tools, skills and subagents it used. When your administrator lets everyone see
+everyone's usage, the session's token counts per day and model also stay in
+`agnes_usage_daily_everyone` (numbers only, never content). See
 [Privacy and your data](privacy-and-your-data.md).
 
 When your workspace policy sets `"session_content_export"` to `false`, a

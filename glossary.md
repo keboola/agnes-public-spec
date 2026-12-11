@@ -638,7 +638,7 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 **Source Record** *(in preview)*: A table, metric, artifact, skill, plugin, agent or memory item that a claim cites as its evidence instead of a document. Whether you can see the claim depends on whether you can access that object.
 
-**Space**: A thematic published place with its own stable link that connects independently shared Artifacts. An Artifact, including another Space, may belong to several Spaces, and membership grants no access to its contents.
+**Space** *(in preview)*: A thematic published place with its own stable link that connects independently shared Artifacts. An Artifact, including another Space, may belong to several Spaces, and membership grants no access to its contents.
 
 **Space map** *(in preview)*: A reader's navigation view of a Space: its nested Spaces, member Artifacts and their Pages, the reader's current location and their own access, as a tree beside the document or a full-screen map.
 

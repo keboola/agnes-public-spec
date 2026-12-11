@@ -140,7 +140,7 @@ Admins can also start from the semantic coverage report. Its **Add a metric**, *
 
 ### Importing a model from another tool
 
-Admins can upload a semantic model written in the Apache Ossie format, for example one converted from Power BI. When your instance has Ossie 0.3.0 turned on under **Accept Ossie 0.3.0 semantic models** in server config, models written in version `0.3.0.dev0` are accepted alongside the older `0.2.0.dev0` ones, which keep working as before. A model with any other version is refused, and the message names the versions your instance accepts and the one the model declares.
+Admins can upload a semantic model written in the Apache Ossie format, for example one converted from Power BI. Every instance accepts the released version `0.1.1`, the one dbt writes and Snowflake semantic views load, and the development version `0.2.0.dev0`, so the same file can feed Agnes and Snowflake. When your instance has Ossie 0.3.0 turned on under **Accept Ossie 0.3.0 semantic models** in server config, models written in version `0.3.0.dev0` are accepted as well, and the older versions keep working as before. A model with any other version is refused, and the message names the versions your instance accepts and the one the model declares.
 
 A metric written in a language Agnes cannot run itself, such as DAX, is kept and shown as a readable definition. It is never run as a query, so an answer never rests on a metric that was only described. When you ask for the number behind such a metric, Agnes shows you the definition and says it cannot calculate it, and it never answers with 0 or an empty result.
 
@@ -166,6 +166,12 @@ If a term isn't defined anywhere, the agent should tell you so or ask what you m
 ### Check the sources on an answer
 
 In the web chat, an answer that contains figures shows a **Sources** row listing the tables, metrics, glossary terms, documents and corporate-memory items it relied on. Click a source to see its details. A source that nothing in the answer actually ran on is marked as unverified. If the row says **none declared**, the answer named no source for its figures.
+
+An answer that ran a registered metric as it is says so in a plain line under the sources, such as "Ran the registered metric Revenue as it is." An answer that cites a registered metric but ran changed SQL says so under the sources: **Changed from a registered metric**, with what changed (the calculation, the filters, the grouping) and a link to the metric. **Compare the query** under the answer shows the query it ran against the metric's SQL: lines marked + are the answer's own, lines marked - are the metric's SQL it left out. Adding the period or the filters your question names, or leaving out the metric's final sort order when nothing limits its rows, is not a change. Check such a number before sharing it, or ask the agent to answer through the metric as it is.
+
+An admin can also make every agent answer business numbers through the registered metric: with **Answer business numbers through the registered metric** (`strict_metric_answers`) on in Instance settings › Knowledge & memory, the agent runs a metric's SQL as it is, changes only the period and filters your question names, reports every group the metric returns, and tells you when no registered metric defines the number. The rule applies to conversations started after the change. While the setting is on, an answer computed straight from a table a registered metric reads, without citing a metric, also says **Not from a registered metric**, with the registered metrics that read the same data (they may measure something else).
+
+The mark follows the setting at the moment an answer is given, so in a conversation that started before the setting was turned on an answer can carry it even though its agent was not yet given the rule. Each mark is kept with the answer when it is given. Turning the setting on or off, or changing a metric's SQL later, does not change the marks of answers already given, and answers given before marks existed have none.
 
 Some answers also show an **Assumptions** toggle next to the sources, with the choices made along the way, such as treating "this year" as "up to today". An assumption marked **on own judgment** is one that nothing in your question, the definitions or the data decided. Read these before sharing a number.
 

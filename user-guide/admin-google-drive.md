@@ -118,6 +118,9 @@ Collection. Delete them from the Collection if you do not want them.
   as an error that names the first such Doc.
 - Every run exports every Doc again, so a very large folder is slow and uses the
   project's Drive API quota; use a longer schedule for it.
-- The documents are searchable. The knowledge graph does not read them.
+- The documents are searchable. By default the knowledge graph does not read them. An admin can allow it with the
+  an instance setting setting (off by default): an extraction pass may then read these documents and send
+  their text to the extraction model, and each person still sees only what comes from documents they can open. With
+  the setting on, the admin "extract" action and the automatic sweep cover these Collections too.
 - A document moved between two folders of the same connection keeps its
   place; one moved out of the folder is removed.

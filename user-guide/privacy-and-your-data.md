@@ -30,7 +30,7 @@ Your admin decides who gets access to what. To ask for more data, see
 
 | What | Where it comes from | Where you can see it |
 |---|---|---|
-| Web chat conversations | Every chat you have in Agnes | Chats |
+| Web chat conversations | Every chat you have in Agnes | Agents, under each agent |
 | Claude Code and Codex session transcripts | Uploaded by `agnes push` from your workspace | Activity center, Sessions view |
 | Claude Code and Codex sessions as they happen | Sent live by the client once you run `agnes telemetry enable` or an administrator sets it up on your machine | Activity center, Sessions view; admins in Sessions, or only people with Transcript access (see below) |
 | Your personal notes file (`CLAUDE.local.md`) | Uploaded by `agnes push` | Your own workspace |
@@ -116,7 +116,8 @@ your Claude Code and Codex sessions, and each of your conversations in Agnes
 (web chat, Slack or Teams messages, API conversations and agent runs), for
 confidential company information, for content unrelated to work, and for
 high-risk personal data. The rating is done by the instance's own AI model, by a
-small decision model your organization runs on its own servers, or by a rating
+small decision model your organization runs on its own servers, by that decision
+model first with the AI model rating whatever it does not clear, or by a rating
 service your organization runs; your administrator chooses which.
 
 What changes for you:
@@ -217,7 +218,9 @@ messages, the agent's replies, and what each tool was given and returned,
 shell commands included) and the summaries derived from it, and from then on
 keeps what the session sends without that content. The rest stays: the session
 is listed with its token counts, cost, models, timing, and which tools, skills
-and subagents it used, so usage reports still add up. The raw copies of what
+and subagents it used, so usage reports still add up. When your administrator
+lets everyone see everyone's usage, everyone can read its token counts per day
+and model in `agnes_usage_daily_everyone` (numbers only, never content). The raw copies of what
 the session sent are deleted in the background, not at once: how soon depends
 on how busy the server is. If the server cannot be reached at that moment, the
 next `agnes push` does it. Marking it at the start is still the safest: what was
@@ -287,10 +290,10 @@ super admin can change its decision.
 
 ## Who can see your conversations
 
-- **You.** Your chats are listed in Chats, and your uploaded
+- **You.** Your chats are listed under each agent in the navigation, and your uploaded
   sessions are in the Activity center.
 - **People you send a copied transcript to.** They can read what you copied. See
-  [Chats, files and sharing](chats.md).
+  [Conversations, files and sharing](chats.md).
 - **Admins, or the people your organization gave Transcript access.** By
   default every admin can read web chat and uploaded Claude Code transcripts
   (instances can be set to keep web chats out of this view). They use them to

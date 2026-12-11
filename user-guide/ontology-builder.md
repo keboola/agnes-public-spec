@@ -33,8 +33,11 @@ newly imported documents and calls the model at most once a day.
   check, not every one of them.
 - With a draft that has types it only **suggests** missing ones. They wait in
   **Suggested** on the Review step. **Add** puts a type into
-  the draft as done, where you can still rename or edit it. **Dismiss** removes it, and its
-  name is not suggested again. Your own edits are never overwritten.
+  the draft as done, where you can still rename or edit it. **Dismiss** takes it off the list, and its
+  name is not suggested again; **Undo** in the message that follows puts it back. A suggested
+  relationship is listed only while both entity types it connects are in the draft or are
+  suggested too, so dismissing or dropping an entity type hides its relationships until you
+  bring the entity back. Your own edits are never overwritten.
 - It reads only collections shared with everyone in the workspace, because
   every admin sees the types it writes. Private and group-only collections,
   managed document sources and, where SharePoint permissions are enforced per
@@ -90,6 +93,29 @@ With no such history it says there is no estimate.
   extraction runs, and uploads are not counted.
 - **Search** picks up the new names at once, without a re-read, when the
   [ontology search map](ontology-search-map.md) is on.
+
+## From an agent or the CLI
+
+An admin's agent can run the same steps without the page. Each one calls the
+same server action as the builder, with the same costs, and only an admin can
+use them.
+
+| Step | CLI | Agent tool |
+| --- | --- | --- |
+| List or read drafts | `agnes admin ontology drafts`, `agnes admin ontology show <id>` | `admin_ontology_drafts`, `admin_ontology_draft_get` |
+| 1. Goal | `agnes admin ontology create --name <name> --question <text>` | `admin_ontology_draft_create` |
+| 2. Sample | `agnes admin ontology update <id> --sample-collection <collection id>` | `admin_ontology_draft_update` |
+| 3. Proposal | `agnes admin ontology propose <id> --use-draft-sample` | `admin_ontology_propose` |
+| 4. Review | `agnes admin ontology suggestion accept\|dismiss\|restore <id> <suggestion id>`, `agnes admin ontology update <id> --body <file>` | `admin_ontology_suggestion_decide`, `admin_ontology_draft_update` |
+| 5. Test | `agnes admin ontology dry-run <id> --collection <collection id> --file <file id>` | `admin_ontology_dry_run` |
+| 6. Publish | `agnes admin ontology save <id>` | `admin_ontology_save` |
+| Import a file | `agnes admin ontology import <id> <file>` | `admin_ontology_import` |
+| Delete a draft | `agnes admin ontology delete <id>` | `admin_ontology_draft_delete` |
+
+An agent publishes only when you say so, and in a chat it asks you first, by
+default, before it publishes or deletes a draft. Publishing changes what extraction
+reads on its next pass; reading documents again is a separate step with its own
+price, as [What publishing changes](#what-publishing-changes) says.
 
 ## Advanced
 

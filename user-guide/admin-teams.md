@@ -7,7 +7,7 @@ Audience: administrators.
 The Teams bot lets people chat with Agnes in a 1:1 conversation in
 Microsoft Teams. A person first links their Teams account to their Agnes
 account with the link the bot sends them; after that, what they write to the
-bot is answered like a Slack direct message, with the same chat access rules.
+bot is answered like a Slack direct message, with the same rules: it needs the **Agnes - default agent** permission.
 Answers with tables or charts arrive as cards with real tables and chart
 images, and suggested follow-up questions show as buttons that ask the question
 when clicked.

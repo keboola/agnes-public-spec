@@ -68,11 +68,14 @@ Coordinators see the reports the support team holds under
 While the support team holds a report, they set its status: you can't resolve
 it or mark it waiting in Agnes.
 
-The **External tracker** panel names the ticket, or says **Never filed** when
-sending kept failing. **Clear external link**, with a reason, clears a link to
+A report's **Support tracker** section names the ticket, or says **Never filed** when
+sending kept failing. **Clear external link…** under ⋯, with a reason, clears a link to
 a ticket that is wrong or gone: an open report is sent to the support team
 again, a resolved one stays resolved. From the command line:
 `agnes admin issue unlink 42 --reason "<why>"`.
+
+The **References** column of the report lists shows each report's support ticket and every chat
+thread it is discussed in; a thread opens in a new tab.
 
 ## Decisions
 
@@ -82,6 +85,13 @@ Integrations › Advanced › Support,
 plus a rubric. With it, your teams answer reports without being admins and
 mark duplicates; without it, only admins answer other people's reports. It
 costs one AI call per report on your instance's AI key.
+
+**Reminders** are the setting **Remind, then resolve, reports waiting on their
+reporter** under
+Integrations › Advanced › Support,
+off by default: a report someone marks as waiting gets one reminder after 5
+days and is resolved 5 days later if nobody replies. The days and both texts
+are set beside it.
 
 **Failure reports** come with session analysis: wherever it is on,
 Agnes files a report from `system:session-analysis` when the same one of
@@ -96,7 +106,7 @@ the reports stay in Issue reports; an issues webhook, if you
 set one (an instance setting), still gets its short summary of each. The
 report holds only the error's code, the tools, who started the conversations
 and counts, never what was said; people with Transcript access open each
-conversation from its panel. Whether it goes to the support team is
+conversation from the report's **Conversations** section. Whether it goes to the support team is
 **Send failure reports to support** under
 Integrations › Advanced › Support:
 choose **Send them** only if the support team may read your conversations. One

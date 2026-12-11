@@ -74,8 +74,8 @@ renews your access while the query runs.
     watch;
   - a Slack channel thread, even one you started: everyone in the channel reads it;
   - a conversation someone else has taken over, joined or been invited to;
-  - a conversation with an agent someone else owns and shared with you,
-    because its owner can read it, including work that conversation hands to
+  - a conversation with an agent someone else owns, because its owner can
+    read it, including work that conversation hands to
     one of your own agents.
 
   Start a new conversation of your own, or ask in a direct message.
@@ -88,7 +88,7 @@ renews your access while the query runs.
   only to your own agents: asking someone else's agent from it is refused,
   so start a new conversation for that. Agent memory is the exception: a note your own agent writes from
   the rows can reach the agent's other users, so keep data out of notes on
-  agents you share. An administrator can still read the conversation,
+  agents other people use in a channel. An administrator can still read the conversation,
   including the rows you were shown, in the admin session viewer, and every
   such read is recorded in the audit log.
 - **Name tables the way the catalog lists them.** A question over tables that
@@ -114,7 +114,10 @@ agnes sources connect bigquery     # opens the Google sign-in and waits
 agnes sources disconnect bigquery  # removes the connection
 ```
 
-Disconnecting deletes the stored connection and withdraws it at Google.
+Disconnecting deletes the stored connection and withdraws it at Google. If you
+also use the BigQuery MCP server on this instance, the access you gave Google
+stays, so the MCP server keeps working; remove it in your Google Account's
+third-party connections if you want it gone.
 
 ## Tips
 

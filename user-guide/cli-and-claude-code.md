@@ -140,7 +140,7 @@ never lands in your shell history.
 | `agnes catalog` | Lists the tables you can use, and how each one is queried |
 | `agnes catalog --metrics` | Lists your organization's metric definitions |
 | `agnes catalog --metrics --show revenue/mrr` | Shows one metric's official SQL and business rules |
-| `agnes schema <table>` | Shows a table's columns and types |
+| `agnes schema <table>` | Shows a table's columns, types and shortened descriptions (`--full` for the whole text) |
 | `agnes describe <table> -n 5` | Shows the columns plus five sample rows |
 | `agnes query "SELECT …"` | Runs SQL and prints the result |
 | `agnes search "<term>"` | Searches everything: documents, knowledge, company decisions, tables, metrics, glossary, plugins |
@@ -406,9 +406,13 @@ automatically when a Claude Code session starts or ends in that folder:
   in the background and the new version takes effect from your next command.
   On a CLI profile other than `default`, it only tells you once that a new
   version is available; run `agnes self-upgrade` to install it.
-- **Also at session start,** Agnes checks how the last update went. If
-  something needs attention, such as a failed step or a token that's about
-  to expire, Claude tells you. Otherwise it stays quiet.
+- **Also at session start,** Agnes checks how the last updates went. If
+  something needs attention, such as a step that failed in two updates in a
+  row or a token that's about to expire, Claude tells you. Otherwise it stays
+  quiet: a step that failed once, for example on a dropped connection, is not
+  reported unless it fails again in the next update. A rejected sign-in or an
+  expired token is reported the first time. The status line still names a
+  failed step from the last update.
 - **When a session ends,** `agnes push` uploads that session's conversation
   and your personal notes file (`.claude/CLAUDE.local.md`) to Agnes. A
   session in which nothing was said yet is not uploaded; it is sent once it

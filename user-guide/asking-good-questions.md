@@ -92,8 +92,9 @@ then narrow:
 Agnes keeps the whole conversation in view, so you do not need to
 repeat what you already said. After most answers it suggests two likely next
 questions as buttons — click one to send it as-is. If a conversation has
-wandered far from where it started, starting a new chat with a
-clear, complete question often gives a cleaner answer.
+wandered far from where it started, starting a new topic with a
+clear, complete question often gives a cleaner answer. See
+[Topics with an agent](agent-topics.md).
 
 ## Ask for the format you need
 
@@ -109,7 +110,7 @@ Agnes can hand results back in several forms. Just ask:
 
 Files appear in the conversation's **Files** panel (on the Agents page, the
 agent panel's **Outputs** card). See
-[Chats, files and sharing](chats.md) for details.
+[Conversations, files and sharing](chats.md) for details.
 
 ## When it says it cannot see something
 
@@ -165,5 +166,5 @@ report, a decision or an email:
   them.
 - Type `/` at the start of the message box to see the skills and commands
   available to you.
-- Keep a conversation that worked: pin it in Chats and come back
-  to it next month.
+- Keep a conversation that worked: give it its own topic with a name you will
+  recognize, and come back to it next month.

@@ -79,7 +79,10 @@ view of the Session analysis page, whose Ratings list searches by thread id.
 `agnes sessions ratings --all` lists every session's current rating, and
 `agnes sessions ratings --history --all` lists the earlier ratings, newest
 first (`--csv` for a spreadsheet), each with the owner when rated; that is
-empty for ratings archived before this version. Each read is audited.
+empty for ratings archived before this version. Each read is audited. The
+history is kept forever unless an admin sets
+an instance setting; then earlier ratings older than that
+are deleted, except each session's newest one.
 
 ## Tips
 

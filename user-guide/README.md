@@ -5,12 +5,14 @@ The end-user and administrator documentation that ships inside every Agnes insta
 ## Getting started
 
 - [Getting started with Agnes](getting-started.md): What Agnes is, what to do in your first ten minutes, and where everything lives.
+- [Home](home.md): Your start page in Agnes — what needs you, what your agents reported, the numbers you pinned, and a box to ask the next question.
 - [People](people.md): Find who is who, whom they report to, what they answer for and which agents they run; write your own Job Description; let an agent lead a unit; declare Capabilities and confirm when someone helped you.
 - [Asking good questions](asking-good-questions.md): How to phrase questions so Agnes gets them right, and how to check where an answer came from.
-- [Chats, files and sharing](chats.md): Start and manage conversations, attach files, get results out of Agnes, and use it from Slack.
+- [Conversations, files and sharing](chats.md): Start and manage conversations, attach files, get results out of Agnes, and use it from Slack.
+- [Ask Agnes beside the page](agnes-beside-the-page.md): Ask about what you are looking at from any page, without leaving it, in one topic per kind of page.
 - [Approval cards](approval-cards.md): When an agent asks for your OK, the card says in one plain sentence what will happen.
 - [Answer questions and approvals with the keyboard](answering-cards-with-keys.md): Number keys choose, Enter continues and Esc is the safe answer on a question or approval card.
-- [When an approval times out](approval-timeouts.md): A request that expired stays in the chat, and you can ask the agent to try again.
+- [When an approval times out](approval-timeouts.md): A request that expired stays in the conversation, and you can ask the agent to try again.
 - [Keep talking while work continues](background-runs.md): Start background work, change its task and receive its result in the same conversation.
 - [Connecting your accounts](connect-your-accounts.md): Connect your own Gmail, calendar, GitHub and other accounts so Agnes can help you with them, using your own account.
 - [Inbox](notifications.md): Where Agnes keeps what needs you and what happened while you were away — access requests, schedules, expiring artifacts, mentions and shares — and how to act on it without leaving the list.
@@ -22,13 +24,15 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Connecting your Google account for BigQuery](connect-bigquery-account.md): Connect your own Google account once, so BigQuery shows you exactly what your account may see.
 - [Metrics, definitions and the glossary](metrics-and-definitions.md): Find your organization's agreed definitions of metrics and business terms, make sure answers use them, and report an answer that looks wrong.
 - [Knowledge and memory](corporate-memory.md): How Agnes keeps your organization's shared knowledge, what the agent is given, how knowledge gets added, and how to keep a session out of it.
+- [Review the documents of a Collection](document-review.md): See which documents of a Collection may be wrong to answer from, and record what to do with each.
 
 ## Building with Agnes
 
 - [Agents](agents.md): Build a named, focused agent over your own access — its role, the data and tools it may use, its schedule — and run it from chat, the CLI or the API.
 - [Creating an agent from chat](creating-agents-from-chat.md): Ask one of your agents to create a new agent for you, in your chat on the web, in Slack or in Teams.
-- [Talking to an agent in one conversation](agent-conversations.md): With agent conversations on, you have one lasting conversation with each agent that keeps its full history, instead of a new chat every time.
-- [Agents messaging other agents](messaging-agents.md): Let an agent send a message to another agent, yours, one shared with you or a colleague's, and get the answer back as a new message.
+- [Talking to an agent in one conversation](agent-conversations.md): Every conversation belongs to an agent. You have one lasting main conversation with each agent that keeps its full history, and topics next to it.
+- [Topics with an agent](agent-topics.md): Keep several topics with one agent, each with its own history, and let the agent post a result into the right one.
+- [Agents messaging other agents](messaging-agents.md): Let an agent send a message to another agent, yours or a colleague's, and get the answer back as a new message.
 - [Your agent](your-agent.md): Every person has one agent of their own, their Default agent, that works for them with their own context, connections and memory, and answers what they ask from the CLI, Claude Code or chat.
 - [Skills and plugins](skills-and-plugins.md): Find, add and build the skills, plugins and agent templates that teach Agnes how your team works.
 - [Skill review findings](skill-guidelines.md): What each advisory finding on a skill means, why it matters and how to fix it.
@@ -65,16 +69,21 @@ The end-user and administrator documentation that ships inside every Agnes insta
 
 - [Admin guide: setting up your instance](admin-guide.md): The first-day path for an admin, from connecting a data source to checking what your analysts will see.
 - [Admin guide: connecting SharePoint](admin-sharepoint.md): The end-to-end path for SharePoint documents, from what to ask IT for, which folders to index and which read model to choose, to the first crawl and how permissions stay current.
+- [Admin guide: artifacts, tables, metrics, skills, memory and organisations as graph evidence](graph-source-records.md): What the settings for Source Records do to the knowledge graph, who can see a claim that cites one, and when they stay off.
 - [Admin guide: people, groups and access](admin-access.md): How groups, grants and data packages decide what each person can reach, and how to check it before you tell anyone.
 - [Admin guide: company sign-on (SSO)](admin-sso.md): How to let people sign in to Agnes with your company's own login (Microsoft Entra, Okta or another OpenID Connect provider), what to ask your identity provider's admin for, and how to test it before anyone sees the button.
 - [Admin guide: the directory](admin-directory.md): How to import where people sit in the company, what the import file holds, how a plan is checked by guards, applied and reverted, how to refresh it from a job, how to check what people and the Activity center see, and how to keep it current.
 - [Admin guide: setting up issue reporting](admin-issue-reporting.md): How issue reporting runs on your instance, how triage sends each report to the right team, and what you agree with your operator.
 - [Admin guide: the database backend](admin-database-backend.md): Where your instance keeps its application state, how to move it between DuckDB and Postgres from the admin page, and how to cancel or follow a migration.
 - [Admin guide: setting up the Microsoft Teams bot](admin-teams.md): What to create in your Microsoft tenant for the Teams bot, and where to enter its app ID, tenant ID, app type and app password in Agnes.
+- [Admin guide: Google MCP servers (Gmail, Calendar, BigQuery and more)](admin-google-mcp.md): How to create the Google OAuth client that Google's Workspace MCP servers accept, with "Use this client for an AI-powered agent" turned on, and connect Gmail, Google Calendar, Chat, Drive, Docs or Sheets; and what Google BigQuery needs instead.
 - [Admin guide: handing over a leaver's artifacts](admin-artifact-handover.md): Move the artifacts a deactivated person owns to someone else, and what stays the same and what needs setting up again.
 - [Admin guide: serving your instance on your own domain](admin-custom-domain.md): How to move Agnes to an address on your organization's domain, what your DNS team and your operator each do, and what changes for your users.
+- [Admin guide: tables the auto-draft sweep cannot read](admin-semantic-drafter.md): Why the semantic auto-draft sweep skips some tables, and how to let it read them.
 - [Build the ontology](ontology-builder.md): The six steps of the guided ontology builder, what each one costs, and what publishing changes.
 - [How the ontology helps search](ontology-search-map.md): How a saved ontology adds the other names of a thing to a document search, what the agent sees, and what it never changes.
+- [Admin guide: Default numbers on Home](admin-home-defaults.md): Make a number appear first on Home for everyone or for a group, without anyone pinning it.
+- [Admin guide: restoring after a database restore, and lake tables](admin-storage-restore.md): What to run after the Postgres database of a Kubernetes instance is restored to an earlier point, and how to bring one lake table back or drop a custom connector's table.
 - [Admin guide: Instance mirror](instance-mirror.md): Copy finished sessions and Brain knowledge from your production instance to a staging instance every hour, without paying to analyse them again.
 - [Admin guide: cloud agents through your company sign-in](admin-edge-identity.md): Let a cloud agent such as Grok Bot reach the MCP endpoint as the signed-in person, through an identity-aware proxy, with the tools you allow and a full audit trail.
 - [Admin guide: Claude Enterprise usage](admin-claude-enterprise-usage.md): How to bring per-user token usage and engagement from your Claude Enterprise organization into Agnes, and how to let each person see only their own rows.
@@ -82,3 +91,4 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Admin guide: Google Drive](admin-google-drive.md): How to sync the Google Docs of one Drive folder into a Collection with a service account, on a schedule, and what the sync does and does not cover.
 - [Brain Score](brain-score.md): Check how well Agnes answers questions with known answers, asked as real people, and see why each miss happened.
 - [Admin guide: Confluence Cloud](admin-confluence.md): Sync pages from a Confluence Cloud space into a Collection with an Atlassian service account.
+- [Admin guide: Rotating the vault key](admin-vault-key-rotation.md): How to replace the key that seals stored secrets without an outage, and how to tell when the old key can go.

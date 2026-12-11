@@ -24,16 +24,16 @@ way it does in any chat.
   it is off, declaring actions and every action page answer that the feature
   is disabled.
 - The instance runs on the Postgres app-state backend.
-- You can run the agent you pin, and the people who open the action can run
-  it too. Share the agent with them if they cannot.
+- You pin one of your own agents. An agent is used only by its owner, so
+  another reader who opens the action is told the agent is not available to
+  them.
 
 ## Step 1: Create the agent
 
 Open Agents and create an agent for this job. Give it narrow
 instructions, for example "File one task from the details you are given, then
 tell me what you filed." Under **Capabilities**, attach the connection it
-needs, and share the agent with the people who will use the report's action.
-Each person uses the connection with their own sign-in.
+needs.
 
 ## Step 2: Declare the action in a report
 

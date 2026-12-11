@@ -57,9 +57,11 @@ For better questions in the first place, see
 
 ## I can't find the chat
 
-Chat is turned on per group. If you don't see chat, or opening it sends you
-back to the start page, your groups haven't been given chat access. Ask an
-admin. Until then you can still browse the Library, and on most
+Using Agnes needs the **Agnes - default agent** permission, and other agents
+need **Agents - Custom agents**. If **Agnes** or **Agents** shows locked in the
+menu, your groups have not been given that permission. Ask an admin. If chat
+says "Chat is not set up on this instance.", the operator has not finished
+setting it up. Until then you can still browse the Library, and on most
 instances you can
 [connect your own AI tool](connect-your-tools.md).
 
@@ -166,7 +168,11 @@ When an update can't be installed, the CLI checks that the version you had
 still works. If the failed install removed it, the CLI reinstalls that
 version and `agnes update` says so ("agnes was removed; rolled back to
 ..."). If even that fails, the message ends with the command that brings the
-CLI back. On macOS or Linux:
+CLI back. After an install the CLI starts the new version once to check it,
+and waits up to a minute for it (30 seconds on Windows when the update
+finishes after the command exits): a slow first start is not treated as a
+failed install. A version that exits with an error or reports the wrong
+version number is replaced by the one you had at once. On macOS or Linux:
 
 *(Technical example omitted from the public copy.)*
 
@@ -272,8 +278,8 @@ credential with the command in the message (`agnes agent credential remove
 sign-in again. The owner can instead set a new credential for the agent with
 `agnes agent credential set <agent> --mcp-source <source id>`.
 
-If the agent was shared with you, the message says the credential the agent
-uses was rejected: ask the agent's owner to check it.
+If it is someone else's agent, for example in a channel, the message says the
+credential the agent uses was rejected: ask the agent's owner to check it.
 
 ## A dialog asks "Discard unsaved changes?"
 
