@@ -120,6 +120,13 @@ folder. Sessions in any other folder and every Codex session never arrive, so
 your Activity center and your administrators' Adoption page
 count less than your local counters show.
 
+What `agnes push` uploads for a session is its main transcript plus the token
+usage of the subagents it started: for each subagent model call the model and
+the token counts, never the subagent's prompts, answers or tool output. Those
+tokens count in your Activity center on the subagent's own model. Sessions you
+uploaded before your CLI could do this are uploaded once more with the next
+`agnes push`, which fills in their subagent tokens.
+
 When your administrator has turned on the telemetry off notice, Agnes
 says so. Your Activity center shows "Only sessions uploaded from your workspace
 are counted" while you hold no telemetry token and none of your sessions

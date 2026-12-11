@@ -94,8 +94,8 @@ One Helm release is one Agnes instance. The chart has been installed on Google K
 |---|---|---|
 | Web and API | 2 | Web app, API, MCP server, queries |
 | Chat gateway | 2 | Conversations and agent sessions. If one replica goes away, the other takes over its conversations; an answer in progress can be interrupted |
-| Worker | 1 | Data refreshes, scheduled jobs, starting sandboxes. Replaced automatically. A planned upgrade has no gap; if the pod is lost unexpectedly, chats cannot start for about a minute and a half and scheduled jobs wait a little longer |
-| Static files | 2 | Serves the web app's versioned scripts, styles and fonts from its own small image, so page loads after a release do not reach the application. Anything it does not hold is passed on to the web app |
+| Worker | 1 | Data refreshes, scheduled jobs, starting sandboxes. Replaced automatically; background work pauses meanwhile |
+| Static files | 2 | Scripts and styles of the web app |
 | Outbound proxies | 2 in total | The allowlisted way out for sandboxes and for data apps |
 | Sandboxes and data apps | As needed | One pod each, in a separate namespace |
 
@@ -109,11 +109,11 @@ Every instance uses **two namespaces**: one for Agnes, and a **work namespace** 
 | **Enforced network policies** | The cluster's network plugin must enforce Kubernetes NetworkPolicy. Isolation of sandboxes depends on it, so this is a hard requirement |
 | Two node pools | One for Agnes, one (tainted) for sandboxes and data apps |
 | Storage class | For temporary scratch volumes; the cluster's default is enough |
-| A way in | Your existing ingress controller, or the Gateway API. It must pass WebSockets, not buffer responses, and keep idle connections open for an hour. Requests for the web app's versioned files (`/static/spa/assets/<name>-<hash>.<ext>`, GET and HEAD) go to the static files service. With the Gateway API the chart adds that rule, and the controller must support regular-expression path and method matches and rank them above the catch-all path. With any other ingress, add the equivalent rule yourself; without it the web app serves those files itself, which works but is slower |
+| A way in | Your existing ingress controller, or the Gateway API. It must pass WebSockets, not buffer responses, and keep idle connections open for an hour |
 | Postgres | Version 16 or newer with TLS and the `vector` and `pg_trgm` extensions. Two databases per instance. A managed service works |
 | Object storage | Two separate buckets or containers: Google Cloud Storage or Azure Blob Storage, reached through workload identity without stored keys, with a separate identity and permissions for each of three parts of Agnes. An S3-compatible store is also supported, with three sets of access keys |
 | DNS and certificates | The app, the published-documents host, and a wildcard for data apps |
-| Registry access | A pull secret for Keboola's registry. One build is three images pinned together by digest: the application, the chat sandbox and the static files. The chart refuses a partial set |
+| Registry access | A pull secret for Keboola's registry |
 
 The chart creates the work namespace and its policies. It creates **no** database, bucket, identity or secret: you make those with your own tools (Terraform, External Secrets, by hand) and name them in one values file. In the standard setup, the work namespace is the only cluster-wide object it creates.
 
@@ -123,7 +123,7 @@ The chart creates the work namespace and its policies. It creates **no** databas
 |---|---|
 | Node pool for Agnes | About 4 vCPU and 8 GB requested; allow for about 24 GB of memory at peak, with room for the extra pods during an update. About 130 GB of temporary disk |
 | Node pool for sandboxes | The default quota is 8 vCPU and 16 GB for all sandboxes and data apps together; raise it with the number of simultaneous conversations |
-| Postgres | 2 vCPU and 8 GB to evaluate; allow at least 200 connections per instance |
+| Postgres | 2 vCPU and 8 GB to evaluate; allow at least 100 connections per instance |
 
 These are planning figures from the chart's defaults, not tested capacity limits.
 
@@ -141,14 +141,7 @@ Upgrades are the same command with the next chart package; one package carries o
 - It is **in preview**. Agree on the scope of a pilot with Keboola, and keep production data on the single-server or managed model for now.
 - Agent computers and some screenshot previews are not part of the standard preview. Agent computers would also need a node pool and persistent disks of their own.
 - Tooling to move an instance from a server to Kubernetes exists and is also in preview. Starting on one server does not close the door.
-- Going back to an older version after an upgrade is not supported once the database has been migrated; a problem is fixed by the next version, so do not use `helm rollback` or `--atomic`. Take a backup before every upgrade.
-- Rate limits (including sign-in limits) count per replica, so a route served by two replicas allows twice the configured limit. For an instance reachable from the internet, set a limit at your ingress.
-- Metrics are not yet served on Kubernetes and nothing scrapes an instance by default; use the health endpoints and pod logs for monitoring. A separate metrics port is not available yet.
-- Several instances can share one cluster, node pool and Postgres server. The server separates their data but not their availability: a neighbour can exhaust its disk or connections. An instance that must be isolated from another gets its own Postgres server.
-- Do not force-delete a sandbox pod to free a node: a chat whose pod is unreachable is held until the node returns, and a force delete removes the only copy of its files.
-- Static files are served only for the build that is running. After an upgrade, a browser tab still open on the previous version can get a "not found" for a script it had not loaded yet, and needs a reload; during the rollout, a request can briefly reach a pod of the other build. If no static files pod is ready, requests for those files fail until one is. Range requests and zstd compression are not supported there; gzip is.
-- On Azure Kubernetes Service, sign-in, administration, data, artifacts, e-mail and hosted data apps have been verified. Chat with a model other than Google Vertex AI is still being tested there, so confirm your model provider with Keboola before planning on it.
-- On Azure, the reference setup keeps PostgreSQL private in the virtual network, but reaches storage accounts and the key vault through their public endpoints with Entra-only access, and the cluster's API server is public with Entra-only login. Private endpoints and a private API server are not available yet.
+- Going back to an older version after an upgrade is not supported once the database has been migrated; a problem is fixed by the next version. Take a backup before every upgrade.
 - Amazon EKS, OpenShift and on-premise distributions that meet the requirements above have not been verified yet. Ask Keboola before planning on one.
 
 ## Language models and where your data goes
@@ -204,8 +197,8 @@ Details for a security review: [Security](../capabilities/governance-security.md
 | Task | One server | Kubernetes (in preview) | How often |
 |---|---|---|---|
 | **Upgrades** | Pull the new images, run the schema update, restart. Short interruption | Install the next chart package; rolling update | Agnes is released continuously. Security fixes ship only in new releases, so plan to upgrade regularly |
-| **Backups** | Database dump, the data disk and the keys | Backup of both databases, both buckets and the keys. After a database restore, run the built-in reconcile check (it reports where the database and the buckets differ and repairs what it can) and restart the three workloads; keep deleted files at least as long as your oldest backup | Daily, with a regular restore test |
-| **Monitoring** | Point your monitoring at the health endpoints; structured logs and metrics go to your tools | Health endpoints and standard pod logs; metrics are not yet served (see above) | Continuous |
+| **Backups** | Database dump, the data disk and the keys | Backup of both databases, both buckets and the keys. After a database restore, a built-in check reports where the database and the buckets differ and repairs what it can; keep deleted files at least as long as your oldest backup | Daily, with a regular restore test |
+| **Monitoring** | Point your monitoring at the health endpoints; structured logs and metrics go to your tools | The same, with standard pod logs; metrics on a port of their own | Continuous |
 | **Certificates** | Automated rotation can be set up | Your ingress handles it | Automatic |
 | **Disk** | The admin dashboard warns before it fills up | Object storage grows on its own; watch Postgres | Now and then |
 | **Everyday settings** | Administrators change features, models and permissions in the web app, mostly without a restart | The same | As needed |

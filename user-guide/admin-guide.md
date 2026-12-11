@@ -2000,9 +2000,15 @@ or unassigned.
   session count until its identity is assigned. Assigning it moves it to
   the account within a minute.
 - Totals of telemetry sessions include the model calls of subagents; the
-  Tokens tooltip shows their share. A session that was only uploaded as a
-  Claude Code transcript does not include them, so the two are not directly
-  comparable.
+  Tokens tooltip shows their share. `agnes push` uploads a Claude Code
+  transcript together with the token usage of its subagents, without their
+  text, so an uploaded session counts those tokens too, each on the
+  subagent's own model. When the session also sends telemetry, its subagent
+  tokens come from telemetry only and the uploaded subagent usage is set
+  aside, so they are never counted twice; subagent calls that telemetry
+  missed, for example because it was turned on mid-session, are not filled in
+  from the upload. A transcript uploaded by an older CLI lacks them. Session
+  analysis still leaves subagent turns out.
 - A session that arrives both as telemetry and as an uploaded transcript is
   listed once, as **Uploaded + telemetry**, whichever comes first. The
   uploaded transcript wins for what it contains, and telemetry adds what the

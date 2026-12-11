@@ -122,7 +122,7 @@ its address.
 | Place | What it is for |
 |---|---|
 | Home | Ask a question, pick up recent work and see what needs you today. Available when your instance has Home turned on. |
-| Your home conversation | Your conversation with Agnes, pinned first among your conversations. When Home is on, **Ask or search** in the navigation asks Agnes there. |
+| Your home conversation | Your conversation with Agnes, pinned first among your conversations. A question you send from **Ask or search** in the navigation goes there. |
 | Inbox | Everything waiting for you: requests for your approval, finished agent runs and other notifications. |
 | Agents | Every conversation: Agnes first, then the agents you built, each with its main conversation and topics. Build named, focused assistants over the data and knowledge you have. |
 | Artifacts | Pages, dashboards and documents published from Agnes at a stable link you can share. Only shown when your instance has artifacts turned on. |
@@ -136,8 +136,8 @@ navigation** button, or `Ctrl+\` (`Cmd+\` on a Mac), and bring it back the same
 way. Collapsed, it stays narrow, and pointing at an icon shows its name and its
 keyboard shortcut. On a phone or tablet the navigation is a bar with
 Search and a menu button; the menu opens over the page and
-holds everything else, Help and your account included. When your instance has
-Home turned on, Search is the **Ask or search** button there.
+holds everything else, Help and your account included. When you can chat with
+Agnes, Search is the **Ask or search** button there.
 
 Your conversations are listed in the navigation too, grouped by agent, with
 Agnes pinned at the top. Under each agent you find its main conversation,
@@ -148,41 +148,22 @@ agent show under Agnes. Every conversation belongs
 to an agent, and a new one starts as a topic of that agent with **New topic**
 in the **⋯** menu of its row on Agents or of its conversation. See [Topics with an agent](agent-topics.md).
 
-When your instance has Home turned on, `Ctrl+Shift+O` (`Shift+Cmd+O` on a Mac)
-opens **Ask or search** on any page, even while you are typing. **Keyboard
-shortcuts** in the Help menu lists every shortcut.
+`Ctrl+Shift+O` (`Shift+Cmd+O` on a Mac) opens a box to ask Agnes on any
+page, with the page you are on already named in it, the same box **Ask Agnes**
+on a page opens. Where Agnes is beside the page, it opens that window
+instead. **Keyboard shortcuts** in the Help menu lists every shortcut.
 
 When two side panels are open over the page, **Escape** closes the top panel
 even while its button tooltip is visible.
 
 ### Search
 
-Choose **Search** in the navigation, or press **Ctrl+K** (**Cmd+K** on a
-Mac) anywhere, to find a page, a conversation, an artifact, an agent,
-something in your Library, or a table, metric or document. Use the arrow keys
-to pick a result and **Enter** to open it. The top row always offers to ask
-Agnes what you typed, in your home conversation; **Enter** picks it when what you type
-reads like a question and nothing matches it by name. On a page where Agnes
-is beside the page, the question goes to that window instead and you stay on the page. Before you
-type anything, it suggests a few questions to ask Agnes about the page you
-are on, such as how agents work when you are on Agents. Choosing one opens your
-home conversation with the question filled in, ready to send.
-
-When your instance has Home turned on, **Ask or search** replaces
-**Search**, and opens the same box
-with **Ctrl+K** or **Ctrl+Shift+O** (**Cmd+K** or **Shift+Cmd+O** on a Mac). It
-looks like the chat composer: type a question and press **Enter**, or choose
-the send button, and Agnes sends it to your home conversation straight away.
-**Shift+Enter** adds a new line. The **+** button attaches data, a file, an
-artifact, a skill or an earlier upload, the same as on Home. Choosing a
-suggested question sends it right away too. Admin pages keep the plain search.
-
-When your instance has quick search turned on, **Ctrl+K** (**Cmd+K** on a
-Mac) and **Search** in the navigation open quick search instead, on every page,
-admin pages too. Before you type, it offers a few questions to ask Agnes
-about the page you are on, your five most recent conversations and **Go to**,
-the main pages you can open. As you type, it finds pages (including the
-Library's sections), the agents you can use by name or role and your
+Choose **Search** in the navigation (**Ask or search** when you can chat with
+Agnes), or press **Ctrl+K** (**Cmd+K** on a Mac) on any page, admin pages
+too, to open quick search. Before you type, it offers a few questions to ask
+Agnes about the page you are on, your five most recent conversations and
+**Go to**, the main pages you can open. As you type, it finds pages (including
+the Library's sections), the agents you can use by name or role and your
 conversations with them by the agent (and by their last message where the
 agents list shows it). From two characters it also finds **Artifacts**,
 **Library** items, and tables, metrics, terms and documents under **Data and
@@ -190,11 +171,14 @@ knowledge**, and
 words from your earlier conversations: your conversations and topics with your
 agents and your Slack, Teams and API conversations, under **Messages**. The
 last row is **Ask Agnes: …** with what you typed. Use the arrow keys to
-move through all of them and **Enter** to open one, or on the last row to ask
-your question in your home conversation. The dialog is called **Ask or
-search** when you can chat. Each group shows only what you may open, and when
-one group can't be searched it says so under its name, with **Try again**,
-while the others still show. Messages are not searched when you chose
+move through all of them and **Enter** to open one. On the last row, or on a
+suggested question, **Enter** sends the question to Agnes straight away:
+in the window beside the page where Agnes is there, otherwise in your
+home conversation, where the message box is ready for your next message and its
+**+** button attaches data, a file, an artifact or a skill. The dialog is called
+**Ask or search** when you can chat. Each group shows only what you may open,
+and when one group can't be searched it says so under its name, with **Try
+again**, while the others still show. Messages are not searched when you chose
 **Don't remember** in your memory settings or personal memory is off on your
 instance; quick search then says so under **Messages**.
 

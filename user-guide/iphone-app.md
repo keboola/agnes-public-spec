@@ -35,10 +35,11 @@ On the open iPhone Duo, and on a large iPhone held sideways, **Home**, **Needs
 you**, **Team** and **Artifacts** show their list beside what you chose. An artifact
 opens beside the **Home** or **Needs you** list; an approval or a question waiting in a chat
 opens its conversation in **Team**. Opening or closing the iPhone Duo keeps what you were
-doing: the conversation, the message you were typing, an answer being written
+doing: the conversation, the message and files you were adding, an answer being written
 and the artifact you were reading. A message you typed but did not send also
 waits for you when you go to another conversation and back, until you close the
-app, switch servers or sign out.
+app, switch servers or sign out. When the iPhone Duo stands half open like a laptop, the list is on the lower
+half; while you type, the conversation or the search you type in takes the whole upper half.
 
 Everything else - your Library, editing or sharing artifacts, managing apps,
 team channels, the rest of your Inbox and settings - stays on the web. It
@@ -334,6 +335,23 @@ source and age of the data. A long answer goes into an artifact with a short
 summary and the link. Only the answers to your iPhone messages are shorter:
 when you carry on in the same conversation on the web, the answers there look
 as they always do.
+
+### Sending photos and files
+
+Tap **+** beside the message box to add photos from your library, take a photo, or choose files. They upload
+at once and wait above the message box; send them with a message or on their own.
+
+- **What you can send.** Pictures, PDF, Word, PowerPoint, Excel, CSV, Parquet, text, Markdown and RTF files: up to
+  8 in one message, 20 MB each.
+- **While it uploads.** You can keep typing; the send button waits. If an upload fails, tap the file to try
+  again, or remove it with **x**. The line below says what went wrong.
+- **Removing a file** takes it out of your message. A file that has already uploaded stays in the conversation's
+  files, where the agent can read it.
+- **They stay where you added them.** Leave the conversation and come back: your unsent files are still there,
+  until you close the app, change the server or sign out. Files do not move to another conversation.
+- **Camera.** Agnes asks for the camera the first time you take a photo. Your photo library needs no permission.
+
+You cannot send videos, add files in the **Ask** box or in comments, or share to Agnes from another app.
 
 ### Dictating a message
 
