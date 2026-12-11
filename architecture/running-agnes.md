@@ -146,6 +146,8 @@ Upgrades are the same command with the next chart package; one package carries o
 - Metrics are not yet served on Kubernetes and nothing scrapes an instance by default; use the health endpoints and pod logs for monitoring. A separate metrics port is not available yet.
 - Several instances can share one cluster, node pool and Postgres server. The server separates their data but not their availability: a neighbour can exhaust its disk or connections. An instance that must be isolated from another gets its own Postgres server.
 - Do not force-delete a sandbox pod to free a node: a chat whose pod is unreachable is held until the node returns, and a force delete removes the only copy of its files.
+- On Azure Kubernetes Service, sign-in, administration, data, artifacts, e-mail and hosted data apps have been verified. Chat with a model other than Google Vertex AI is still being tested there, so confirm your model provider with Keboola before planning on it.
+- On Azure, the reference setup keeps PostgreSQL private in the virtual network, but reaches storage accounts and the key vault through their public endpoints with Entra-only access, and the cluster's API server is public with Entra-only login. Private endpoints and a private API server are not available yet.
 - Amazon EKS, OpenShift and on-premise distributions that meet the requirements above have not been verified yet. Ask Keboola before planning on one.
 
 ## Language models and where your data goes
