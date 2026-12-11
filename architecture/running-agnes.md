@@ -95,7 +95,7 @@ One Helm release is one Agnes instance. The chart has been installed on Google K
 | Web and API | 2 | Web app, API, MCP server, queries |
 | Chat gateway | 2 | Conversations and agent sessions. If one replica goes away, the other takes over its conversations; an answer in progress can be interrupted |
 | Worker | 1 | Data refreshes, scheduled jobs, starting sandboxes. Replaced automatically. A planned upgrade has no gap; if the pod is lost unexpectedly, chats cannot start for about a minute and a half and scheduled jobs wait a little longer |
-| Static files | 2 | Scripts and styles of the web app |
+| Static files | 2 | Serves the web app's versioned scripts, styles and fonts from its own small image, so page loads after a release do not reach the application. Anything it does not hold is passed on to the web app |
 | Outbound proxies | 2 in total | The allowlisted way out for sandboxes and for data apps |
 | Sandboxes and data apps | As needed | One pod each, in a separate namespace |
 
@@ -109,11 +109,11 @@ Every instance uses **two namespaces**: one for Agnes, and a **work namespace** 
 | **Enforced network policies** | The cluster's network plugin must enforce Kubernetes NetworkPolicy. Isolation of sandboxes depends on it, so this is a hard requirement |
 | Two node pools | One for Agnes, one (tainted) for sandboxes and data apps |
 | Storage class | For temporary scratch volumes; the cluster's default is enough |
-| A way in | Your existing ingress controller, or the Gateway API. It must pass WebSockets, not buffer responses, and keep idle connections open for an hour |
+| A way in | Your existing ingress controller, or the Gateway API. It must pass WebSockets, not buffer responses, and keep idle connections open for an hour. Requests for the web app's versioned files (`/static/spa/assets/<name>-<hash>.<ext>`, GET and HEAD) go to the static files service. With the Gateway API the chart adds that rule, and the controller must support regular-expression path and method matches and rank them above the catch-all path. With any other ingress, add the equivalent rule yourself; without it the web app serves those files itself, which works but is slower |
 | Postgres | Version 16 or newer with TLS and the `vector` and `pg_trgm` extensions. Two databases per instance. A managed service works |
 | Object storage | Two separate buckets or containers: Google Cloud Storage or Azure Blob Storage, reached through workload identity without stored keys, with a separate identity and permissions for each of three parts of Agnes. An S3-compatible store is also supported, with three sets of access keys |
 | DNS and certificates | The app, the published-documents host, and a wildcard for data apps |
-| Registry access | A pull secret for Keboola's registry |
+| Registry access | A pull secret for Keboola's registry. One build is three images pinned together by digest: the application, the chat sandbox and the static files. The chart refuses a partial set |
 
 The chart creates the work namespace and its policies. It creates **no** database, bucket, identity or secret: you make those with your own tools (Terraform, External Secrets, by hand) and name them in one values file. In the standard setup, the work namespace is the only cluster-wide object it creates.
 
@@ -146,6 +146,7 @@ Upgrades are the same command with the next chart package; one package carries o
 - Metrics are not yet served on Kubernetes and nothing scrapes an instance by default; use the health endpoints and pod logs for monitoring. A separate metrics port is not available yet.
 - Several instances can share one cluster, node pool and Postgres server. The server separates their data but not their availability: a neighbour can exhaust its disk or connections. An instance that must be isolated from another gets its own Postgres server.
 - Do not force-delete a sandbox pod to free a node: a chat whose pod is unreachable is held until the node returns, and a force delete removes the only copy of its files.
+- Static files are served only for the build that is running. After an upgrade, a browser tab still open on the previous version can get a "not found" for a script it had not loaded yet, and needs a reload; during the rollout, a request can briefly reach a pod of the other build. If no static files pod is ready, requests for those files fail until one is. Range requests and zstd compression are not supported there; gzip is.
 - On Azure Kubernetes Service, sign-in, administration, data, artifacts, e-mail and hosted data apps have been verified. Chat with a model other than Google Vertex AI is still being tested there, so confirm your model provider with Keboola before planning on it.
 - On Azure, the reference setup keeps PostgreSQL private in the virtual network, but reaches storage accounts and the key vault through their public endpoints with Entra-only access, and the cluster's API server is public with Entra-only login. Private endpoints and a private API server are not available yet.
 - Amazon EKS, OpenShift and on-premise distributions that meet the requirements above have not been verified yet. Ask Keboola before planning on one.
