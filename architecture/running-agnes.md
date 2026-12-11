@@ -123,7 +123,7 @@ The chart creates the work namespace and its policies. It creates **no** databas
 |---|---|
 | Node pool for Agnes | About 4 vCPU and 8 GB requested; allow for about 24 GB of memory at peak, with room for the extra pods during an update. About 130 GB of temporary disk |
 | Node pool for sandboxes | The default quota is 8 vCPU and 16 GB for all sandboxes and data apps together; raise it with the number of simultaneous conversations |
-| Postgres | 2 vCPU and 8 GB to evaluate. Connections are the sum of every pod's pool: the default replica counts use about 160, so allow at least 200 per instance, and check the budget before adding replicas |
+| Postgres | 2 vCPU and 8 GB to evaluate; allow at least 200 connections per instance |
 
 These are planning figures from the chart's defaults, not tested capacity limits.
 
