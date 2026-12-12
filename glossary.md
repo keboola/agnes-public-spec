@@ -74,7 +74,7 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 **App table**: A table an App declares and fills with the rows it collects, such as a form's responses. It is listed in the Library and can be queried like other data.
 
-**Approval Level** *(in preview)*: How much a person's agents may do without asking first: Always ask, Everything except critical, or Everything. Each person sets their own level, with an override per agent.
+**Approval Level** *(in preview)*: How much a person's agents may do without asking first: Always ask, Auto mode, or Everything. Each person sets their own level, with an override per agent.
 
 **Approved Metric** *(in preview)*: A metric whose owner or an admin has signed off on its exact calculation. It stays approved only while its definition is unchanged.
 

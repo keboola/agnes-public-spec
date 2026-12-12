@@ -58,6 +58,7 @@ The flow offers:
 | Claude Enterprise | Per-person token usage and activity from the Claude Enterprise Analytics API, with a data package where each person sees only their own rows. Setup, the row rule and what the tables hold: [Admin guide: Claude Enterprise usage](admin-claude-enterprise-usage.md) |
 | Google Drive | The Google Docs of one shared folder become documents in a Collection, kept current on a schedule. Setup, limits and what is synced: [Admin guide: Google Drive](admin-google-drive.md) |
 | Confluence Cloud | Sync pages from one space with a service account or check access for each reader. See [Admin guide: Confluence Cloud](admin-confluence.md). |
+| GitHub | Sync Markdown from a public repository branch into a Collection. See [Admin guide: GitHub](admin-github.md). |
 | Jira | Real-time updates via webhooks. Site, account, project and refreshed fields in Instance settings, API token and webhook secret in its Jira secrets card. On a Kubernetes instance the issues are kept as stored objects instead of files on a disk: see [Jira on Kubernetes](#jira-on-kubernetes) |
 | CSV and other files | No connector. Upload the file in the Library (**Add**, **Upload files**) or from **CSV / files** in **Add data**. A CSV or Excel file becomes a table you can add to a data package |
 
@@ -587,6 +588,17 @@ compute anything, so this step pays off quickly.
   **Remove token** deletes it. This needs the setting "Store semantic source
   git tokens in the vault" to be on. Changing the repository's host or
   deleting the source removes the token.
+- **A Keboola project's semantic layer.** To read the models in a Keboola
+  project's Metastore, add a source of kind **connection** with the
+  **keboola_metastore** adapter and pick the **Keboola connection** it reads.
+  The sync uses that connection's semantic-layer token, a master token from the
+  same project: in Sources, open the connection and
+  choose **Set token** beside **Semantic-layer token**. The form warns you
+  when the connection has none yet. On the command line, pass the connection's id:
+  `agnes admin semantic source add --kind connection --adapter
+  keboola_metastore --connection <id> --name "Finance models"`. A connection
+  has one semantic source: when one has already been added for it, change
+  that source instead of adding another.
 - **Choosing what a source syncs.** When you add a source, **Preview models**
   lists the models it would import without importing anything; **Edit** on a
   source's row shows the same list for a source you already have. Untick a
@@ -1075,8 +1087,12 @@ saved unknown key by sending `null`. When a numeric setting is outside
 its allowed range, the save error names the setting and the values it accepts.
 
 If the overview lists stored settings that need attention, choose
-**Review stored settings**. In **Server & operations**, choose **Remove**
-beside each setting you want to clear, then **Review and save**.
+**Review setting** to open an editable field or **Review stored settings**
+to open the list in **Server & operations**. An older numeric setting outside
+the allowed range shows the saved value, the range you can save, and the value
+the server uses when available. Edit the setting to save a value within range.
+In **Server & operations**, you can also choose **Remove** beside a stored
+setting to clear it, then **Review and save**.
 If saving would restore group source settings that change how the source is
 used, the save is refused. Open **Group sources** to review and repair that
 source.
@@ -1129,6 +1145,18 @@ To set them all at once from the command line, put them in one YAML file and run
 keep their current value. A field marked **Set by the server** is pinned by a
 variable on the server, which wins over this page: it shows the value in force
 and can't be changed here until whoever runs the server removes the variable.
+
+**Which pages the left menu shows.** **Left menu** under **Look & feel** in
+Instance settings lists the built-in pages of the menu:
+Home, Inbox and Agnes at the top, then Agents, People, Artifacts, Apps,
+Library and the rest. Turn a page off to take it out of the menu for everyone,
+or drag it (or use Alt and the arrow keys) to change the order; the top three
+and the other pages each keep to their own group. A page you turn off still
+opens from a link or search, and the people who could open it still can. A
+page this instance does not show at the moment, such as Brain while knowledge
+is off, says why in the list. **Use the default** brings back the standard
+menu. A page added in a later release shows in its usual place until you turn
+it off. Apps' own pages are set in each app's Left menu settings.
 
 The overview's **Chat** line names the model the most recent chat turn ran
 on and warns when that model is not a current one. Change it with chat's model
@@ -1290,10 +1318,19 @@ An instance can use either destination or both.
 
 The AI collector receives timing, outcomes, model and tool identifiers and,
 for supported successful Brain lookups, the source kind and identifier. A
-source identifier can be a readable metric or query name. Prompts, answers,
-tool arguments and returned content stay out of this export, even when the
-primary collector has approval for full content. Clear the AI collector’s
-address to stop sending it traces. Changes apply without a restart.
+source identifier can be a readable metric or query name. A direct Dash0
+collector also receives named agents, MCP server attribution and per-call costs.
+Clear the AI collector’s address to stop sending it traces. Changes apply
+without a restart.
+
+To show conversation messages or evaluate answers in Dash0, the operator
+records a separate an instance setting approval with the
+collector address, dataset, and credential fingerprint. They apply it to the
+writable configuration on the server. The card reports
+whether that approval applies. With no matching approval it reports metadata
+only. The approved export includes the user message, final answer, and selected
+Brain lookup fields. Dash0 evaluates new spans and can send their selected
+attributes to a judging model before redacting them for storage.
 
 Group by an instance setting and an instance setting to follow one turn.
 A failed tool call can be followed by a successful retry. For a turn run by

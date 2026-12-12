@@ -231,7 +231,7 @@ From the Agnes CLI:
 - **Ask your agent for one:** in a web chat with your own agent, say what
   you want and when, for example "warn me every working day at 9:00". Where
   the chat card is switched on and your approval level for that agent is
-  **Everything** or **Everything except critical**, the schedule is created at
+  **Everything** or **Auto mode**, the schedule is created at
   once in your time zone and a card under the agent's reply shows it (the
   cadence, the next runs and the full prompt) with **Undo**. Undo deletes it
   again; only you can press it, in your browser. At **Always ask** the agent
@@ -253,8 +253,7 @@ From the Agnes CLI:
   is new, the first suggestion under its answer may offer a schedule in plain
   words, for example "Send me this brief every weekday at 8:00". Clicking it
   sends that request as your message, so it works exactly as if you had typed
-  it: where the chat card is switched on, at **Everything** or **Everything
-  except critical** the schedule is created at once with **Undo**; at **Always
+  it: where the chat card is switched on, at **Everything** or **Auto mode** the schedule is created at once with **Undo**; at **Always
   ask**, or without the chat card, you confirm it on the card or the proposal
   page first. It is offered in the web chat only, and not in a chat with
   your default agent, for one-off questions, in scheduled or triggered runs, when a
@@ -266,7 +265,7 @@ From the Agnes CLI:
   report to 8:16", "pause the weekly digest", "resume it", "delete the Friday
   check", "run it in Prague time". The agent looks at the agent's schedules
   first; if your words could mean several, it asks you once which one. At
-  **Everything** or **Everything except critical** the change is made at once
+  **Everything** or **Auto mode** the change is made at once
   and the card under its reply says what was done (Changed, Paused, Resumed or
   Deleted) with each changed field as before and after, and **Undo**. Undo
   puts the earlier terms back, resumes what was paused, pauses what was

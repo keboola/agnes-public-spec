@@ -41,8 +41,9 @@ waits for you when you go to another conversation and back, until you close the
 app, switch servers or sign out. When the iPhone Duo stands half open like a laptop, the list is on the lower
 half; while you type, the conversation or the search you type in takes the whole upper half.
 
-To give a conversation or an artifact the whole screen, hide the list: tap **Hide the list**, or swipe the
-list to the left. The same button, or a swipe to the right from the left edge, brings it back. The app remembers your
+To give a conversation or an artifact the whole screen, hide the list: tap **Hide the list**, or swipe to
+the left over the list or the conversation. The same button, or a swipe to the right over the conversation, brings it
+back; over an artifact, start the swipe at the left edge. A row with its own swipe buttons keeps them. The app remembers your
 choice in every tab. While you look at a Space, the list stays: it holds the Space's contents.
 
 Everything else - your Library, editing or sharing artifacts, managing apps,
@@ -314,6 +315,13 @@ list down to refresh it.
   a message twice on its own. If the server saved your message but the agent did not receive
   it, the message stays in the conversation and the app says so; ask again in
   a new message if you still need the answer.
+- **Before your first message.** The first time you send something to an agent on a server — a message, a
+  suggestion, an answer to a question or dictated text — or the first time you attach a photo or file, the app asks first. It says that what you send
+  goes to your organization's Agnes server and from there to the AI service your organization has set up.
+  **Allow and send** sends what you were sending, or opens the photo or file picker you chose, and the app does not ask again for that server. Nothing is uploaded before you allow it. **Not now** sends
+  nothing and leaves your message and attachments in the box; the app asks again the next time you send. Each server
+  asks once, and the answer stays on this phone after you sign out. Turn it off or on again under **Sharing with AI** in
+  **Account**. Yes/no approvals, reactions and comments on artifacts are not affected.
 - **A conversation you have not used for a while.** The agent needs up to half a minute to get ready and the app
   says so. You can send your message meanwhile.
 - **Stopping.** While the agent is answering, a stop button appears beside the
@@ -418,6 +426,11 @@ Answers look the way they do on the web:
   version, a card shows its title and version; tap it to read the artifact
   in the app. The artifacts the conversation worked with are also listed
   above the message box.
+- **Report.** Under an answer, tap **Report** when it is wrong, offensive or
+  harmful. Choose what is wrong if one of the reasons fits, add a note if you
+  like and tap **Send**. The admins of this server see your report; the same
+  answer reported again replaces your earlier report. If it cannot be sent,
+  your note stays in the sheet and **Try again** sends it again.
 
 Your own messages show what came with them as small labels - attached
 artifacts, uploaded files, a quoted passage, the item you asked about - with
@@ -717,7 +730,12 @@ page and the other rows open Settings, your Inbox, your Library,
 Knowledge, Workflows, Channels, the Documentation and What's new in Safari
 with one tap. Safari may ask you to sign in to this server once, because the
 app's sign-in is not shared with Safari. **Dictation language** chooses
-Czech or English for dictating messages. **Sign out** is at the bottom.
+Czech or English for dictating messages. **Sharing with AI** says whether you allowed what you
+send to agents on the selected server to go to your organization's AI service; turn it off and the app asks again
+before your next message.
+**Privacy** opens the server's
+privacy policy in Safari, or Keboola's privacy policy when the server has none
+of its own. **Sign out** is at the bottom.
 
 ## When the connection drops
 

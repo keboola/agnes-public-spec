@@ -527,14 +527,15 @@ list of pages inside Agnes.
   keeps the one the app declares. The icons of the Agnes tools (Home, Inbox,
   Agents, chats and search) are left out, and a page that declares one shows the
   app icon instead, so a page never looks like one of them;
-  a page with no icon shows a small dot, and its first letter when the menu is
-  collapsed.
+  a page with no icon shows a small dot.
 - A section has a name and **Show the section to**. **Add a section** adds
   another, up to ten. Leave a section's name empty to list its pages in the menu
   without a heading, outside any section. A section with more than eight pages switched on at
   its top level gets a warning: nest some or split them.
 - **Preview** shows the menu as Admins, Collaborators or Everyone see it; a page
   shown only to a group is left out of the Everyone preview.
+- **Icon** is what stands for the app when the menu is collapsed to icons, for
+  example the wallet for a finance app. Without one, the app shows its initials.
 - **Where in the menu** is **Below Agnes tools** (the default) or
   **Top, main navigation**. Only an admin can put an app on top, and one app at
   a time: its sections then come right after Home and Inbox, and the
@@ -543,8 +544,11 @@ list of pages inside Agnes.
 
 In the menu, each page is a full row with its icon. A page with pages under it
 has an arrow that folds them, and the section's name, beside the app's mark,
-folds the whole section. A section without a name has no heading row. With the menu collapsed to icons, each page shows its
-own icon. Who sees the menu follows who can open the app.
+folds the whole section. A section without a name has no heading row. With the menu collapsed to icons, the app is one
+icon: the one picked under **Icon**, else its initials. Rest the pointer on it, or press → on it, and its pages open in a panel beside the menu:
+each section under its name, the pages left out under **More pages**, and **About this app**. Clicking the
+icon opens the app's first page; on a touch screen it opens the pages as a menu instead. Who sees the menu
+follows who can open the app.
 
 ## Pin an app or a tab
 

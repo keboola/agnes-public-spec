@@ -35,8 +35,9 @@ how to decide who can read them. An admin can connect SharePoint by following
   To open documents from the SharePoint pilot, the reader also needs access to the original
   SharePoint collection and a linked Microsoft Entra account.
 
-With the [Confluence Cloud service account method](admin-confluence.md),
-a Collection’s permissions govern access to the synced pages.
+For a [public GitHub repository](admin-github.md) or a
+[Confluence Cloud service account connection](admin-confluence.md),
+the Collection’s permissions govern access to the synced documents.
 
 For Confluence Cloud with reader access, fill in **Attachment download hosts** if downloads redirect to
 another host. Enter exact HTTPS hostnames separated by commas or spaces, such as `media.example.com`,
@@ -97,6 +98,8 @@ background:
 2. **Splits the text into chunks** and makes them searchable, both by words
    and by meaning. The search by meaning runs on the Agnes server and
    sends no text to an AI provider.
+   On instances with the optional BM25 index, keyword search can select
+   candidates directly from the collections and individual files you can read.
 3. **Answers from it at question time.** When someone asks, the agent
    searches the collections that person can read and cites the documents it
    used. Indexing does not train or change the AI model. A document that

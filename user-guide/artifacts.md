@@ -2690,9 +2690,11 @@ tap it). Anyone who may reply can react, on open and resolved
 comments alike, but never to their own comment, where they only show.
 Nobody is notified of a Reaction, and deleting a comment removes its Reactions.
 You can always take back a Reaction you gave, even after comments close. Only
-you can react, in your own browser or in the iPhone app: the command
+you can react, in your own browser or in the iPhone or Android app: the command
 line, another token or an assistant acting for you cannot. If the app says
-**Sign in again to react**, press **Sign in again** there.
+**Sign in again to react**, press **Sign in again** there. If the Android app says you cannot react from it yet,
+react in the browser: the app needs Chrome 137 or newer on Android 12 or newer, and an admin has to set the app up
+on this server.
 
 A reader opens the version readers see; an Editor reads the current version,
 and the version picker says which version readers see when it is another one.

@@ -27,6 +27,7 @@ Agnes connects to data warehouses, SaaS systems and document systems through bui
 | Microsoft SharePoint | Document system | Documents from chosen sites, libraries or folders as Collections, with optional permission following and optional anonymisation | Scheduled crawl of changes plus change notifications; per-folder on-demand reindex |
 | Google Drive | Document system | Google Docs of one shared folder (optionally recursive) as a Collection | Scheduled full-folder read; unchanged documents left alone, removed documents removed |
 | Confluence Cloud | Document system | Pages of one space as a Collection, with links back to the originals | Scheduled sync with a service account (default every six hours), "Sync now" on demand |
+| GitHub | Document system | Markdown files from a public repository branch as a Collection, with links to the indexed revisions | Scheduled or on-demand sync using public access. Collection grants govern access to the indexed documents. |
 | Upstream MCP servers | Tools / SaaS | Data exposed by an external MCP server, materialized into tables | Materialized by an admin per source or per tool |
 | Files (CSV, Excel, PDF, Markdown, text, office documents) | Upload | CSV and Excel files become tables that can be added to a data package; documents become searchable Collection files | Uploaded in the Library or a chat; stays as uploaded until replaced |
 | Agnes itself | Internal | The instance's own usage, telemetry and audit tables through the same query path, row-filtered per person | Maintained by the instance |
@@ -79,6 +80,6 @@ In preview (available only where an admin enables them): per-reader permission-c
 - Some connectors, SharePoint among them, are switched on per instance in the admin instance settings before they appear in the Add source flow.
 - An instance with no warehouse behind it is valid: files and uploads alone can populate the catalog and Collections.
 - An instance without internet access can run its warehouse connectors from mirrored components.
-- Several sources (Google Drive and Confluence service-account connections, document per-reader pilots) require the Postgres application-state backend.
+- Several sources (Google Drive and Confluence service-account connections, public GitHub repositories, document per-reader pilots) require the Postgres application-state backend.
 - Large document estates have their own sizing guidance; see [../architecture/deployment.md](../architecture/deployment.md).
 - Optional OCR of scanned PDFs runs in an isolated runner with no source credentials and no publication rights.

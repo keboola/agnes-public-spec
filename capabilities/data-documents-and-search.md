@@ -2,7 +2,7 @@
 
 ## Summary
 
-**Collections** are governed document corpora inside Agnes: policies, contracts, handbooks, specifications, decks, wiki pages and other files that agents search and cite. Files arrive by upload or from connected document systems (SharePoint, Google Drive, Confluence Cloud). Agnes converts each document to text, splits it into passages and indexes them for search by words and by meaning; agents answer from the passages a person may read and cite the documents they used. Collections complement data packages: a package carries the numbers from a system of record, a Collection carries the documents that explain them.
+**Collections** are governed document corpora inside Agnes: policies, contracts, handbooks, specifications, decks, wiki pages and other files that agents search and cite. Files arrive by upload or from connected document systems (SharePoint, Google Drive, Confluence Cloud, public GitHub repositories). Agnes converts each document to text, splits it into passages and indexes them for search by words and by meaning; agents answer from the passages a person may read and cite the documents they used. Collections complement data packages: a package carries the numbers from a system of record, a Collection carries the documents that explain them.
 
 ## Who uses it
 
@@ -20,7 +20,7 @@
 - Upload files in the Library or attach them to a chat. Supported documents include PDF, Word, PowerPoint, Visio, EPUB, HTML, RTF, Markdown, plain text and e-mail; images are transcribed by an AI model (on by default, an admin can turn it off); ZIP archives are unpacked into individual documents within size and count limits.
 - Data files uploaded to a Collection (CSV, TSV, Excel, JSON, JSONL, Parquet) become SQL tables that follow the file's Collection access.
 - Scanned PDFs are read with OCR by default when the instance has a model credential; a file that cannot be read shows **Needs review** with the reason.
-- Connect document systems (see [data-connectors.md](data-connectors.md)): SharePoint sites, libraries or folders; one Google Drive folder per connection; one Confluence Cloud space per connection. Connected documents stay current on the crawl schedule and keep an **Open in source** link to the original.
+- Connect document systems (see [data-connectors.md](data-connectors.md)). An administrator can connect SharePoint sites, libraries or folders, a Google Drive folder, a Confluence Cloud space, or Markdown documents from a selected branch of a public GitHub repository. Connected documents stay current on the sync schedule and keep an **Open in source** link to the original.
 - Organise files in folders, move them between Collections, and see each document's status: Pending, Processing, Indexed, Needs review or Rejected.
 
 **Search and answer**

@@ -121,10 +121,10 @@ use another zone. The card names the zone, for example *Mondays at 09:00 Europe/
 and the schedule keeps that local time when the clocks change.
 
 Where your admin turned it on, a change you ask for in chat follows how much you let that agent
-do without asking (see How much agents may do without asking):
+do without asking (see [How much agents may do without asking](agent-approvals.md)):
 
 - **Always ask:** every change waits for **Apply change** on its card.
-- **Everything except critical:** a change is made at once with **Undo**; a change that lets the
+- **Auto mode:** a change is made at once with **Undo**; a change that lets the
   agent do more waits for the card. Adding or changing a routine and changing what the agent
   checks with you before acting count as that.
 - **Everything:** every change is made at once with **Undo**, routines too, except a schedule
