@@ -14,11 +14,11 @@ The numbers describe size and pace only; they do not reveal how the product is b
 | Automated test files | 5,107 |
 | Formal models | 21 |
 | Months in development | 9 |
-| Commits on the main line | 50,722 |
-| Merged pull requests, last 30 days | 2,002 |
+| Commits on the main line | 50,755 |
+| Merged pull requests, last 30 days | 1,973 |
 | Active contributors, last 90 days | 33 |
 | Versioned releases, last 90 days | 63 |
-| Main-line builds, last 30 days | 1,240 |
+| Main-line builds, last 30 days | 1,228 |
 
 ## What each number means
 

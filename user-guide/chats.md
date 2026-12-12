@@ -758,8 +758,9 @@ Good to know:
   provider that cannot see images says so and asks you to describe the
   picture instead of guessing.
 - A file you attach before sending your first message stays on the message
-  when you switch agent before sending. It is only left behind if you open a
-  conversation that already exists.
+  when you switch agent before sending. If you open another conversation
+  instead, the file stays with the one you attached it to and is in the box
+  again when you go back to it.
 - A file you attach to a conversation that is already running is saved in
   the conversation's workspace under `uploads/`, and the assistant opens it
   there with its own tools. Your original is never changed.

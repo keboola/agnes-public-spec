@@ -2291,9 +2291,11 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   sessions and cost counted the same way (`--by day` for one row per person
   and day).
   The Connector activity tile, column and trend count tool calls people make
-  through Claude connectors, from a public address or a Claude web or desktop
-  client. People who only use a connector appear in the user table with no
-  sessions and count as active users.
+  through an outside assistant (a Claude connector, Microsoft 365 Copilot
+  or another MCP client), from a public address or a Claude web or desktop
+  client. People who only use an outside assistant appear in the user table
+  with no sessions, marked **Tool calls only**, and count as active users (see
+  [Outside assistants on the Adoption page](#outside-assistants-on-the-adoption-page)).
   Activity linked to a removed account appears under **Deleted user**.
   With the telemetry off notice switch on, a person who holds no telemetry
   token is marked **Uploads only** in Users by activity and on their own
@@ -2627,6 +2629,20 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   **Skill** column on the Topic Findings tab says what was decided for
   each Topic and why. `agnes admin memory proposals list --target skill`
   lists the drafts.
+
+### Outside assistants on the Adoption page
+
+People who use Agnes through an outside assistant over MCP, such as
+Microsoft 365 Copilot or a Claude connector, run their conversations in that
+assistant. Over MCP Agnes receives only the tool calls the assistant
+makes, which show as **Connector activity**. Their prompts, the assistant's
+answers and its tokens do not arrive that way, so their sessions, prompts,
+tokens, cost and session tool calls on the Adoption page stay at 0, and their
+conversations do not reach
+Improvement. A person whose window holds tool calls and
+no sessions is marked **Tool calls only** in Users by activity, and their own
+Adoption page says so. `agnes admin telemetry mcp-clients` shows which
+assistants made the calls.
 
 ### Weak search results
 
