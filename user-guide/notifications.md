@@ -2,19 +2,37 @@
 
 Where Agnes keeps what needs you and what happened while you were away — access requests, schedules, expiring artifacts, mentions and shares — and how to act on it without leaving the list.
 
-Your Inbox holds your notifications in two tabs:
+## Where notifications live
 
-- **Needs you** is work waiting on you: someone asked for access to an artifact you own, an artifact you own is about to expire, live data on your artifact is held for review, a company decision was recorded in your name and waits for you to confirm it, something waits on a metric you own, an issue report was assigned to a team you are in, an issue report you filed or were added to waits for your reply (until you reply or it stops waiting), and, if you are an admin, the admin queues and a semantic source sync that kept its stored models because one of its documents failed validation (the item resolves itself after the next sync without problems). An item stays here until the work is done, even after you have read it. Your agents that failed or ask you something are listed here too, grouped under **Agents** at the head of the tab.
-- **Updates** is everything that asks nothing of you: mentions, shares, news about issue reports you filed or were added to (a reply from support or from the team that answers it, or the report resolved or closed to replies), a SharePoint folder reindex you started that finished or failed, a report action you ran that ended (it opens the run page), store verdicts, Agent Wallet notices and work that has already been handled. A handled item sits at the time it was handled.
+Notifications have two homes:
 
-Each tab shows its count: how many things need you, and how many updates you have not read. A row that sums up a whole admin queue counts as everything waiting in it, and as one new item when it grows. Both tabs are one list, newest first. Where push notifications are set up, new items also reach the Agnes iPhone app; see [Push notifications on your iPhone](push-notifications.md).
+- **Your agents** post updates and raise flags in their own conversation on the Agents page. An agent waiting on you counts as one on the Agents badge, the same agents the page marks **Needs you**. An agent's question, failed task or sign-in request is in your Inbox, because it needs your answer. An agent flag that only you can clear (one that blocks the close, needs your decision or needs your answer) is in the Inbox as well, with a button that opens the place in the app where the flag sits, such as **Show in P&L**. It leaves the Inbox once the flag is resolved, wherever you resolve it; it has no Dismiss in the Inbox, because only you can clear it, at its source.
+- **Everything else** is in your Inbox: requests from people (access, ownership, code reviews), shares, mentions and replies, workflow steps, decisions, and approvals and questions from your chats. Use the **From** filter (People, Workspace, Chats, Agents) to see one sender at a time. Without agents on your instance, what agents send stays in the Inbox too.
 
-The Inbox fills the page and never scrolls as a whole: the list and the open item scroll on their own. The header has two rows: the title with an actions menu (**···**) next to it and the **Filter** and **Display** buttons, and under it the two tabs. A small dot beside **Updates** means there are unread updates.
+If you are an admin, workspace health (disk space, sync problems, unowned telemetry identities, expiring service tokens and the admin queues) is under **Needs fixing** on the Admin overview, not in your Inbox. A dot on your account, and next to Admin in its menu, shows while something needs fixing. An old link to an Inbox item opens it where it lives now.
 
-- **Mark all as read**, in the **···** menu, is offered only on Updates, and only while something there is unread. It marks every update you have so far as read and never touches Needs you.
-- **Delete all read**, in the same menu, is offered only on Updates, and only while some update has been read. It asks you to confirm, naming how many updates it will delete, and keeps unread updates and work that needs you.
-- **Filter** (the funnel icon) narrows a tab to one kind of notification, such as access requests, mentions or store submissions. The filter stays in the page address, so a reload or a shared link keeps it.
-- **Display** (the sliders icon) changes the order (newest or oldest first), groups the list, and can show unread items first. Needs you and Updates each remember their own choice in this browser, and a dot on the icon reminds you that the current tab differs from its default; **Reset to default**, shown then at the bottom of the menu, brings the default back. Needs you is grouped as **Sections** by default, and Updates by day (Today, Yesterday, This week, Last week, Earlier). Both can also be grouped by type or not at all.
+## The Inbox
+
+Your Inbox is one list of your notifications, newest first, with what you have not read in bold. There are no views to switch between: what needs you and what only tells you something sit in the same list.
+
+Work that waits on you sits in the same list, by time, and **Filter › Status › Needs you** shows only it: an agent that needs you, someone asking for access to an artifact you own, an artifact you own about to expire, live data on your artifact held for review, a company decision recorded in your name that waits for you to confirm it, something waiting on a metric you own, an issue report assigned to a team you are in or waiting for your reply, and approvals or questions from your chats. Each of these rows carries its own action (Approve, Answer, Review, Decide, Open) right in the list. It stays until the work is done, even after you have read it.
+
+Everything else asks nothing of you: mentions, shares, news about issue reports you filed or were added to, a SharePoint folder reindex you started, a report action you ran, store verdicts and Agent Wallet notices.
+
+**What is handled leaves.** Once the work behind an item is done, by you or by someone else, it drops out of the list. The item you handled from the list stays in place for a moment with a **Handled** toast, so you see it worked, and is gone the next time the list loads.
+
+**What you no longer need you can dismiss.** Any row can be dismissed from its row menu, with Delete or Backspace, or by swiping it left on a phone; a toast offers **Undo**. Dismissing takes the row off your Inbox and its counts and leaves the thing it is about as it is. Dismissed work that still needs someone stays open: an access request can still be approved from the artifact's page, a Knowledge report can still be resolved, and it shows in your Inbox again if it is sent to you again. The one exception is an agent flag that only you can clear, which has no Dismiss.
+
+Where push notifications are set up, new items also reach the Agnes iPhone app; see [Push notifications on your iPhone](push-notifications.md).
+
+The Inbox fills the page and never scrolls as a whole: the list and the open item scroll on their own. The header holds the title with an actions menu (**···**) and the **Filter** and **Display** buttons.
+
+- **Mark all as read**, in the **···** menu, is offered while something is unread. It marks everything you have so far as read; work that needs you stays in the list until it is handled.
+- **Dismiss all read**, in the same menu, is offered while something that asks nothing of you has been read. It asks you to confirm, naming how many items it will dismiss, and keeps unread items and work that needs you; it never dismisses work that needs you.
+- **Filter** (the funnel icon) narrows the list by **Status** (what needs you, or what is unread), by sender, or by kind of notification, such as access requests, mentions or store submissions. The filter stays in the page address, so a reload or a shared link keeps it.
+- **Display** (the sliders icon) changes the order (newest or oldest first), groups the list by day or by type (it is one ungrouped list by default), and can show unread items first. When you group the list, what needs you is kept together at the top under **Needs you**. It remembers your choice in this browser; a dot on the icon shows it differs from the default, and **Reset to default** brings the default back.
+
+An old link with `?tab=unread` or `?tab=needs_you` opens the one list.
 
 ## What the Inbox entry tells you
 
@@ -22,15 +40,15 @@ The **Inbox** entry with the bell, beside your account, shows how many things ne
 
 - A **highlighted** number means something in Needs you is new since you last opened the Inbox.
 - A **grey** number means the same work is still waiting, but you have seen all of it.
-- A small **dot** means there are unread updates.
+- A small **dot** means there is something unread that does not need you.
 
-The number stays current while the page is open. On a phone or tablet, a dot on the menu button tells you there is something new. Opening the Inbox counts as having looked: the number turns grey. Looking does not mark anything as read: the rows themselves stay bold until you open them or mark them read, in Needs you as in Updates. An item that comes back after being handled is new again.
+The number stays current while the page is open. On a phone or tablet, a dot on the menu button tells you there is something new. Opening the Inbox counts as having looked: the number turns grey. Looking does not mark anything as read: the rows themselves stay bold until you open them or mark them read, whichever view you are on. An item that comes back after being handled is new again.
 
 ## What each row tells you
 
 Each row has two lines, the same icon and colour the rest of Agnes uses for that kind of thing (an artifact, a store entry, an agent, an issue report, a Studio suggestion), and the time:
 
-- **The name of the thing**, such as the artifact, schedule, agent, store entry or issue, for example "Q3 plan". It is never a sentence. There is no dot: a bold name means the row is unread, and a grey name means you have read it, in both tabs. Work that still needs you turns grey once you have read it; it stays in Needs you until it is handled.
+- **The name of the thing**, such as the artifact, schedule, agent, store entry or issue, for example "Q3 plan". It is never a sentence. There is no dot: a bold name means the row is unread, and a grey name means you have read it. Work that still needs you turns grey once you have read it; it stays in the list until it is handled.
 - **What happened**, in a few words, followed by the person involved by name where there is one, for example "Wants access · Jana Nováková", "Expires in 3 days · Oct 14", "Mentioned you · Marek Svoboda" or "Shared with you · Jana Nováková · Editor". Other examples are "Live data on hold · security check", "Blocked by AI review", "Support replied · AGNES-17", "Resolved · AGNES-17" and, for the Agent Wallet, "Agent Wallet" with "Topped up · 5 USD". When there is nothing more to say, this line says why you got the notification, for example "You own this artifact". A handled item shows how it ended instead.
 - **When** it happened, in short form: "5m", "3h", "2d", then the date. Hover it for the exact time.
 - **A status mark** after the name only when it matters: a green check mark means the work is handled, a red mark means something is blocked or failed (a store submission waiting for you, live data on your artifact that is on hold, a store submission of yours that was blocked), and an amber mark means something is about to expire.
@@ -41,7 +59,7 @@ A notification describes the event only. It never repeats the text of a comment,
 
 ## Acting on a notification
 
-On a wide screen, the Inbox shows the list beside the selected item. Select a row and it opens there, so you can act without leaving the Inbox; with nothing selected, the empty panel says how many things need you (for an admin, how many are for you and how many are in admin queues) or that there is nothing new in Updates (with a link to Needs you when something needs you there), and reminds you of the keys below. On a narrower screen, such as a phone, the list and the item take turns: the item replaces the list, and the back arrow above it returns to the list. Opening an item marks it as read.
+On a wide screen, the Inbox shows the list beside the selected item. Select a row and it opens there, so you can act without leaving the Inbox; with nothing selected, the empty panel says how many things need you or how many are unread, and reminds you of the keys below. On a narrower screen, such as a phone, the list and the item take turns: the item replaces the list, and the back arrow above it returns to the list. Opening an item marks it as read.
 
 - When the page where you act is one of the newer Agnes pages, such as Schedules, My reports, Agent Wallet, or the store, agent template sharing, Studio suggestion and issue report queues, that page opens right there in the panel and you work in it as usual.
 - An artifact's page, the store submissions and a submission's detail, and a store entry also open in the panel, in a compact form. Their buttons work as usual; a link that leaves the item opens in the main window.
@@ -51,9 +69,9 @@ On a wide screen, the Inbox shows the list beside the selected item. Select a ro
 - If you can no longer open a mention or a share, for example because your access was removed or the artifact was deleted, the panel says "You can’t open this page any more. You may have lost access, or it was deleted."
 - Any other item shows a summary: what happened, to what and by whom, when, and how it ended if it has been handled, with one next step where there is one: **Open page**, **Open the conversation** for a watch answer or **Open the store** for a removed store submission. The line at the bottom says why you got it. A page that cannot be shown in the panel, for example because you were signed out, falls back to this summary.
 - **Open full page**, in the panel's header, opens that page on its own. The close button (or Esc) closes the panel.
-- After you act on a page in the panel, the list catches up right away. If that handles the item you have open, it stays in its place in the list, marked handled with how it ended (for example "Approved by you"), and a toast says "Handled · moved to Updates". It moves to Updates when you select another item, switch tab or leave. An admin queue's count is checked every few minutes.
+- After you act on a page in the panel, the list catches up right away. If that handles the item you have open, it stays in its place in the list, marked handled with how it ended (for example "Approved by you"), and a toast says "Handled". It leaves the list when you select another item or leave.
 - If you can no longer open a page, because you lost access or it was deleted, the panel says so instead of showing an error, and offers no **Open page** button.
-- When a tab has nothing in it, the list says so ("Nothing needs you right now", "No updates yet") and the panel stays blank, without the keyboard hints.
+- When a view has nothing in it, the list says so ("Your Inbox is empty", "You’re all caught up", "Nothing needs you right now") and the panel stays blank, without the keyboard hints.
 - On a phone or a narrow window the list fills the screen. Opening an item shows it full screen, and **Back** returns to the list.
 - **Load more** shows older items.
 
@@ -64,11 +82,11 @@ Point at a row and a **···** button appears in place of its status mark, or r
 - **Mark as unread** or **Mark as read** (U) flips the read state. Opening an item marks it read again unless you marked it unread while it was open.
 - **Open full page** (O) goes to the page where you act.
 - **Copy link** (⌘C, or Ctrl+C elsewhere) copies the full address of the item's page, or of the item in the Inbox when it has no page of its own.
-- **Delete** (Delete or Backspace) appears only on Updates. Work that still needs you cannot be deleted, and the Agnes says so if you try; once it is handled it is an update like any other.
+- **Dismiss** (Delete or Backspace) takes the item off your list. On work that still needs you it only hides the row from your Inbox: the request behind it stays open for you and everyone else. An agent flag that blocks the close or needs your decision or answer has no Dismiss: it leaves once it is handled.
 
-Deleting hides the row at once and shows a toast with **Undo**. The item is removed for good only when the toast goes away, about five seconds later, so leaving the page does not lose the deletion but Undo does cancel it.
+Dismissing hides the row at once and shows a toast with **Undo**. The item is dismissed only when the toast goes away, about five seconds later, so leaving the page does not lose it but Undo does cancel it. An update is then deleted; work that needs you is only hidden.
 
-On a phone, press and hold a row for about half a second to open the same actions from the bottom of the screen. Moving your finger cancels it. Swipe a row to the left, starting away from the screen edge, to do the tab's main action: delete in Updates, mark read or unread in Needs you. The row slides to show the action, and a toast with **Undo** follows. Scrolling the list works as usual.
+On a phone, press and hold a row for about half a second to open the same actions from the bottom of the screen. Moving your finger cancels it. Swipe a row to the left, starting away from the screen edge, to dismiss it, or to mark it read or unread on an agent flag that only you can clear. The row slides to show the action, and a toast with **Undo** follows. Scrolling the list works as usual.
 
 ### Keyboard
 
@@ -84,20 +102,20 @@ Reading a notification does not approve, decline or resolve anything. To settle 
 
 ## Resolving right in the Inbox
 
-Many rows in **Needs you** can be settled without opening anything:
+Many rows that need you can be settled without opening anything:
 
 - An **access request** has **Approve** and **Decline** on the row. With the row highlighted, **A** approves and **D** declines.
 - An **agent question** opens a small answer box under the row. Write your answer and send it.
 - A **failed agent task** has **Retry**.
 - An **agent that needs you** offers its one fix (**Retry**, **Allow tool**, or **Sign in again**, which opens a sign-in window) and **Done** to dismiss it.
 
-The row slides away and the counts drop at once. **Approve**, **Decline** and **Done** wait five seconds before anything is sent, with **Undo** in the toast, so a slip costs nothing. For artifact access requests, the Inbox confirms the outcome when the server answers. If the request closes while you are answering it, the Inbox refreshes and removes it from **Needs you**.
+The row slides away and the counts drop at once. **Approve**, **Decline** and **Done** wait five seconds before anything is sent, with **Undo** in the toast, so a slip costs nothing. For artifact access requests, the Inbox confirms the outcome when the server answers. If the request closes while you are answering it, the Inbox refreshes and removes it from the list.
 
 **J** and **K** move through the list like the arrow keys, and **Enter** acts only on the row that has focus.
 
 ## When the work is handled
 
-Once the work behind an item is done, by you or by someone else, it moves to Updates and is marked **Handled**, with how it ended:
+Once the work behind an item is done, by you or by someone else, it is marked **Handled** and leaves the list. Its outcome, where you still see it (the open item, the toast), reads:
 
 - an access request: "Approved by Petr Novák", "Declined by …", "They already had access", "No longer needed", "Artifact moved to the bin" or "Artifact deleted";
 - an expiring artifact: "Expiry date changed", "Expiry removed", "Moved to the bin" or "Replaced by a newer reminder";
@@ -105,15 +123,15 @@ Once the work behind an item is done, by you or by someone else, it moves to Upd
 
 When you are the one who handled it, the name reads "by you": "Approved by you". Everyone else still sees your name.
 
-An access request that closes on its own, because the artifact was moved to the bin or deleted, the requester's account was deactivated or the requester got access another way, is marked handled too. If the artifact is restored from the bin while the request is still waiting, the notification comes back to Needs you as new.
+An access request that closes on its own, because the artifact was moved to the bin or deleted, the requester's account was deactivated or the requester got access another way, is marked handled too. If the artifact is restored from the bin while the request is still waiting, the notification comes back at the top as new, even if you had dismissed it.
 
 ## When a conversation waits on you
 
-When an agent in one of your conversations asks for your approval or asks you a question, Needs you gets a row such as "Data analyst: Needs your approval" or "Data analyst: Needs your answer", with the conversation's title below. It appears five seconds after the card, so a card you answer straight away in the open chat never shows up here, and it counts on the bell and in the iPhone app. Opening it opens the conversation, where you answer the card.
+When an agent in one of your conversations asks for your approval or asks you a question, your Inbox gets a row such as "Data analyst: Needs your approval" or "Data analyst: Needs your answer", with the conversation's title below. It appears five seconds after the card, so a card you answer straight away in the open chat never shows up here, and it counts on the bell and in the iPhone app. Opening it opens the conversation, where you answer the card.
 
-The row goes only to the person who sent the message that led to the card; in a shared conversation, a turn whose sender is not known gets none. Conversations in a team channel get none for now. It leaves Needs you as soon as the card is answered anywhere, in the chat, on the phone or through the API. It then stays in Updates as handled, with how it ended: "Approved", "Denied", "Answered", "Dismissed", "Timed out", "Cancelled" or "Conversation ended". A card you answered within those five seconds leaves nothing behind.
+The row goes only to the person who sent the message that led to the card; in a shared conversation, a turn whose sender is not known gets none. Conversations in a team channel get none for now. It leaves the list as soon as the card is answered anywhere, in the chat, on the phone or through the API, handled with how it ended: "Approved", "Denied", "Answered", "Dismissed", "Timed out", "Cancelled" or "Conversation ended". A card you answered within those five seconds leaves nothing behind.
 
-A card that is never answered drops out of the Inbox when it would have timed out, or after 30 minutes if it has no time limit, and it never turns into an unread update. If the server restarts while a card waits, the card is cancelled; its row can stay in Needs you until that time runs out, and a card the agent asks again is a new row.
+A card that is never answered drops out of the Inbox when it would have timed out, or after 30 minutes if it has no time limit, and it never turns into an unread notification. If the server restarts while a card waits, the card is cancelled; its row can stay at the top until that time runs out, and a card the agent asks again is a new row.
 
 ## If you own a metric
 
@@ -145,9 +163,7 @@ Agnes's own background jobs report the same way. When knowledge packaging, knowl
 
 With service accounts for automations on, every admin also gets a **Service account token** item in Needs you 14 days before a service account's token expires, such as "Service account token expires 2026-11-09: sync-hr · github-actions", saying which token scopes it has, when it expires and when and from which address it was last used. It opens the service account's own page, where you mint the replacement; each token gets one item, and it is marked **Handled** ("Token revoked") once you revoke the old token. Tokens are checked once a day. Change the 14 days with an instance setting in Instance settings; see Admin guide: service accounts.
 
-In Needs you, the default **Sections** grouping starts with **For you**, your own work, and then shows one group per admin queue, such as Store submissions or Issue reports, the queue with the most recent item first. Each header shows the true total for the queue, the items listed plus the ones summarised from before the Inbox. Click a header, or press Enter or Space on it, to fold or unfold its group; folded groups are remembered in this browser, and the arrow keys skip their rows. Headers stay in view while you scroll. When a queue also has the summary notification described above, it appears as the last row of the group, such as "120 older store submissions" with "Waiting since before the Inbox", and opens that summary; a queue with only a summary shows its header and that one row. Updates is grouped by day, and people who are not admins see no group headers in Needs you.
-
-The bell and the Needs you tab show "99+" when more than 99 things need you. To see the admin work in another shape, group the list by day or by type under **Display**, or filter by one queue's type. In those groupings the summary notification is an ordinary row.
+The bell shows "99+" when more than 99 things need you. To see the admin work in another shape, group the list by day or by type under **Display**, or filter by one queue's type. In those groupings the summary notification is an ordinary row.
 
 ## What you get, and for how long
 
@@ -164,12 +180,12 @@ To link Telegram, send `/start` to your instance's bot in a private chat (in a g
 - `agnes notifications list` lists your notifications, most recent first. Items that still need you are marked `!`. Add `--needs-you` for only those, `--updates` for the rest, `--unread` for the unread ones, `--limit N` to show more, `--json` for the raw data. When there are older ones it prints the `--before` value that lists the next page.
 - `agnes notifications show <id>` shows one.
 - `agnes notifications read <id>` marks one as read; `agnes notifications read --all` marks all of them, or add `--needs-you` or `--updates` to mark only that part. `agnes notifications unread <id>` marks one as unread again.
-- `agnes notifications delete <id>` deletes one update, and `agnes notifications delete --read --updates` deletes every read update. Work that still needs you is refused until it is handled.
+- `agnes notifications delete <id>` deletes one update, or dismisses work that still needs you: it leaves your Inbox and its counts, and the request behind it stays open. An agent flag that only you can clear is refused until it is handled. `agnes notifications delete --read --updates` deletes every read update and never touches work that needs you or such a flag.
 - `agnes notifications count` shows what the bell counts: the work that still needs you and how much of it is new, the unread updates and the unread total. `agnes notifications seen` records that you have looked at your Inbox, which only resets the "new" count: nothing is marked read and nothing is handled. Both take `--json`.
 
 Your own assistant can read the same list through the MCP tools `notifications_list` (with `section="needs_you"` for work waiting on you) `notification_mark_read` and `notification_mark_unread`. There is no tool to delete. An agent profile's own token cannot read your notifications.
 
 ## Tips
 
-- Start with Needs you. Updates can wait.
+- Start with Needs you. The rest can wait.
 - If you expected a notification and do not see it, check the page where the work lives — the Inbox is a convenience copy, not the record.

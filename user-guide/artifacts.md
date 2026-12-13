@@ -3010,6 +3010,29 @@ to your private draft, each answer says what changed and offers **Restore**,
 and nothing reaches readers until you publish. The editor page offers the same
 switch. A reader sees only Agnes.
 
+The Editor's message box is the same one as on the Agents page, and it gains
+whatever that one gains. **+** adds files, a file from another conversation, an
+artifact, a spreadsheet to query, a skill, agent or plugin and a connection,
+also before your first message. You can paste a screenshot
+or a file straight into the box (⌘V, Ctrl+V on Windows and Linux) or drop files
+on the Editor; each shows as a chip above your text, goes with your next
+message and stays on your question in the conversation. `@` points at a table
+or an artifact (and, for an admin, a person), `/` picks a skill, and under the text are the approval
+level and, where your organization offers a choice, the model. What your
+message is about, the page with your unpublished changes or the passage you
+highlighted, is the first line of the box. A message you send while the Editor
+is still answering or changing the page waits above the box ("Sends when
+Agnes finishes") and goes by itself; **×** on it puts your text and files
+back in the box. A message you stop before it goes comes back to the box with
+what it was about. When the box already holds a message about another part of
+the page, the stopped one waits and comes back once you send or clear that.
+A message still waiting or stopped when you reload the page comes back to the
+box the same way, and is never sent by itself. Closed, the Editor is this same box at the bottom of the page,
+in one line like Agnes's: **+**, your text and Send, with the Editor's
+button beside it. You can paste or drop a file onto it there too, and Enter
+sends your message and opens the window. What you typed or attached is in the
+box whether the window is open or closed. See [the message box](agnes-beside-the-page.md#the-message-box).
+
 Where your instance cannot keep Agnes beside the page (your admin has
 turned agents off), these links open the chat page instead, and the Editor
 stays in the panel beside the document.

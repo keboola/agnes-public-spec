@@ -34,6 +34,14 @@ Some actions always ask, whatever you choose:
   its own), through a Gmail connection,
 - plans the agent wants you to approve before it starts.
 
+A suggested next step can also make an agent ask. When an answer read content from outside
+Agnes, such as an email, a web page or a connected app, whoever wrote that content may have
+put its next steps there. Clicking one of them still sends it, and the agent still looks things up
+without asking, but anything it would change, send or share waits for a card first, whatever level
+you chose and even for tools you pre-approved. A change to the agent's own settings or schedules
+becomes a proposal you confirm, and creating an agent or saving a standing instruction from that click is
+refused. Write the request in your own words to work at your usual level.
+
 Only a person answers a card. An agent, or a script it runs, cannot answer its own cards: the card
 waits for you.
 
@@ -72,6 +80,11 @@ Your choice applies only to you.
 The owner of an agent can pre-approve single tools in the same section. Those tools then run
 without a card in the agent's unattended runs and in the owner's own chats with the agent. They
 never apply to other people who use the agent, for example in a channel.
+
+A tool that sends something to other people (it sends, forwards or replies to a message, invites
+someone, shares something or creates a calendar event) always asks, from any connection, and so do
+the other actions in the list above. These tools are not offered for pre-approval, and approving a
+whole connection does not cover them.
 
 A schedule you set up with the agent in chat pre-approves the tools its runs need when it is
 saved, and its card lists them (see

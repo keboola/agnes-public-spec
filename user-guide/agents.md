@@ -327,7 +327,19 @@ that waits for a tool approval reads **Needs you** with **Allow** and the
 tool's name, or **See why**.
 
 **Run details** on a card opens the run in the agent's panel, with what
-happened and its full conversation. **Continue the conversation** there opens
+happened and its full conversation. Where the run opens beside the
+conversation instead, the agent's panel steps aside while it is open and comes
+back when you close it, so the conversation keeps its width. Stepping aside
+does not change whether you keep the panel open: it is back when you leave
+Agents or open another agent, and opening the panel closes Run details.
+The **Computer** pane does the same: switching between Run details and
+Computer keeps the panel aside until you close the pane, and **Escape**
+closes either one.
+**Review** on that run opens it in the agent's panel with its full
+conversation; in a conversation opened from the Inbox, where there is no
+agent's panel, it opens the full run in Run details, with **Back** to the
+card. A run that
+stopped and needs you shows what it found before why it stopped. **Continue the conversation** there opens
 that run's conversation on the Agents page, so you can pick it up where it stopped and reach
 the files it saved under **Outputs**. The panel's **Activity** card lists the
 agent's recent runs, and its **Schedule** card lists the schedules, each with
@@ -955,6 +967,14 @@ is not started at all: no prompt is sent, and no conversation is created (if the
 runs out while its conversation is being opened, that conversation stays empty). The run is
 recorded as failed with the code `start_deadline_passed` and the message says how long
 it waited. Run it again if you still need it.
+
+**Runs that end without a usable answer fail.** When the model provider's content
+filter blocks an agent's final reply, or the run ends with an empty final reply (also
+after it posted progress and used tools), the run is recorded as failed with the code
+`reply_blocked` or `no_reply`, even though the turn itself finished, because the task
+may not be done. Its card and your Inbox say so; open the conversation to see what it
+did, then run it again. A task attempt that fails this way is retried like any other
+failed attempt.
 
 **Why a run ended.** `agnes agent run show <slug> <run-id>` has an `ended:` line and a
 `compactions:` line. `completed` means the engine finished its turn normally, or the run

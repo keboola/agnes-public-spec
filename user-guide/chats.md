@@ -971,6 +971,9 @@ card instead of plain text, and it fills in while Agnes writes it:
 - The suggested next steps are buttons. Clicking one sends that step as your
   next message, in the same conversation. Only the person whose conversation
   it is can use them.
+  After an answer that read outside content, such as an email, a step sent
+  this way asks before it changes, sends or shares anything (see
+  [How much agents may do without asking](agent-approvals.md)).
 
 Slack conversations appear in the navigation under the agent they were with,
 or under Agnes, in the group **From Slack, Teams and API**, labelled

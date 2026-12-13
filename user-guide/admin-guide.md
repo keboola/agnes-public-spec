@@ -1520,6 +1520,14 @@ timeout separately from the model results. Until the key is stored, new text mat
 words only. A key already stored for another model service is sent to this one
 until you replace it, so remove it before you choose **Keboola GPU**.
 
+After a move to another model, the old model's vectors stay in the search index
+and nobody reads them. `agnes admin search-models leftovers` counts them per
+model; with `--delete` a super admin removes them. The delete runs in steps of
+about 30 seconds, so it can be started again after an interruption. It deletes
+nothing while the serving model has no vector. It needs Postgres, and the table
+only frees its space for reuse: run `VACUUM FULL search_vectors` in a quiet
+window to give the disk back.
+
 To stop using the service, choose **BGE-small** or **BGE-M3** and save. That
 empties the model and re-ranker settings that still hold what **Keboola GPU**
 filled in; an address you changed yourself stays. Switching the choice off on the
