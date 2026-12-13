@@ -93,7 +93,7 @@ On a phone, press and hold a row for about half a second to open the same action
 - **↓** and **↑** move through the list. While an item is open, the panel follows.
 - **Enter** opens the highlighted item.
 - **→** moves into the open item, so you can work in it with the keyboard.
-- **Esc** closes the panel.
+- **Esc** closes the panel. When the open item has a panel of its own open inside it, such as **Run details**, **Files**, a slide preview or the agent's panel in a conversation, the first **Esc** closes that one and the next closes the item. In a field that holds text, or with a menu or dialog open, **Esc** stays with the field, menu or dialog.
 - **U**, **O**, **Delete** and **⌘C** (or **Ctrl+C**) do the row actions above on the highlighted item.
 
 These keys do nothing while you are typing in a field or have a dialog open.

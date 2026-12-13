@@ -17,6 +17,8 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 ### Create and publish
 
+- In preview, editors can review an agent’s suggestions against the original comments, ask for revisions and publish only accepted changes together in one version.
+
 - Publish any `.html` or `.md` file from a chat or the Library, upload or paste at the Artifacts page, or use `agnes artifact create`.
 - **New report** opens a chat that builds a decision report from the organization's starter and suggests decisions from catalog entries the person can read.
 - Besides its reader link, every artifact gets a **readable link** of four random words unrelated to the title.

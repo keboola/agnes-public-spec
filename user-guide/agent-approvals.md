@@ -81,6 +81,11 @@ The owner of an agent can pre-approve single tools in the same section. Those to
 without a card in the agent's unattended runs and in the owner's own chats with the agent. They
 never apply to other people who use the agent, for example in a channel.
 
+When an unattended run stopped because a tool was not pre-approved, the run shows as **Needs
+you** with **Allow** and the tool's name on the agent's conversation, together with what the tool
+does and what allowing it changes. One click pre-approves exactly that tool, as it would in this
+section.
+
 A tool that sends something to other people (it sends, forwards or replies to a message, invites
 someone, shares something or creates a calendar event) always asks, from any connection, and so do
 the other actions in the list above. These tools are not offered for pre-approval, and approving a

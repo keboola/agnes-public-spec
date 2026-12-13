@@ -314,8 +314,21 @@ with one next step:
 - **Answer** opens a run that asked you something, with its question and the
   conversation it had.
 - A run that could not use a tool because nobody was there to approve it says
-  which one ("Couldn't use Linear's whoami tool"). **Allow** with the tool's
-  name opens the agent's Unattended approvals on that tool.
+  which one ("Couldn't use Linear's whoami tool"), what the tool does and what
+  allowing it changes: the agent then uses it in runs nobody watches without
+  asking you. **Allow** with the tool's name approves exactly that tool for the
+  agent's unattended runs in one click; **Undo** in the confirmation takes it
+  back, and **Run again** runs the schedule at once. This also covers a run
+  that never tried the tool because it knew it would be refused: it says which
+  tool it needed in its report, and the run shows as **Needs you** instead of
+  finishing quietly. An action that always waits for you (sending email,
+  deleting an agent) cannot be allowed for unattended runs; the run says so and
+  **Ask it now** asks the agent in its conversation to do that step while you
+  are there to approve it. The request names that run and shows in the
+  conversation; once the agent has it, the run and every run stopped on the
+  same action count as handled. If the conversation cannot take it (for
+  example you sent too many messages), the reason shows and the run keeps
+  waiting.
 - **Raise budget** opens the part of the agent that sets its run budget or its
   monthly token cap; a cause only an admin can fix says so.
 
@@ -383,7 +396,7 @@ cannot use without it.
 
 ## Fixing a run that failed or waits on you
 
-A failed run or one that waits on you offers a one-click fix (Retry, Allow tool, Sign in again) on its card inside the conversation, and the same fix in your Inbox, so a run that needed a tool or lost a sign-in can be fixed where you read about it.
+A failed run or one that waits on you offers a one-click fix (Retry, Allow tool, Sign in again) on its card inside the conversation, and the same fix in the note at the top of the agent's conversation, so a run that needed a tool or lost a sign-in can be fixed where you read about it.
 
 When Agnes has no row of its own on the Agents page, a link to one of its runs shows that run's details in a panel on the Agents page: how it ended, when, what it cost and what it did.
 

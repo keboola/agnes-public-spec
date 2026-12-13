@@ -3018,17 +3018,20 @@ or a file straight into the box (⌘V, Ctrl+V on Windows and Linux) or drop file
 on the Editor; each shows as a chip above your text, goes with your next
 message and stays on your question in the conversation. `@` points at a table
 or an artifact (and, for an admin, a person), `/` picks a skill, and under the text are the approval
-level and, where your organization offers a choice, the model. What your
-message is about, the page with your unpublished changes or the passage you
-highlighted, is the first line of the box. A message you send while the Editor
-is still answering or changing the page waits above the box ("Sends when
-Agnes finishes") and goes by itself; **×** on it puts your text and files
-back in the box. A message you stop before it goes comes back to the box with
-what it was about. When the box already holds a message about another part of
-the page, the stopped one waits and comes back once you send or clear that.
-A message still waiting or stopped when you reload the page comes back to the
-box the same way, and is never sent by itself. Closed, the Editor is this same box at the bottom of the page,
-in one line like Agnes's: **+**, your text and Send, with the Editor's
+level and, where your organization offers a choice, the model. Where voice is
+available, the microphone left of Send talks to the Editor, as in Agnes's
+window. What your message is about, the page with your unpublished changes or
+the passage you highlighted, is the first line of the box. The conversation itself works as on
+the Agents page too: while the Editor is still answering or changing the page,
+**Update current answer** sends what you typed into the answer it is writing,
+and Send queues your message as a follow-up that goes by itself when the answer
+ends. **Stop** works as on the Agents page as well: it stops the answer and
+cancels a follow-up that was queued, which stays in the conversation marked
+**Stopped** and is not put back in the box. A message that had not reached
+Agnes when you reload the page shows as not sent, with **Retry** and
+**Discard**, as on the Agents page. See [the chat](chats.md). Closed, the Editor is
+this same box at the bottom of the page, in one line like Agnes's: **+**,
+your text, the microphone where voice is available, and Send, with the Editor's
 button beside it. You can paste or drop a file onto it there too, and Enter
 sends your message and opens the window. What you typed or attached is in the
 box whether the window is open or closed. See [the message box](agnes-beside-the-page.md#the-message-box).
