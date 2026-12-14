@@ -2789,28 +2789,9 @@ on.
 
 ### In the macOS app
 
-The Agnes app for macOS has its own Artifacts page with the same four views —
-**All I can see**, **My work**, **Sent to me** and **Watching** — a search, a
-Draft/Final filter and a sort by last update, creation or title. Each artifact
-is a card with its title, summary, owner, who can open it, status, last update,
-open comments and tags; **Load more** brings the next cards.
-
-Click a card to see the artifact's details:
-
-- its versions, with the current one marked;
-- its comments and their replies, where you can add a comment or reply when
-  you are allowed to comment;
-- **Watch**, which sends you its new versions and comments the same way a
-  watch from the web list does. If you have not chosen where watched changes
-  go yet, the app sends you to My watches to set it up
-  once;
-- **Read as text**, a plain-text view of the document for a quick read. Charts,
-  layout and live data appear only in the real document;
-- **Open**, which opens the artifact in your browser at its usual link.
-
-Creating, editing, sharing and settings stay on the web: **New artifact** in
-the app opens Artifacts in your browser. The app needs a current
-Agnes CLI; with an older one, its Artifacts entry opens the web page instead.
+The Agnes app for macOS shows **Artifacts** as this web page inside the app,
+with everything described here. A link to an artifact in a chat answer opens
+the artifact in the app too.
 
 ## Finding artifacts and linking them
 
@@ -3026,8 +3007,10 @@ the Agents page too: while the Editor is still answering or changing the page,
 **Update current answer** sends what you typed into the answer it is writing,
 and Send queues your message as a follow-up that goes by itself when the answer
 ends. **Stop** works as on the Agents page as well: it stops the answer and
-cancels a follow-up that was queued, which stays in the conversation marked
-**Stopped** and is not put back in the box. A message that had not reached
+takes back a follow-up that was queued and had not started: it leaves the
+conversation and comes back into the box with its files, artifacts and passage,
+under anything you typed since, with the cursor at its end and a short line
+saying so. Removing a file chip before you send deletes that file. A message that had not reached
 Agnes when you reload the page shows as not sent, with **Retry** and
 **Discard**, as on the Agents page. See [the chat](chats.md). Closed, the Editor is
 this same box at the bottom of the page, in one line like Agnes's: **+**,

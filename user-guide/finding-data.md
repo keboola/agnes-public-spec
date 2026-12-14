@@ -4,6 +4,8 @@ Use the Library to see which data you can use, add what you need, and find out w
 
 The Library is where you see what your agents know: data packages, files, memory and definitions. Skills, plugins and connections to other tools live in Plugins. This page covers the data side: finding a table, knowing whether you can use it, and getting access when you can't.
 
+When your admin has turned on the Brain home (`brain_home`), the Library's views live in the Brain instead: data packages and tables in **Brain › Data**, files in **Brain › Documents** and memory in **Brain › Memory**. Everything below works the same there, and Library links open the matching Brain page.
+
 ## The Library in one minute
 
 Open Library. It has a tab per kind and opens on the first one that holds something, usually **Data**:

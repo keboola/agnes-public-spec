@@ -176,7 +176,7 @@ Each earlier version of the instructions is kept, and you can restore one. See
 Instruction history.
 
 On instances with voice calls, people can also call an agent. See
-Calling an agent.
+[Calling an agent](voice-calls.md).
 
 ### Instructions from an artifact
 
@@ -231,7 +231,7 @@ From the Agnes CLI:
 - **Ask your agent for one:** in a web chat with your own agent, say what
   you want and when, for example "warn me every working day at 9:00". Where
   the chat card is switched on and your approval level for that agent is
-  **Everything** or **Auto mode**, the schedule is created at
+  **YOLO mode** or **Auto mode**, the schedule is created at
   once in your time zone and a card under the agent's reply shows it (the
   cadence, the next runs and the full prompt) with **Undo**. Undo deletes it
   again; only you can press it, in your browser. At **Always ask** the agent
@@ -253,7 +253,7 @@ From the Agnes CLI:
   is new, the first suggestion under its answer may offer a schedule in plain
   words, for example "Send me this brief every weekday at 8:00". Clicking it
   sends that request as your message, so it works exactly as if you had typed
-  it: where the chat card is switched on, at **Everything** or **Auto mode** the schedule is created at once with **Undo**; at **Always
+  it: where the chat card is switched on, at **YOLO mode** or **Auto mode** the schedule is created at once with **Undo**; at **Always
   ask**, or without the chat card, you confirm it on the card or the proposal
   page first. It is offered in the web chat only, and not in a chat with
   your default agent, for one-off questions, in scheduled or triggered runs, when a
@@ -265,7 +265,7 @@ From the Agnes CLI:
   report to 8:16", "pause the weekly digest", "resume it", "delete the Friday
   check", "run it in Prague time". The agent looks at the agent's schedules
   first; if your words could mean several, it asks you once which one. At
-  **Everything** or **Auto mode** the change is made at once
+  **YOLO mode** or **Auto mode** the change is made at once
   and the card under its reply says what was done (Changed, Paused, Resumed or
   Deleted) with each changed field as before and after, and **Undo**. Undo
   puts the earlier terms back, resumes what was paused, pauses what was
@@ -316,9 +316,17 @@ with one next step:
 - A run that could not use a tool because nobody was there to approve it says
   which one ("Couldn't use Linear's whoami tool"), what the tool does and what
   allowing it changes: the agent then uses it in runs nobody watches without
-  asking you. **Allow** with the tool's name approves exactly that tool for the
-  agent's unattended runs in one click; **Undo** in the confirmation takes it
-  back, and **Run again** runs the schedule at once. This also covers a run
+  asking you. **Allow** approves exactly that tool for the agent's unattended
+  runs in one click, from the note, the run's card, **Run details** or the
+  agent's row on Home; **Undo** in the confirmation takes it
+  back. The run then reads **Tool allowed** and keeps what it found and **Run
+  again**, because the work it stopped on is still undone; a run settled any
+  other way reads **Handled**. When the tool cannot be allowed (the agent has no
+  access to it yet), the note, the card and Home say so and offer **Open
+  conversation**, which opens the agent with the request ready to send; inside
+  that agent's conversation the button reads **Ask in the conversation** and
+  puts the request in the message box. Home's row for a step that waits for
+  you (**Ask it now**) opens the conversation with the request ready too. This also covers a run
   that never tried the tool because it knew it would be refused: it says which
   tool it needed in its report, and the run shows as **Needs you** instead of
   finishing quietly. An action that always waits for you (sending email,
@@ -339,19 +347,18 @@ Mark it as handled with the × beside it. In the panel's **Schedules** list a ru
 that waits for a tool approval reads **Needs you** with **Allow** and the
 tool's name, or **See why**.
 
-**Run details** on a card opens the run in the agent's panel, with what
-happened and its full conversation. Where the run opens beside the
-conversation instead, the agent's panel steps aside while it is open and comes
+**Run details** on a card opens the run beside the conversation. The agent's panel steps aside while it is open and comes
 back when you close it, so the conversation keeps its width. Stepping aside
 does not change whether you keep the panel open: it is back when you leave
 Agents or open another agent, and opening the panel closes Run details.
 The **Computer** pane does the same: switching between Run details and
 Computer keeps the panel aside until you close the pane, and **Escape**
 closes either one.
-**Review** on that run opens it in the agent's panel with its full
-conversation; in a conversation opened from the Inbox, where there is no
-agent's panel, it opens the full run in Run details, with **Back** to the
-card. A run that
+Run details shows the full run, the same on the Agents page and in a
+conversation opened from the Inbox: what happened, the reason and **Allow** or
+**Ask it now** when the run needs one, and its conversation. A side pane docks beside the conversation only while the conversation
+keeps enough room to read; in a narrower window, such as an Inbox item, it
+opens over the conversation and **Escape** closes it. A run that
 stopped and needs you shows what it found before why it stopped. **Continue the conversation** there opens
 that run's conversation on the Agents page, so you can pick it up where it stopped and reach
 the files it saved under **Outputs**. The panel's **Activity** card lists the

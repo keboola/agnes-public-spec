@@ -100,8 +100,8 @@ a service you are not signed in to, a tool your groups may not use), the agent t
 saves nothing until you sort it out or leave that step out. **Undo** on the card reverses
 the schedule change but keeps those approvals; a schedule that needs an approval the agent
 does not hold yet always waits for the button on its card, at any level, and one whose
-approvals the agent already holds is saved as the level says; remove them in the agent's **Unattended approvals**
-section if you no longer want them. A run nobody watches is offered only the connected tools it
+approvals the agent already holds is saved as the level says; remove them by asking the agent, or
+with `agnes agent approvals remove`, if you no longer want them. A run nobody watches is offered only the connected tools it
 may use without asking, so it never stops on a tool you were not there to approve.
 
 A schedule that adds rows to a hosted data app's tables names that app, and the same
@@ -127,7 +127,7 @@ do without asking (see [How much agents may do without asking](agent-approvals.m
 - **Auto mode:** a change is made at once with **Undo**; a change that lets the
   agent do more waits for the card. Adding or changing a routine and changing what the agent
   checks with you before acting count as that.
-- **Everything:** every change is made at once with **Undo**, routines too, except a schedule
+- **YOLO mode:** every change is made at once with **Undo**, routines too, except a schedule
   that needs tools approved or a data app write permission the agent does not have yet: that
   one always waits for the button on its card.
 

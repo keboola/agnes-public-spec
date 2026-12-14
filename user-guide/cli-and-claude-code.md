@@ -142,6 +142,7 @@ never lands in your shell history.
 | `agnes catalog --metrics` | Lists your organization's metric definitions |
 | `agnes catalog --metrics --show revenue/mrr` | Shows one metric's official SQL and business rules |
 | `agnes schema <table>` | Shows a table's columns, types and shortened descriptions (`--full` for the whole text) |
+| `agnes schema <table> currency` | Shows only the columns whose name or description mentions "currency", with their whole descriptions |
 | `agnes describe <table> -n 5` | Shows the columns plus five sample rows |
 | `agnes query "SELECT …"` | Runs SQL and prints the result |
 | `agnes search "<term>"` | Searches everything: documents, knowledge, company decisions, tables, metrics, glossary, plugins |

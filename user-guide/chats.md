@@ -330,7 +330,9 @@ The same card appears in the preview conversation when you build an
 Some instances save your question while the agent is still starting. Once saved,
 it stays in this conversation even if the connection drops; it is not sent again
 automatically. **Stop** can cancel a question that is still waiting to start,
-including after you reload the conversation.
+including after you reload the conversation; the question then leaves the
+conversation and comes back into the message box, and the conversation gets no
+title from it.
 If the page is checking whether your question was saved, wait for that check
 before sending the same question again.
 
@@ -568,7 +570,23 @@ under your earlier message, your new message moves below it and gets its own
 answer, also after a reload.
 Several messages sent during one answer are answered together too. When they
 are separate tasks, the reply answers each in its own part. This works in the
-web chat, in conversations with agents too. Stop still stops the answer. In a
+web chat, in conversations with agents too. **Stop** stops the answer, which
+stays in the conversation marked **Stopped**, and takes back every message
+still queued behind it: they leave the conversation and come back into the
+message box, their text together in the order you sent them, with their files,
+artifacts and highlighted passage (the box holds one passage, so when several
+carried one, the first comes back). A short line in the conversation says so,
+and the cursor is at the end of the text in the box. Anything you typed into
+the box since stays, under the text that comes back. The messages are deleted
+from the conversation, so they no longer show anywhere, also after a reload, in
+the conversation list or in search. Stop brings them back even in a tab that
+never showed them; only the passage stays behind when the tab did not send the
+message itself. If you move to another conversation or leave the page before
+Stop has answered, the messages wait in the box of the conversation you wrote
+them in, with their files, artifacts and highlighted passage, and a note says so when you open
+that conversation. A conversation whose first message was taken back this way has
+no title yet: it gets one when its first message is answered. `agnes chat stop`
+prints a message it took back, so you can copy it. In a
 chat shared with other people, only your own messages join your answer; a
 message someone else sends
 waits for its own turn and is answered as them. On a message that was not sent,
@@ -731,7 +749,13 @@ example) or **drag** one onto the conversation. It appears as a chip above
 the message box and is sent along with your next message.
 After you send, the conversation shows the file as a chip with your question,
 and the file appears in the **Files** panel (in the new look, the **Artifacts and
-files** list) straight away, even if it is already open.
+files** list) straight away, even if it is already open. Removing a chip before
+you send deletes that file, so it leaves the conversation and its files list,
+a table you made from it with **Spreadsheet to query** goes with it, and it is
+never saved to your Library; a file you picked from another conversation stays
+there. If a message you already sent uses the file, it stays in the
+conversation and a note says so; if removing it fails, the chip comes back. In a terminal,
+`agnes chat upload-remove <upload id>` deletes an upload no message has sent yet.
 
 **Attaching an artifact.** Choose **Artifact** and pick from the list of
 artifacts you can open (the same ones as at Artifacts); the
@@ -778,8 +802,12 @@ Good to know:
   file, it is not added; upload it again under another name to keep both.
 - Some formats are not accepted — for example HEIC photos from a phone or
   Outlook `.msg` files. Save them as JPG or PDF first.
-- A document or image you attach is also saved to your Library
-  so it outlives the conversation. Legacy Word `.doc` files and `.svg`
+- A document or image you send is also saved to your Library
+  so it outlives the conversation. It is saved when Agnes starts
+  answering the message it went with, and a short line in the conversation
+  says "Saved to your Library"; a file you remove from the box, or a message
+  you take back with Stop before it was answered, saves nothing. A file you
+  picked from another conversation is not saved again. Legacy Word `.doc` files and `.svg`
   images stay with the conversation only; when that happens the upload tells
   you, and saving as `.docx` or exporting a PNG gives you a copy that is
   searchable too.

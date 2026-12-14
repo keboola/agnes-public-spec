@@ -245,7 +245,7 @@ admin mode off, admins can open shared collections. With the mode on, a
 Content admin needs a share to open someone else's collection. A signed-in
 super admin can open private collections.
 
-Open a collection's details in the Library to see how it is shared.
+Open a collection's details in the Library (**Brain › Documents** when your admin turned on the Brain home) to see how it is shared.
 **Share a collection** with its **Share** dialog if you can manage access.
 You can share with groups you are a member of and with *Everyone* (every
 account, including people who join later). With super admin mode off, share the

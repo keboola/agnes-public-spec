@@ -36,6 +36,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Topics with an agent](agent-topics.md): Keep several topics with one agent, each with its own history, and let the agent post a result into the right one.
 - [Agents messaging other agents](messaging-agents.md): Let an agent send a message to another agent, yours or a colleague's, and get the answer back as a new message.
 - [Your agent](your-agent.md): Every person has one agent of their own, their Default agent, that works for them with their own context, connections and memory, and answers what they ask from the CLI, Claude Code or chat.
+- [Calling an agent](voice-calls.md): Talk to an agent out loud, from its card in the browser or by dialling its phone number, and find the transcript in your chats afterwards.
 - [Skills and plugins](skills-and-plugins.md): Find, add and build the skills, plugins and agent templates that teach Agnes how your team works.
 - [Skill review findings](skill-guidelines.md): What each advisory finding on a skill means, why it matters and how to fix it.
 - [Artifacts](artifacts.md): Publish a report, dashboard or write-up as a document with a stable link, share it with the right people, and collect comments on it.

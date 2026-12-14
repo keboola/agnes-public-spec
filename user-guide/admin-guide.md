@@ -1067,8 +1067,12 @@ memory domains, models, metrics, collections with their files, skills,
 agents, apps with their code, and the Brain. Each object is created, updated
 to the folder's version, or left as it is, so running it twice changes
 nothing, and nothing is deleted. People get no password; add `--invite` to
-send each new person an invitation. Run it with `--dry-run` first to see what
-would change. The report ends with what was refused and why, for example apps
+send each new person an invitation. `--people <file>` takes the people from a
+file kept outside the folder; its `addresses:` map lets the folder name
+owners and collaborators by stand-in addresses, so the real ones never enter
+version control. `--kinds` imports only the kinds you list, with the grants on
+their objects, for example everything but the semantic models and metrics.
+Run it with `--dry-run` first to see what would change. The report ends with what was refused and why, for example apps
 when hosted apps are off on this instance.
 
 The settings history lists changes that were saved. A request that was refused,

@@ -9,20 +9,21 @@ Open **Settings → Access** and find **Agent approvals**. There are three choic
 
 - **Always ask.** An agent asks before it changes, sends or shares something. It does not ask
   to look things up, to work on files and run the commands the safety check allows in its own
-  workspace, or to create or update a private artifact only you can see. This is the default.
-  Where your admin turned it on, a card that waits only because you never chose a level says that **Always ask**
-  is the default.
+  workspace, or to create or update a private artifact only you can see.
 - **Auto mode.** When you ask for something in a chat,
   the agent does it without a card. What an agent does on its own, in a scheduled run, from a
-  trigger or for another agent still asks or waits for you.
-- **Everything.** No cards, including for runs nobody is
+  trigger or for another agent still asks or waits for you. This is the default until you choose
+  a level.
+- **YOLO mode.** No cards, including for runs nobody is
   watching. Saving a schedule that needs tools approved for its unattended runs, or a data app
   write permission the agent does not hold yet, still waits for the button on its card.
 
 Your admin sets the highest of these that people may choose on your instance. By default it is
-**Auto mode**, so **Everything** is offered only where the admin allows it. Settings
+**Auto mode**, so **YOLO mode** is offered only where the admin allows it. Settings
 shows only the choices your admin allows. If you chose a level that is now above the limit, the limit
-applies instead, and your choice comes back if the admin raises the limit again.
+applies instead, and your choice comes back if the admin raises the limit again. If the admin allows
+only **Always ask**, everyone who never chose a level is on **Always ask** too, and a card that waits
+for that reason says so.
 
 Some actions always ask, whatever you choose:
 
@@ -32,7 +33,12 @@ Some actions always ask, whatever you choose:
 - sending or scheduling a Slack message through a Slack connection,
 - sending, forwarding or replying to an email, or creating a filter (a filter can forward mail on
   its own), through a Gmail connection,
-- plans the agent wants you to approve before it starts.
+- sending an invitation or creating a calendar event, through any connection,
+- changing which agents may use a data app,
+- plans the agent wants you to approve before it starts,
+- loosening an agent's own approvals or limits: a looser approval level or more tools for its
+  unattended runs, or removing every limit on its allowed actions,
+- adding or changing a trigger, which waits for you in your browser.
 
 A suggested next step can also make an agent ask. When an answer read content from outside
 Agnes, such as an email, a web page or a connected app, whoever wrote that content may have
@@ -59,7 +65,8 @@ first if you want the purchase to go through.
 
 ## Change it from a chat
 
-The chat box shows your current choice next to the model, for example **Always ask**. Pick another
+The chat box has a hand button beside the send button; it opens the levels, with a check next to
+your current choice, and its tooltip names it, for example **Agent approvals: Auto mode**. Pick another
 level there. In a chat with Agnes it changes your default; in a chat with one of your agents it
 changes your choice for that agent only, and **Use my default** goes back to your default.
 
@@ -70,14 +77,15 @@ The work you started continues as yours after you answer a card: once you are on
 
 ## A different choice for one agent
 
-Open the agent, go to its **Unattended approvals** section, and pick **Your approvals for this
-agent**. **Use my default** goes back to your choice in Settings.
+Open the agent and pick a level under **Asks before** in its panel, or with the hand button in a
+chat with it. **Use my default from Settings** goes back to your choice in Settings.
 
 Your choice applies only to you.
 
 ## Pre-approved tools
 
-The owner of an agent can pre-approve single tools in the same section. Those tools then run
+The owner of an agent can pre-approve single tools for it: ask the agent in its chat, or use
+`agnes agent approvals`. Those tools then run
 without a card in the agent's unattended runs and in the owner's own chats with the agent. They
 never apply to other people who use the agent, for example in a channel.
 

@@ -68,7 +68,7 @@ Agnes is one harness reached from many places. The same person, with the same ac
 
 ### macOS app
 
-- A native window to chat with agents, browse the Library and agents, read artifacts, work with channels and the Inbox, and open the rest of Agnes in the browser.
+- A native window for Home, the Inbox, agents with their conversations and topics, and chat; every other part of Agnes (artifacts, Library, apps, workflows, channels, settings) is the web app itself, shown inside the app.
 - Ships with its own copy of the CLI and works through it, so it sees exactly what that CLI login can see; supports several servers.
 - Downloaded from the instance itself, built from the same release the server runs (download in preview).
 
@@ -90,14 +90,14 @@ Agnes is one harness reached from many places. The same person, with the same ac
 | Create and configure agents | Yes | Yes (create from chat) | Yes (create from chat) | Yes | Yes | Yes | No | No |
 | Schedules and triggers | Yes | No | No | Yes | Yes | Yes | No | No |
 | Query governed data | Yes (via chat) | Yes (via chat) | Yes (via chat) | Yes | Yes | Yes | Via chat | Via chat |
-| Publish and share artifacts | Yes | Via chat | Via chat | Yes | Yes | Yes | No | No |
-| Read and comment on artifacts | Yes | No | No | Yes | Yes | Yes | Read | Yes |
-| Hosted data apps (build, deploy) | Yes | No | No | Yes | Yes | Yes | No | Open only |
-| Workflows (in preview) | Yes | No | No | Yes | Yes | Yes | No | Approvals via browser |
-| Team channels (in preview) | Yes | No | No | Yes | No | Yes | Yes | No |
+| Publish and share artifacts | Yes | Via chat | Via chat | Yes | Yes | Yes | Yes (web page in the app) | No |
+| Read and comment on artifacts | Yes | No | No | Yes | Yes | Yes | Yes (web page in the app) | Yes |
+| Hosted data apps (build, deploy) | Yes | No | No | Yes | Yes | Yes | Yes (web page in the app) | Open only |
+| Workflows (in preview) | Yes | No | No | Yes | Yes | Yes | Yes (web page in the app) | Approvals via browser |
+| Team channels (in preview) | Yes | No | No | Yes | No | Yes | Yes (web page in the app) | No |
 | Inbox and notifications | Yes | Notifications | No | Yes | Yes | Yes | Yes | Yes (push) |
-| Marketplace and skills | Yes | No | No | Yes | Yes | Yes | Library | No |
-| Agent Wallet (in preview) | Yes | No | No | Yes | Yes | Yes | No | No |
+| Marketplace and skills | Yes | No | No | Yes | Yes | Yes | Yes (web page in the app) | No |
+| Agent Wallet (in preview) | Yes | No | No | Yes | Yes | Yes | Yes (web page in the app) | No |
 | Administration | Yes | No | No | Yes | Admin tools | Yes | No | No |
 
 "Via chat" means the capability is reached by asking an agent in that surface, which uses the same tools under the same authorization.
@@ -124,7 +124,7 @@ Agnes is one harness reached from many places. The same person, with the same ac
 | Microsoft Teams | 1:1 chat and channel or group-chat mentions |
 | Telegram | Notifications and status |
 | Google Chat | Notifications (in preview) |
-| macOS app | Chat, agents, channels, Library, artifacts, Inbox |
+| macOS app | Home, Inbox, agents and chat natively; every other page as the web app inside the app |
 | iPhone app | Home, agents and topics, approvals, push notifications, artifacts, apps |
 
 ## Deployment notes

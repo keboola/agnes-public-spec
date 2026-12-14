@@ -95,6 +95,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 - Search covers the current text, summary, keywords, decisions, owner and personal labels, with highlighted excerpts; people only find artifacts they can open. Views, filters, saved views and personal labels organize the list.
 - A **knowledge map** per artifact shows related links, references detected on publish, and artifacts that link here, with its decisions.
+- In preview, readers can star artifacts and organize links across Spaces in private folders with a reading order and notes. Saving preserves source permissions.
 - In preview: meaning-based search including pages, **Nearby artifacts** with matching sections, **Content review** for bulk clean-up, and a private **Recently opened** history.
 
 ### Asking Agnes
@@ -152,7 +153,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 | REST API | All of the above, including service-account publishing. |
 | Web chat | Publish and share from a chat, Ask Agnes per artifact, incorporate comments, sources cite artifacts and versions. |
 | Slack, Telegram, Google Chat | Share and access-request notifications and Artifact updates where these channels are set up. |
-| macOS app | Artifacts list with views, search and filters, versions, comments, Watch and plain-text reading; creating and sharing open the web. |
+| macOS app | The web Artifacts pages and reader, shown inside the app; artifact links in a chat open there. |
 | iPhone app | Artifact links open in the app; offline copies (in preview). |
 
 ## Deployment notes
