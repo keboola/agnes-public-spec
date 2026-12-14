@@ -1122,6 +1122,9 @@ can open in a browser with no sign-in, valid for ten minutes by default (an
 admin can change this with an instance setting in Instance settings).
 A link needs the instance's public URL (an instance setting in Instance
 settings); an opened link that has expired shows a short "link expired" page.
+For a large file still in a live workspace, the tool returns
+`authenticated_path`. Prefix it with your instance's URL and fetch it using
+your Authorization header.
 A file larger than an instance setting (25 MB by default) is
 not kept once the run's sandbox ends. The same from a terminal:
 `agnes agent ask` prints the session id and the produced files on stderr after

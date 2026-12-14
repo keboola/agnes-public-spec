@@ -84,6 +84,13 @@ history is kept forever unless an admin sets
 an instance setting; then earlier ratings older than that
 are deleted, except each session's newest one.
 
+When the rater rated nothing in the last hour and at least one rating failed,
+the admin overview lists **Session sensitivity is not rating** under Needs
+fixing, and the Sensitivity view shows the same as a red note. Both name the
+most common reason, for example `provider answered 503`. Until a
+conversation is rated, the Brain does not analyse it and other people cannot
+read it, so this usually means the provider needs attention.
+
 ## Tips
 
 - You can restrict one of your own sessions at once with **Restrict** in the

@@ -35,7 +35,7 @@ how to decide who can read them. An admin can connect SharePoint by following
   To open documents from the SharePoint pilot, the reader also needs access to the original
   SharePoint collection and a linked Microsoft Entra account.
 
-For a [public GitHub repository](admin-github.md) or a
+For a [GitHub repository](admin-github.md) or a
 [Confluence Cloud service account connection](admin-confluence.md),
 the Collection’s permissions govern access to the synced documents.
 
@@ -181,7 +181,7 @@ used AI (the **Workload** column) for the last 24 hours, 7 days, 30 days or
 all time. Image transcription is the row named `vision`, separate from
 `chat`. An image attached in a chat shows up in both: the chat reads it
 (`chat`), and its copy in the Library is transcribed (`vision`). From the
-command line, `agnes admin telemetry llm-cost` shows the same numbers. The
+command line, `agnes admin telemetry llm-cost` shows the same numbers, and `--window today|week|month|year` adds up the calendar day, week, month or year so far. The
 cost view needs an instance whose app state is on Postgres; on other
 instances the section says so and shows no totals.
 

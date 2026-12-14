@@ -36,7 +36,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Topics with an agent](agent-topics.md): Keep several topics with one agent, each with its own history, and let the agent post a result into the right one.
 - [Agents messaging other agents](messaging-agents.md): Let an agent send a message to another agent, yours or a colleague's, and get the answer back as a new message.
 - [Your agent](your-agent.md): Every person has one agent of their own, their Default agent, that works for them with their own context, connections and memory, and answers what they ask from the CLI, Claude Code or chat.
-- [Calling an agent](voice-calls.md): Talk to an agent out loud, from its card in the browser or by dialling its phone number, and find the transcript in your chats afterwards.
+- [Calling an agent](voice-calls.md): Talk to an agent out loud, in the browser or by dialling its phone number, and find the transcript among your conversations afterwards.
 - [Skills and plugins](skills-and-plugins.md): Find, add and build the skills, plugins and agent templates that teach Agnes how your team works.
 - [Skill review findings](skill-guidelines.md): What each advisory finding on a skill means, why it matters and how to fix it.
 - [Artifacts](artifacts.md): Publish a report, dashboard or write-up as a document with a stable link, share it with the right people, and collect comments on it.
@@ -94,5 +94,5 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Admin guide: Google Drive](admin-google-drive.md): How to sync the Google Docs of one Drive folder into a Collection with a service account, on a schedule, and what the sync does and does not cover.
 - [Brain Score](brain-score.md): Check how well Agnes answers questions with known answers, asked as real people, and see why each miss happened.
 - [Admin guide: Confluence Cloud](admin-confluence.md): Sync pages from a Confluence Cloud space into a Collection with an Atlassian service account.
-- [Admin guide: GitHub](admin-github.md): Sync Markdown from a public GitHub repository branch into a searchable Collection.
+- [Admin guide: GitHub](admin-github.md): Sync Markdown from a public or private GitHub repository branch into a searchable Collection.
 - [Admin guide: Rotating the vault key](admin-vault-key-rotation.md): How to replace the key that seals stored secrets without an outage, and how to tell when the old key can go.

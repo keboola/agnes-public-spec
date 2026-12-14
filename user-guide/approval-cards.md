@@ -33,6 +33,13 @@ A command is shown on the card itself, without opening anything, when it deletes
 it holds more than one command, or when the card's title is the agent's own description of it:
 read the command, not only the title, before you allow it.
 
+Google asks a person to confirm some actions in Gmail, Calendar and its other Workspace services,
+such as sending an email or moving one to the trash. For those the approval card is that
+confirmation: when you choose **Allow**, Agnes confirms that one call to Google, and Google
+does not ask again. Such a card always waits for a person. When Google asks to confirm an action
+that ran without a card, the action does not happen, and from then on that tool asks for your OK on
+a card.
+
 Choose **Allow** to let the agent go ahead, or **Deny** to stop it. Nothing happens until you
 answer. Where your admin lets people choose how much agents may do without asking, a card can also
 offer **Allow and switch to Auto mode**; see [How much agents may do without asking](agent-approvals.md).

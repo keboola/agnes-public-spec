@@ -844,7 +844,8 @@ Ask for the form you need and Agnes delivers it in one of these ways:
   Library** once saved) and, for HTML and Markdown files, **Publish as
   artifact**. In the new look the same files, with the same ⋮ menu, are in the
   **Files** section of the **Files** side panel; there is no separate
-  **Download** button on a row.
+  **Download** button on a row. Conversation files restored during a
+  VM-to-Kubernetes migration use the same menu.
 - **As pictures:** when Agnes saves PNG, JPEG, WebP or GIF images,
   they appear as a gallery of thumbnails above the file chips of that answer
   (twelve at first, then **+N more**). Click a thumbnail to open the full

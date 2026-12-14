@@ -58,7 +58,7 @@ The flow offers:
 | Claude Enterprise | Per-person token usage and activity from the Claude Enterprise Analytics API, with a data package where each person sees only their own rows. Setup, the row rule and what the tables hold: [Admin guide: Claude Enterprise usage](admin-claude-enterprise-usage.md) |
 | Google Drive | The Google Docs of one shared folder become documents in a Collection, kept current on a schedule. Setup, limits and what is synced: [Admin guide: Google Drive](admin-google-drive.md) |
 | Confluence Cloud | Sync pages from one space with a service account or check access for each reader. See [Admin guide: Confluence Cloud](admin-confluence.md). |
-| GitHub | Sync Markdown from a public repository branch into a Collection. See [Admin guide: GitHub](admin-github.md). |
+| GitHub | Sync Markdown from a public or private repository branch into a Collection. Private repositories use a GitHub App. See [Admin guide: GitHub](admin-github.md). |
 | Jira | Real-time updates via webhooks. Site, account, project and refreshed fields in Instance settings, API token and webhook secret in its Jira secrets card. On a Kubernetes instance the issues are kept as stored objects instead of files on a disk: see [Jira on Kubernetes](#jira-on-kubernetes) |
 | CSV and other files | No connector. Upload the file in the Library (**Add**, **Upload files**) or from **CSV / files** in **Add data**. A CSV or Excel file becomes a table you can add to a data package |
 
@@ -1604,6 +1604,33 @@ From the command line (technical): `agnes admin user daily-budget show <email>`,
 `agnes admin user daily-budget set <email> 30 --reason "Month-end close"` and
 `agnes admin user daily-budget clear <email>`. For `set`, enter a finite dollar
 amount greater than zero. To remove the extra budget, use `clear` instead.
+
+### Voice calls
+
+People can call an agent out loud, from the browser or by phone, and talk to
+the chat in voice mode. You set it all up in the **Voice** area of
+Instance settings, without a restart:
+
+1. Turn on **Voice calls**.
+2. Under **Connections**, paste a Google Gemini API key into **Gemini key**
+   (get one in Google AI Studio). Saving it tests the key at once, and
+   **Test the key** tests it again: it checks that Google accepts the key and
+   offers the speech models your settings use. Calls are billed to the key's
+   Google project.
+3. Make sure chat works. The answers in a call come from Claude through the
+   chat's AI provider and key, set in the Chat area;
+   voice has no Claude key of its own.
+
+The top of the page says whether voice is ready: **Voice is off**, **On, but
+the Gemini key is missing**, **On, but the chat's AI provider isn't working**
+or **Ready**. Under Essentials you also choose who leads the conversation, the
+Claude model that leads a cascade call, the default voice, voice mode in chat
+and how many minutes a call, a person a day and an agent a month may use.
+Phone numbers, speech models and timeouts are under **Advanced settings**.
+Phone calls and phone-number verification also need a Twilio account: paste its
+account SID and auth token into **Twilio for phone calls** under **Connections**.
+How people use it:
+[Calling an agent](voice-calls.md).
 
 ### AI providers in one list
 
