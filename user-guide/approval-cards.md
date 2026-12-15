@@ -38,7 +38,22 @@ such as sending an email or moving one to the trash. For those the approval card
 confirmation: when you choose **Allow**, Agnes confirms that one call to Google, and Google
 does not ask again. Such a card always waits for a person. When Google asks to confirm an action
 that ran without a card, the action does not happen, and from then on that tool asks for your OK on
-a card.
+a card. When Google asks to confirm a read, such as opening one spreadsheet, only that same read asks
+on a card from then on, not every read of the tool.
+
+Under its sentence the card says in one line why it asks:
+
+- "Asking because the approval level for … is Always ask": the agent's Asks before, or your own
+  approval level, asks before every change.
+- "Asking because Auto mode runs on its own only what you ask for yourself, and it could not confirm
+  this step came from a message you just sent": a step from a schedule, a trigger or another agent
+  asks in Auto mode.
+- "Asking because this conversation started from content from outside" or "…came from a suggested
+  step built on content from outside": see [How much agents may do without asking](agent-approvals.md).
+- "Auto mode would have allowed this, but its OK did not reach the agent in time": Auto mode
+  allowed the step, but its answer was late, so the card asks you instead. Choose **Allow** to go on.
+- "Critical actions always need your OK, at any approval level": the action is one of the critical
+  ones, such as sending an email or sharing with everyone.
 
 Choose **Allow** to let the agent go ahead, or **Deny** to stop it. Nothing happens until you
 answer. Where your admin lets people choose how much agents may do without asking, a card can also

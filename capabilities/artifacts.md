@@ -95,7 +95,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 - Search covers the current text, summary, keywords, decisions, owner and personal labels, with highlighted excerpts; people only find artifacts they can open. Views, filters, saved views and personal labels organize the list.
 - A **knowledge map** per artifact shows related links, references detected on publish, and artifacts that link here, with its decisions.
-- In preview, readers can star artifacts and organize links across Spaces in private folders with a reading order and notes. Saving preserves source permissions.
+- In preview, readers can star artifacts and organize links across Spaces in private folders with a reading order and notes. They can save directly from an artifact or select several from search results and recently opened artifacts. Saving preserves source permissions.
 - In preview: meaning-based search including pages, **Nearby artifacts** with matching sections, **Content review** for bulk clean-up, and a private **Recently opened** history.
 
 ### Asking Agnes

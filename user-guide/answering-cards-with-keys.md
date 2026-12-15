@@ -37,9 +37,9 @@ change and press **Enter**, and the agent revises the plan and shows it again. *
 takes you back to the plan. A cancelled plan is not carried out, and you can go on to ask the agent
 for something else.
 
-**A bad answer.** After you click the thumbs-down, a card asks what was wrong. Press **1** to **4**
-to tick a reason, write anything else in the box, and press **5** to also report the answer to
-the admins. **Enter** sends it and asks the agent to fix the answer right away; **Send** only
+**A bad answer.** After you click the thumbs-down, a card asks what was wrong. Press **1** to **5**
+to tick a reason (the fifth is for an answer that is harmful or offensive), write anything else in
+the box, and press **6** to also report the answer to the admins. **Enter** sends it and asks the agent to fix the answer right away; **Send** only
 records it; **Esc** closes the card.
 
 The card does not take the keyboard while you are in the middle of writing a message. Click the

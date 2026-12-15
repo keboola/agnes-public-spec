@@ -70,13 +70,18 @@ account a name you can remember, such as `Work` or `Personal`, then sign in
 or enter its token. The name is shown exactly as you type it, accents and
 capitals included. Two names that differ only in accents, capitals or spaces
 (`Osobní` and `osobni`) count as the same name, and Agnes tells you when
-one is taken. Your existing account stays connected; when it has no name yet,
-the same dialog asks you to name it too.
+one is taken. Your existing account stays connected. When it has no name yet,
+Agnes names it after its address, which the dialog shows as, for example, **Gmail is
+connected as …**. A Google sign-in records its address from the time you
+connect it. For a sign-in made before that, Agnes does not know the
+address: choose **Reconnect** in the account's menu first to record it, or name
+the account you connected first in the dialog.
 
 You can also ask an agent in a chat, for example “connect my work Gmail”. It
 shows a card with the name already filled in; change it if you like, then sign
 in from the card. When the sign-in you already have has no name yet, the card
-asks you to name it too, as Settings does. An account added from an agent's
+says which address you are signed in with and names that account after it, or,
+when the address is not known, asks you to name it, as Settings does. An account added from an agent's
 chat is one that agent may use. When you come back from signing in, the chat
 tells the agent, so you don't have to. The agent carries on with what it was
 doing, and when nothing is left, or the conversation has moved on in the

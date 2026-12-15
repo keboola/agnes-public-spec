@@ -42,7 +42,7 @@ Nothing is sent to reviewers until you press **Suggest for everyone**. A suggest
 
 Where your admin has turned on suggesting your own notes, **Suggest for everyone** first opens a short dialog with a version of the note written for everyone, without names or details about you. Edit it if you like, then press **Send for review**: only that statement goes to the reviewers. If no version could be drafted, the field is empty and you write one yourself.
 
-**When Agnes keeps company memory up to date on its own** (Brain autopilot, see Brain), a fact for everyone does not wait for you. When you correct the chat or tell it something the whole company should know, it sends the fact to the Brain at once, and the line under the answer reads **Sent to the Brain. It is checked within a few minutes and either added for everyone or turned down.** There is nothing to choose and no reviewer. If the fact disagrees with what the Brain says now, nothing changes yet: the people behind each version are asked to pick. A note you suggest yourself with **Suggest for everyone** goes the same way, and its dialog offers **Send to the Brain**. Suggesting a note you already saved is still decided by a person.
+**When Agnes keeps company memory up to date on its own** (Brain autopilot, see Brain), a fact for everyone does not wait for you. When you correct the chat or tell it something the whole company should know, it sends the fact to the Brain at once, and the line under the answer reads **Sent to the Brain. It is checked within a few minutes, then added for everyone, turned down, or held until more people say it or someone approves it.** There is nothing to choose and no reviewer. Where your admin wants several people to say the same before a fact is stored, the fact waits until they do or until someone who may decide approves it. If the fact disagrees with what the Brain says now, nothing changes yet: the people behind each version are asked to pick. A note you suggest yourself with **Suggest for everyone** goes the same way, and its dialog offers **Send to the Brain**. Suggesting a note you already saved is still decided by a person.
 
 ## When the line asks you to check a note
 
@@ -128,6 +128,10 @@ agnes memory notes remove <id>
 ```
 
 A fact for everyone goes through `agnes memory notes suggest` instead and is checked exactly like **Suggest for everyone** in the chat: by a reviewer, or by Agnes within a few minutes with Brain autopilot. `agnes memory notes list` shows what is saved, and the notes page at /settings/memory shows the same notes. A note saved from your computer applies from your next conversation on every surface, the web chat included. With **Don't remember** chosen, the command is refused and the agent stops asking.
+
+## From Microsoft 365 Copilot and other outside assistants
+
+An outside assistant that signs in to Agnes over MCP, such as Microsoft 365 Copilot or a Claude connector, can suggest a fact for everyone with the `remember` tool. The suggestion is checked exactly like **Suggest for everyone** in the chat, and nothing uses it until it passes. An outside assistant cannot save a personal note: save those in the Agnes chat or from Claude Code or Codex.
 
 ## What it will not remember
 

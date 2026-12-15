@@ -134,7 +134,10 @@ three kinds of table:
   and nothing is copied. This suits very large tables. On Tables a live
   table reads "Live" in the Sync column, with no sync time, row count or
   size, because nothing is stored. If its last sync failed or was skipped,
-  that status shows in place of "Live". A live Keboola table
+  that status shows in place of "Live". On Docker Compose deployments,
+  scheduled refreshes reuse unchanged live Snowflake tables without starting
+  their warehouse. `agnes schema <table>` reads the current Snowflake columns.
+  A live Keboola table
   is read in full before each query runs, so one with more than the **Largest
   Live Keboola table that can be queried** setting (800,000 rows by default,
   an instance setting, 0 turns it off) is refused with a
@@ -1453,6 +1456,24 @@ the key first; from then on chats, their titles and **Test chat** go there,
 with the gateway's own key. The card reads **Uses your LLM gateway** once
 the address and the key are in place, and says what to do for each one that is
 missing. The gateway must answer to the Claude model names chat uses.
+**Test chat** sends its one-token test message to `claude-haiku-5-5`; when
+your gateway serves Haiku under another name, enter that name in **Chat →
+Advanced settings → Model for the chat connection check**.
+
+Chat sizes each conversation by the model's context window and answer limit.
+For a model served by a LiteLLM proxy added as a named provider, Agnes
+reads both from the proxy (`/model_group/info`, then `/model/info`) and checks
+again every ten minutes, so the limits you set in LiteLLM apply. A gateway that
+reports nothing, or a model it reports wrongly, takes the limits by hand in the
+provider's `model_limits`, per model id, which win over what the gateway
+reports:
+
+*(Technical example omitted from the public copy.)*
+
+Without either, a model whose id ends in a Claude model name (such as
+`anthropic/claude-sonnet-5-5`) uses that Claude model's size, and any other
+model the chat engine's default of 128,000 tokens, which a conversation with
+many MCP servers can fill before its first answer.
 
 If your gateway also serves the other AI calls, add it once as a named provider
 instead (**Other compatible service**) and turn on **Also speaks the Anthropic

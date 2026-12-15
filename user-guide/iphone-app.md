@@ -356,7 +356,7 @@ Tap **+** beside the message box to add photos from your library, take a photo, 
 at once and wait above the message box; send them with a message or on their own.
 
 - **What you can send.** Pictures, PDF, Word, PowerPoint, Excel, CSV, Parquet, text, Markdown and RTF files: up to
-  8 in one message, 20 MB each.
+  8 in one message, 20 MB each. Photos are sent without the place where they were taken.
 - **While it uploads.** You can keep typing; the send button waits. If an upload fails, tap the file to try
   again, or remove it with **x**. The line below says what went wrong.
 - **Removing a file** takes it out of your message. A file that has already uploaded stays in the conversation's
@@ -427,7 +427,7 @@ Answers look the way they do on the web:
   in the app. The artifacts the conversation worked with are also listed
   above the message box.
 - **Report.** Under an answer, tap **Report** when it is wrong, offensive or
-  harmful. Choose what is wrong if one of the reasons fits, add a note if you
+  harmful. Choose what is wrong if one of the reasons fits, **It is harmful or offensive** among them, add a note if you
   like and tap **Send**. The admins of this server see your report; the same
   answer reported again replaces your earlier report. If it cannot be sent,
   your note stays in the sheet and **Try again** sends it again.

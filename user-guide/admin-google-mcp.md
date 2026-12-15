@@ -113,8 +113,10 @@ so it does not need **Use this client for an AI-powered agent**.
 - **An action fails because Google wants it confirmed**, such as sending an
   email: Google asks a person to confirm it, and Agnes answers with the
   person's approval card. When the action ran without a card, Google refuses
-  it, and from then on that tool asks for approval on a card. Your Google
-  Workspace admin decides which actions Google asks to confirm.
+  it, and from then on that tool asks for approval on a card. When Google
+  asks to confirm a read, such as opening one spreadsheet, only that same
+  read asks on a card. Your Google Workspace admin decides which actions
+  Google asks to confirm.
 - **Google says the account is not allowed** (`org_internal`): the consent
   screen's audience is Internal and the person signed in with an account
   outside your organization. Sign in with the work account.

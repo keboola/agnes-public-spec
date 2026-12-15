@@ -701,7 +701,9 @@ Find the tables your apps collect in the Library, or with `agnes catalog`.
 A new table, or a column added to one, takes a short while to become
 queryable: the app can save rows into it right away, and the rows show up in
 queries once Agnes has refreshed its catalog. `agnes app tables show
-<slug> <table>` says when that refresh is still pending.
+<slug> <table>` says when that refresh is still pending, also when a refresh
+could not read the table's data: the table then keeps answering queries as
+before, and the next refresh tries again.
 
 An agent can save rows into the app's tables too, for example a scheduled agent
 that keeps a daily snapshot. Writing is its own choice, apart from reading: under
