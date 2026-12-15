@@ -34,11 +34,11 @@ it holds more than one command, or when the card's title is the agent's own desc
 read the command, not only the title, before you allow it.
 
 Google asks a person to confirm some actions in Gmail, Calendar and its other Workspace services,
-such as sending an email or moving one to the trash. For those the approval card is that
-confirmation: when you choose **Allow**, Agnes confirms that one call to Google, and Google
-does not ask again. Such a card always waits for a person. When Google asks to confirm an action
-that ran without a card, the action does not happen, and from then on that tool asks for your OK on
-a card. When Google asks to confirm a read, such as opening one spreadsheet, only that same read asks
+such as sending an email, moving one to the trash or reading items that came from outside your
+organization. For those the approval card is that confirmation: it shows what Google asks, and when
+you choose **Allow**, Agnes confirms that one call to Google. Such a card always waits for a
+person. When Google asks to confirm an action that ran without a card, the action does not happen,
+and the agent's next try asks for your OK on a card. When Google asks to confirm a read, such as opening one spreadsheet, only that same read asks
 on a card from then on, not every read of the tool.
 
 Under its sentence the card says in one line why it asks:

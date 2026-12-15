@@ -189,6 +189,12 @@ A table that came from a spreadsheet or CSV uploaded to a collection belongs
 to that file. It cannot be unregistered or moved to another source on Tables;
 to remove it, delete the file from its collection and the table goes with it.
 
+When removing an Uploaded Table takes longer, Tables shows its removal status.
+From a terminal, `agnes admin unregister-table <table> --wait` checks the same
+operation for up to 30 additional seconds. Exit code 2 means removal is still
+pending or could not be confirmed. Use `agnes admin jobs show <operation id>`
+to check the operation before retrying.
+
 ### Stop a sync that is running
 
 When a sync takes too long or uses too much memory, for example after you

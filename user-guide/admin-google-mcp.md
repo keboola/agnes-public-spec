@@ -111,9 +111,12 @@ so it does not need **Use this client for an AI-powered agent**.
   shows. Add it exactly as shown there, with the same scheme and without a
   trailing slash.
 - **An action fails because Google wants it confirmed**, such as sending an
-  email: Google asks a person to confirm it, and Agnes answers with the
-  person's approval card. When the action ran without a card, Google refuses
-  it, and from then on that tool asks for approval on a card. When Google
+  email or reading external items: Google asks a person to confirm it, and
+  Agnes answers with the person's approval card, which shows Google's
+  question. When the action ran without a card, Google refuses it, and the
+  next try asks for approval on a card. An MCP client such as Claude Code
+  cannot show that card yet, so there the action is refused with a pointer to
+  run it from a Agnes conversation. When Google
   asks to confirm a read, such as opening one spreadsheet, only that same
   read asks on a card. Your Google Workspace admin decides which actions
   Google asks to confirm.
