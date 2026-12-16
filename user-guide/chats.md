@@ -443,6 +443,11 @@ answer has really stopped, and then lets you continue. Only one server runs a
 conversation at a time, so a page that reaches the wrong server waits and
 retries for up to two minutes before it asks you to reload.
 
+A message that had not started yet, for example because its computer was still starting, is not lost:
+Agnes starts it as soon as it is back, as long as it is back within two minutes of the restart. A
+message that could not start in time is marked "Not answered", also after you reload the page, with
+Send again to send it once more.
+
 ### If the server running your conversation is lost, or your files cannot be saved
 
 An instance on Kubernetes runs more than one chat server. Each conversation is run by one of them, and

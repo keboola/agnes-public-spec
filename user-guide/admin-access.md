@@ -460,9 +460,11 @@ from one place. The same page lets you correct the person's display name
 (plain text with at least one visible character and at most 120 characters).
 Line breaks, tabs and invisible formatting characters are refused.
 Accounts are deactivated from People. To review personal
-access tokens across the whole instance, open Tokens: its
-counts cover every token, the list shows the newest first and loads older
-ones as you scroll, and you can search by owner email. Tokens and agents
+access tokens across the whole instance, open Tokens: the
+list shows the newest first and loads older ones as you scroll, you can
+search by owner email, the Filter menu narrows it to one status (Active,
+Expiring, Expired, Revoked) and the Display menu changes the ordering and
+switches between cards and a table. Tokens and agents
 that still refer to a removed account show **Deleted user** as their owner.
 Memberships synced from your directory are removed at the source, as
 described above. With super admin mode on, a super admin, or anyone who holds

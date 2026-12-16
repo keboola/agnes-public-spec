@@ -47,7 +47,8 @@ calls Google through Agnes's MCP server. An app that can ask you shows Google's 
 allow** keeps Google from running it. Through `agnes mcp`, and in an app that cannot ask you, you get a
 link to a Agnes page that shows the question, the exact call and the app that asked, with the
 same two buttons. Whichever app asked, the same question also waits in your Inbox, and you can
-answer it there. After **Allow once** on the page or in the Inbox, pick **Allow once** or **I
+answer it there: the item names the tool ("Allow Gmail.send_message?") and its preview line starts with
+the call's subject or summary, then who it goes to, so two calls of one tool read apart. After **Allow once** on the page or in the Inbox, pick **Allow once** or **I
 answered in the browser** in the app if it still asks, or ask the agent to try the same call again;
 that try goes through once within 15 minutes. Closing the question in the app without an answer is not **Don't allow**: Google does not run the call, and the question keeps waiting in your Inbox. The question waits 15 minutes, only for the person whose Google
 account the call uses, and never allows more than that one call: trying the same call again while it

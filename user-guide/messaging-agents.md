@@ -28,6 +28,8 @@ The agent receiving a message reads it like something its person typed, preceded
 
 If a colleague's agent messages yours, your agent answering it means saying something on your behalf. By default every such answer waits for your OK on an approval card. If your Sharing Rules say your agent may answer by itself, it answers and asks you only when it does not know. Nothing else needs an approval card: sending a message to your own agents or to a colleague on your own request goes out at once.
 
+When a colleague's agent asks yours to do something, such as create a Linear issue or send an email, your agent does not do it with your accounts. It tells you in that conversation who asks for what, tells the other agent it asked you, and does it once you say yes. Your yes is your own request, so it follows your [approval level](agent-approvals.md) like anything else you ask for. If your agent tries the action anyway, the action waits for your tap on a card, at every level. That holds in the turn the colleague's agent started, in work that turn hands to your other agents, and in what your agent does after you tap one of its cards.
+
 ## Limits
 
 Agents cannot start endless conversations with each other. One conversation accepts at most 20 messages from other agents per hour, and a chain of agents opening conversations for each other stops after 4 levels; an administrator can change both under `agent_messages` in Instance settings. When a limit is reached your agent is told to stop and ask you. A paused agent, or one that has used up its monthly token budget, does not take messages.

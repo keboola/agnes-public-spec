@@ -152,13 +152,14 @@ always mark a session private yourself, and it is never rated afterwards.
 You can see how each of your sessions and chats was rated: the Ratings view of
 your activity lists them with each category's score
 and a Yes or No, the Sessions table of
-your activity shows the scores and when the session
-was rated, and `agnes sessions ratings` lists the same for all your rated sessions
-and chats. Other administrators see only whether a conversation is restricted, to
-be erased or not checked yet, never its scores.
+your activity shows what the rating flagged, when the
+session was rated and who can read it, and `agnes sessions ratings` lists the same
+for all your rated sessions and chats. You can download each of your own sessions
+there at any time, also before it is rated. Other administrators see only whether a conversation is normal,
+restricted, to be erased, not rated or failed to rate, never its scores.
 
-If a rating looks wrong, press "Report a wrong rating" on its row in the Ratings
-view, or run `agnes sessions report <id> -m "what is wrong"` (`chat/<id>` for a
+If a rating looks wrong, press "Report a wrong rating" on its row in the Sessions
+view or the Ratings view, or run `agnes sessions report <id> -m "what is wrong"` (`chat/<id>` for a
 chat). The report is an issue, listed in your issues, that
 administrators with transcript access read. It carries the decision, not the
 scores. You can restrict your own session at once yourself, without waiting for

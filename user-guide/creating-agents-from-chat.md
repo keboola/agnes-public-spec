@@ -89,29 +89,24 @@ When the agent adds or changes one of its schedules, the time zone it names
 applies only to that schedule: every schedule it does not change keeps its own
 time and time zone.
 
-A schedule runs when nobody is watching, so the agent checks the tools its runs will use before
-the schedule is saved. A tool that would otherwise ask you, such as reading your email or
-calendar, is approved for the agent's runs nobody watches when the schedule is saved, and the
-card lists those tools under **Will run without asking you**, with the ones that can change data
-listed apart. A run may need a read the agent did not name, so when a schedule uses a connection,
-every tool of that connection that only reads is approved with it (the card says "everything it
-can read"); tools that change data are approved only by name. When a tool can never run without you (sending an email, sending a Slack message,
-a service you are not signed in to, a tool your groups may not use), the agent tells you why and
-saves nothing until you sort it out or leave that step out. **Undo** on the card reverses
-the schedule change but keeps those approvals; a schedule that needs an approval the agent
-does not hold yet always waits for the button on its card, at any level, and one whose
-approvals the agent already holds is saved as the level says; remove them by asking the agent, or
-with `agnes agent approvals remove`, if you no longer want them. A run nobody watches is offered only the connected tools it
-may use without asking, so it never stops on a tool you were not there to approve.
+A schedule runs when nobody is watching, and nobody, the agent included, knows in advance which
+tools a run will call. So the agent does not list tools, the card shows none, and nothing is
+pre-approved when the schedule is saved. A run follows your approval level (see
+[Agent approvals](agent-approvals.md)); an action that needs you waits for you as a
+card instead of failing the run.
 
-A schedule that adds rows to a hosted data app's tables names that app, and the same
-rule holds: it is checked before the schedule is saved. The app has to be published, agent access to
-data apps has to be on, and you have to be able to edit the app (owner, collaborator or admin),
-otherwise the agent tells you why and saves nothing. Saving the schedule also lets the agent write to that
-app's tables, a permission that is separate from reading the app. A schedule that would add that
-permission always waits for the button on its card. The card lists it as **Can add rows
-to the tables of** the app. **Undo** keeps that permission too; remove it under **Agents that may write
-to this app's tables** in the app's Agent access.
+Once a schedule is saved, its card has a **Run now** button that starts one run, so you can see
+what it does. Nothing starts a run on its own: it starts only when you press the button, and the
+schedule keeps its normal times either way.
+
+A schedule that adds rows to a hosted data app's tables names that app. The app has to be
+published, agent access to data apps has to be on, and you have to be able to edit the app (owner,
+collaborator or admin), otherwise the agent tells you why and saves nothing. Saving the schedule
+also lets the agent write to that app's tables, a permission that is separate from reading the
+app. A schedule that would add that permission always waits for the button on its card, at any
+level. The card lists it as **Can add rows to the tables of** the app. **Undo** keeps that
+permission; remove it under **Agents that may write to this app's tables** in the app's Agent
+access.
 
 Where your admin turned it on, a schedule you ask for in the web chat with only a
 clock time ("every Monday at 9:00") uses your own time zone from your settings. If you

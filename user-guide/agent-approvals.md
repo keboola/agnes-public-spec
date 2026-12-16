@@ -10,13 +10,12 @@ Open **Settings → Access** and find **Agent approvals**. There are three choic
 - **Always ask.** An agent asks before it changes, sends or shares something. It does not ask
   to look things up, to work on files and run the commands the safety check allows in its own
   workspace, or to create or update a private artifact only you can see.
-- **Auto mode.** When you ask for something in a chat,
-  the agent does it without a card. What an agent does on its own, in a scheduled run, from a
-  trigger or for another agent still asks or waits for you. This is the default until you choose
-  a level.
-- **YOLO mode.** No cards, including for runs nobody is
-  watching. Saving a schedule that needs tools approved for its unattended runs, or a data app
-  write permission the agent does not hold yet, still waits for the button on its card.
+- **Auto mode.** The agent does ordinary actions without a card, both when you ask for
+  something in a chat and in its scheduled, task and delegated runs. This is the default until
+  you choose a level.
+- **YOLO mode.** As **Auto mode**, and changes to the agent's own settings that would otherwise
+  ask are made at once too. Saving a schedule that gives the agent a data app write permission it
+  does not hold yet still waits for the button on its card.
 
 Your admin sets the highest of these that people may choose on your instance. By default it is
 **Auto mode**, so **YOLO mode** is offered only where the admin allows it. Settings
@@ -63,6 +62,29 @@ and destination do not fit on the card, shorten the message and try again.
 Spending more than an agent's wallet budget is refused by the wallet itself. Raise the budget
 first if you want the purchase to go through.
 
+## Runs nobody is watching
+
+A scheduled run, a task or a run another agent started follows the level of the person it runs for.
+A run never fails because it needs your OK. It does everything it can, and each action that
+needs you waits in the agent's conversation, on the run's card, with its exact content:
+
+- **Send** (for a message, an email or an invitation) or **Do it** carries the action out with
+  one tap. The run's own conversation picks it up and does exactly that action, nothing else.
+- **Edit** opens a message to the agent about the run, so you can ask for a change first.
+- **Dismiss** drops it.
+
+You get a notification when a run finishes with something waiting. At **Always ask**, an action
+from a scheduled run also offers **Always allow and send** (or **Always allow and do it**): it does the
+action now, and later runs of that schedule do it without a card. A message to people (an email, for example) always asks, at any level, so its card offers the same at every level, bound to its recipients and settings: the card lists the recipients, later runs send to exactly those people without a card as long as only the subject, text or attachments change, and a message to anyone else, a reply into another thread or any other changed setting waits again. A connection that confirms every message itself (a personal Google or Slack sign-in, for example) never offers it: each of its messages waits for your tap. Other actions that always ask never offer it either. The schedule's row under **When it runs** in the
+agent panel lists what it always allows as **Always allowed**; the × beside an item takes it
+back, and the next run asks again.
+
+Your admin decides whose runs follow a level: by default runs of an agent's owner do. Runs started
+by outside text, such as a webhook, never follow a level.
+
+A new schedule runs only at its times. Its card offers **Run now** if you want to see a run
+first; nothing starts until you press it.
+
 ## Change it from a chat
 
 The chat box has a hand button beside the send button; it opens the levels, with a check next to
@@ -99,9 +121,8 @@ someone, shares something or creates a calendar event) always asks, from any con
 the other actions in the list above. These tools are not offered for pre-approval, and approving a
 whole connection does not cover them.
 
-A schedule you set up with the agent in chat pre-approves the tools its runs need when it is
-saved, and its card lists them (see
-[Creating agents from chat](creating-agents-from-chat.md)).
+A schedule you set up with the agent in chat follows your level too: nobody lists its tools in
+advance (see [Creating agents from chat](creating-agents-from-chat.md)).
 
 ## Only you can change it
 

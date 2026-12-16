@@ -64,15 +64,44 @@ one and revoke the old one. Nothing is erased for you.
 ## Where you see a rating
 
 The Ratings view of your activity lists each of
-your rated sessions and chats with each category's score and its Yes or No.
+your rated sessions and chats with each category's score and its Yes or No,
+and a Download link for a session whose file the server holds.
 `agnes sessions ratings` lists the same in the terminal, and
 `agnes sessions ratings --history` lists the earlier ratings of your own
 sessions, newest first. You never see another person's ratings, nor the
 ratings a session had before it became yours.
 
+The Sessions view of your activity keeps every
+session. Its Rating column says **Nothing flagged** or names the categories
+that answered Yes (**Flagged: High-risk personal data**), with the scores when
+you point at it, or says where a session without a rating stands:
+
+- **In the queue**: the session is new and waits for its rating.
+- **Rating failed**: the rating service did not answer. It is tried again; you
+  do nothing.
+- **Not rated**: the session is older than the day your administrator turned
+  ratings on, or it is one that is never rated, such as a private session, or
+  the rating job found nothing in it to rate. It is not rated later unless its
+  content changes.
+
+The **Who can read it** column says in a sentence who reads the session now:
+only you while it has no rating (and a super admin once its rating has failed
+several times in a row), you and people with transcript access once it is
+rated as fine (they read the part that was rated), only you and a super admin
+when it is restricted or to be erased.
+
+You can download each of your own sessions at any time with **Download** on
+its row, also while it is in the queue. A note above the table counts the
+sessions of the page that are in the queue. A session that came over telemetry can be
+downloaded only when your administrator turned telemetry download on; a row
+without a file says **No file on the server**.
+
 ## Report a wrong rating
 
-Press **Report a wrong rating** on the row in the Ratings view, or run
+Press **Report a wrong rating** on the session's row in the Sessions view or
+the Ratings view; Download sits beside it, and in the dialog, so you can read
+the session first. The dialog names the session, its decision and what was
+flagged. Or run
 `agnes sessions report <id> -m "what is wrong"` (`chat/<id>` for a chat). The
 report is an issue, listed in your issues, that administrators
 with transcript access read. It carries the decision, not the scores.
@@ -80,7 +109,10 @@ with transcript access read. It carries the decision, not the scores.
 ## For super admins
 
 A super admin changes a decision with **Change decision** on the Sensitivity
-view of the Session analysis page, whose Ratings list searches by thread id.
+view of the Session analysis page, whose Ratings list searches by session id.
+The list above it holds only restricted sessions and sessions to be erased.
+The **Not rated** tile counts analysed sessions with no rating, of all
+time: most were analysed before rating started and are not rated later.
 `agnes sessions ratings --all` lists every session's current rating, and
 `agnes sessions ratings --history --all` lists the earlier ratings, newest
 first (`--csv` for a spreadsheet), each with the owner when rated; that is

@@ -382,7 +382,8 @@ run:
 - **Files** lists the files the app stores, previews images, lets you upload
   (choose a file or drop it on the page), copy a file's address and delete it.
   It tells you when your admin has not set up file storage yet.
-- **Logs** shows the latest lines of the app's output.
+- **Logs** shows the latest lines of the app's output. While the app is asleep,
+  stopped or not deployed yet it has no logs, and the section says so.
 
 **Open** sits in the header of a running app and shows it inside Agnes;
 **Redeploy**, **Open in a new tab**, **Stop** and **Delete** (or **Move to
