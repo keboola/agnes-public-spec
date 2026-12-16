@@ -988,6 +988,15 @@ runs out while its conversation is being opened, that conversation stays empty).
 recorded as failed with the code `start_deadline_passed` and the message says how long
 it waited. Run it again if you still need it.
 
+**Runs that find no free sandbox are not started.** Every conversation and run on the
+server shares one pool of sandboxes. When the server has no room for another one (all
+of them are running, or its memory is full), a new run cannot start:
+no prompt is sent, and the run is recorded as failed with the code `sandbox_capacity`.
+A call to the agent API or `agent_ask` answers `503` with a `Retry-After` of 30 seconds,
+and `agent_ask` marks it retryable. Try again after that wait, a few times, doubling it
+each time; a slot frees about a minute after another run finishes. If it keeps happening,
+ask your admin to check the server's sandbox limit and memory.
+
 **Runs that end without a usable answer fail.** When the model provider's content
 filter blocks an agent's final reply, or the run ends with an empty final reply (also
 after it posted progress and used tools), the run is recorded as failed with the code

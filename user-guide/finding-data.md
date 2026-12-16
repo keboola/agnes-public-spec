@@ -269,7 +269,7 @@ Where SharePoint permissions are read per document, an exact answer counts only 
 
 ### The knowledge map
 
-Where an admin has turned it on, the Library opens with a card named after what your agents know, such as **What Agnes knows**: a map of the entities found in the documents you can read and how they connect, coloured by type. The legend shows how many of each type there are; click a type to hide it or show it again. Pick an entity to open it, or use **Explore** for the full-screen map with search.
+Where an admin has turned it on, the Library opens with a card named after what your agents know, such as **What Agnes knows**: a map of the entities found in the documents you can read and how they connect, coloured by type. The legend shows how many of each type there are; click a type to hide it or show it again. The map also draws entities with no connection. A large map leaves some entities out; its first line then says how much it shows, and you can search the map for the rest. Pick an entity to open it, or use **Explore** for the full-screen map with search.
 
 If the map can't be loaded, the card says so instead of disappearing: reload the page to try again. An admin viewing as someone else sees a note that the map isn't available in that mode. It says nothing about what that person can read, and their own map isn't affected.
 

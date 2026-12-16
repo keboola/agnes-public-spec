@@ -207,6 +207,51 @@ the person is, show in the table's own policy preview. For passthrough tables it
 differs per person. When a person's preview is missing a table, the note
 naming the fix also says what sharing the whole package would expose.
 
+## Abilities and Administration: give a group part of the admin work
+
+A group's card on Access lists what the group holds, the
+same way its **Access** list does. **Abilities** lists what the group can
+create, such as **Build apps**. **Administration** lists the parts of running
+Agnes the group holds, each at **View** (see that part) or **Manage**
+(also change it). A section the group holds nothing in says so.
+
+You give an ability with **Grant access**, next to resources: **Build apps**,
+and the Administration abilities, each listed once under its area (People and
+access, Instance, Data, Content and Activity). An ability is given at **View**
+(or at its only level) to everyone in the group for the whole instance and
+takes effect at once. Giving one marked **Sensitive** asks you to confirm
+first. On the card, set the level afterwards in the ability's **How they get
+it** dropdown, the same one a data package uses for Optional and Automatic;
+raising a sensitive ability to Manage asks first. The ability's ⋯ menu revokes
+it, with the same confirmation as revoking any other grant.
+
+Not every ability can be given yet. Today **Feature switches** works; one that
+does not work yet is listed in Grant access with "We're working on this. It
+can't be given yet." and cannot be chosen. The same refusal comes from the CLI
+and the API, so no group can hold an ability that would start working later
+without anyone deciding it. One the group already holds, at either level, shows as
+**Already granted**. **Other people's
+conversations**, **Audit log** and **Full data access** are the three rights
+described under
+[Super admins, Content admins and the three rights](#super-admins-content-admins-and-the-three-rights);
+only a super admin gives them, and the card lists them only when the group
+holds them. The **Admin** group holds every ability, so its card lists them
+all and none can be changed. With super admin mode on, the **Super admin**
+group holds them instead, except **Full data access**: a super admin still
+gives that right to the group like to any other, and its card lists it once
+given.
+
+Administration abilities are never given to Everyone: the Everyone card has no
+Abilities or Administration section, Grant access for Everyone does not offer
+them, and the API refuses them. Admins keep everything they can do today; an ability only lets people who are not admins do one part of
+it. What a holder of Feature switches sees is on
+[Feature switches](admin-feature-switches.md).
+
+The same ability can be read from the resource side: open
+Access by resource and look under
+**Administration**. An ability that cannot be given yet has its **Share**
+button off, with the same reason.
+
 ## Check before you tell someone: Access by person
 
 Open Access by person and pick the person. The panel

@@ -70,7 +70,7 @@ Agnes is one harness reached from many places. The same person, with the same ac
 
 - A native window for Home, the Inbox, agents with their conversations and topics, and chat; every other part of Agnes (artifacts, Library, apps, workflows, channels, settings) is the web app itself, shown inside the app.
 - Needs no CLI: it signs in through the browser; supports several servers.
-- Downloaded from the instance itself as one small app for Apple Silicon and Intel Macs, built from the same release the server runs (download in preview).
+- Downloaded from the instance itself as one small app for Apple Silicon and Intel Macs, built from the same release the server runs (download in preview). A copy signed and notarized by Apple then updates itself from the instance.
 
 ### iPhone app
 

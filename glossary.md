@@ -592,6 +592,8 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 ## S
 
+**Saved key**: An API key or token kept in a Computer's vault beside its saved logins. An agent hands it to a script as an environment variable and never sees its value.
+
 **Saved login**: A username and password the owner of a Computer saves for a site. Agents ask for it to be filled into a page and never see the password.
 
 **SCIM source**: A directory source to which an identity provider or HR system pushes people over SCIM 2.0, using a token an admin issued.

@@ -72,6 +72,12 @@ days, and keeps it in the iPhone's keychain, on this device only. When it
 expires, or when the server no longer accepts it, the app returns to the
 sign-in screen and asks you to sign in again.
 
+The app has the same access as you have in the browser. If it shows you less, for
+example an artifact's table without rows you see in the browser, your sign-in on
+the iPhone may be an older one: open **Account** (the person button) and press
+**Sign in again**. You stay signed in and nothing saved on the iPhone is lost.
+Where admins start with admin mode paused, the app keeps the narrower data access.
+
 ## Several servers
 
 The app can stay signed in to more than one Agnes server at once, for
@@ -309,7 +315,8 @@ list down to refresh it.
 - **Sending.** Type your message and press the send button. You can
   send more while the agent is answering: each message shows **Queued** and has
   **Cancel**. The agent may answer a waiting message together with the current
-  one. If the connection drops before the server confirms a message, or the
+  one: what it wrote before it took your message stays above it, and the rest
+  of the answer continues below it. If the connection drops before the server confirms a message, or the
   server does not accept it, it stays in the conversation with the reason:
   **Edit** puts it back in the box, **Discard** removes it. The app never sends
   a message twice on its own. If the server saved your message but the agent did not receive

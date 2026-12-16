@@ -32,7 +32,9 @@ data and suggested questions load.
 When **Update current answer** appears while your agent is working, type a
 change and choose it to send the change into that answer. **Update requested**
 means the agent has not confirmed delivery yet; **Update delivered** means it
-received the change. Work it already started may still finish. Sending with
+received the change. Work it already started may still finish. The update
+stays where you sent it: what the agent wrote before it stays above, and what
+it writes after it appears below, also after a reload. Sending with
 **Enter** keeps your message as a separate follow-up. Updating the current
 answer is available only in supported conversations with your own agent;
 attachments and selected context go in a follow-up.
@@ -563,8 +565,10 @@ You can send your next message while Agnes is answering: with text in
 the box, Enter sends it, and with the box empty the button still stops the
 answer. A message you send mid-answer says **Queued · answered next** under it
 until Agnes takes it at the next safe point, never in the
-middle of a step that is running. The unfinished answer then disappears, and
-Agnes answers your earlier and your new message together in one reply.
+middle of a step that is running. What Agnes wrote and did before that
+point stays above your message, the sentence it had not finished disappears,
+and the answer continues below your message, covering your earlier and your
+new message together. The order stays the same after a reload.
 When the answer finishes before Agnes takes your message, the answer stays
 under your earlier message, your new message moves below it and gets its own
 answer, also after a reload.
@@ -688,7 +692,9 @@ Every message bubble of Agnes or an agent can take a reaction or a reply, the wa
 - **Reply** puts a **Replying to** chip above your message box. Your message then shows the bubble you answered as a quote above your words, and the agent reads your message as an answer to that bubble, not to its latest one. Remove the chip to send an ordinary message.
 - **Copy** copies the text of that one bubble.
 
-Your own messages take a reply too. Hover one and **Reply** and **⋯** appear to its left (no reactions there). Replying to your own message shows **Replying to yourself** and tells the agent that your new words follow up on that earlier message, which helps when you work on several things at once in one conversation.
+Your own messages take a reply too. Hover one and **Reply** and **⋯** appear to its left (you can't react to your own message). Replying to your own message shows **Replying to yourself** and tells the agent that your new words follow up on that earlier message, which helps when you work on several things at once in one conversation.
+
+The agent reacts the same way. When your message needs no answer, such as "thanks" or "no, I'll check it myself", the agent answers with one emoji instead of a new message, and it sits on the corner of your bubble. Hover it, focus it or press and hold it on a touch screen to see who reacted. In the agents list such an answer reads **Reacted 👍**.
 
 In a conversation you can only read, the **⋯** menu stays and offers **Copy**.
 

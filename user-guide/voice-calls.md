@@ -20,6 +20,12 @@ would, as a sparring partner. It never claims to be them and never decides or
 approves anything on their behalf. When you say goodbye, the agent says
 goodbye too and hangs up.
 
+The call knows where it runs: on a phone-width screen, in an app without
+Agnes's pages, or in the car, the voice describes where things are in
+words instead of opening pages. While you drive it makes no change that needs
+your yes; when the agent has prepared one, it tells you the approval waits in
+your Inbox, to approve later on your phone.
+
 This feature is **experimental** and needs a Postgres-backed Agnes
 instance. An admin turns it on and sets it up; an agent's owner then decides
 whether that agent takes calls.
@@ -38,10 +44,15 @@ you start it from another agent's conversation. The call keeps its own topic,
 conversation you are typing in: you can keep writing to another agent while you
 talk.
 
-1. Choose **Talk to Agnes**. The first time, your browser asks for the
-   microphone. Allow it. A small call bubble appears just above the page's
+1. Choose **Talk to Agnes**. The call bubble appears at once and says
+   **Connecting…**; the first time, your browser asks for the microphone and the
+   bubble says **Waiting for microphone permission…** until you allow it. If the
+   microphone is blocked, Agnes says so: allow the microphone for this
+   site in your browser's settings and try again. Clicking again or pressing ⇧⌘Space while
+   the call connects opens that call; it never starts a second one, and you
+   can be on only one call at a time. The bubble sits just above the page's
    message box, lined up with it (beside the menu on a page
-   without one, a bar across the bottom on a phone) and says **Listening…**; the
+   without one, a bar across the bottom on a phone) and says **Listening…** once connected; the
    agent does not greet you, just start talking. Agnes beside the page
    stays as it was.
 2. Ask out loud. The bubble shows the live caption on one line: what you say
@@ -97,8 +108,12 @@ the system default. When no microphone is left, connect one and the call
 picks it up, or choose another under **Sound settings**.
 
 Voice mode uses the chat's own tools, permissions and approval level, the
-same as when you type. The chat keeps your questions and the answers; no
-separate transcript is written.
+same as when you type. In a conversation with an agent, each call asks its
+questions in a side conversation of its own that starts from the end of your
+conversation, which keeps spoken answers quick and cheap. Each answer is
+posted back into your conversation with the question it answers, so you find it
+there and the agent knows about it when you next type. No separate transcript
+is written.
 
 ### Voice mode on any page
 
@@ -146,12 +161,31 @@ agent:
   are left out of it, and so are pages from other sites shown inside this one.
 - "Click New agent", "open the Runs tab", "go back", "scroll down".
 - "Type 'quarterly report' into the search": the words go into the field.
+- "Choose Don't remember": a radio option, a checkbox or a switch is found by
+  its visible label, and the whole option is highlighted.
+- "How many rows are in the absence table?": the table you name is matched
+  against the catalog even when you say it loosely. The voice says which table
+  it read, or, when two names fit, asks which one you mean.
+- "Make a workflow that e-mails the report to Jan": an e-mail address you
+  dictate is spelled back letter by letter before it is used; you can say your
+  own address or name a colleague from the directory instead. When the
+  workflow is saved, the voice tells you what was saved and whether it is on,
+  as the app recorded it.
 
 Before anything that cannot be undone, or that approves, sends, publishes,
 shares or deletes, the voice tells you what will happen and waits for your
 "yes". It clicks only after you have answered; the confirmation dialogs of the
 app stay as they are. An approval card in the conversation can be confirmed
 this way too. The call bubble and its buttons are never clicked by voice.
+Saving a new workflow as a draft, switched off, needs no "yes"; switching it
+on does. Saying goodbye never counts as a "yes".
+
+When the agent takes longer, the voice tells you within about 20 seconds that
+it does not have the answer yet, and again about every 30 seconds. When you
+name a table you cannot read, it tells you which data package holds it and
+whether you can add it yourself or need an admin to grant it. Asked where a
+setting is, it opens the page and outlines the setting itself, not the menu
+entry that leads there.
 
 ## Calling from the browser
 

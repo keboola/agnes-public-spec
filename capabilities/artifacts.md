@@ -45,7 +45,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 - An Editor invites a person by email as **Reader** or **Commenter** of one artifact for 7, 30, 90 days or a year.
 - A guest gets no Agnes account and sees nothing else. Sign-in uses a one-time emailed code valid for 15 minutes; a session lasts at most 12 hours and never past the invitation's end.
-- Guest reads are recorded under the guest's name, and the invitation says so. Artifacts with live data cannot have guests. Invitations are rate limited.
+- Guest reads are recorded under the guest's name, and the invitation says so. With Access analytics on, so are active time and scroll depth. Artifacts with live data cannot have guests. Invitations are rate limited.
 
 ### Comments, forms and decisions
 

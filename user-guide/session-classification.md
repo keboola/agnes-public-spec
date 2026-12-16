@@ -27,12 +27,17 @@ Your administrator sets an action for each category:
 - `record` stores the answer and changes nothing else.
 - `restrict` makes the conversation readable only by a super admin, and by you
   unless your administrator chooses otherwise.
+- `team` restricts it exactly like `restrict`, and also lets the Brain learn
+  from it: each fact is shared only with the groups that may know it, never the
+  conversation. It needs Brain Autopilot on and at least one domain with
+  sensitive groups; without them it is the same as `restrict`.
 - `erase` restricts it and erases its content from the server after a hold
   period, 7 days by default.
 - `off` does not use the category.
 
 A Yes on a category with no action restricts. Shipped actions: `personal` and
-`pii_high` erase, `mnpi` restricts, `secrets` records.
+`pii_high` erase, `mnpi` is `team`, `secrets` records. A conversation you restrict
+yourself, or one with memory turned off, is never learned from.
 
 ## Secrets
 

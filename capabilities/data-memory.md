@@ -58,7 +58,7 @@ Corporate memory (also called company memory, or the Brain) keeps an organizatio
 - Each answer is graded, together with how Agnes reached it; a miss comes with a diagnosis, and a suggested fix can be sent to memory review as a proposal. Scores can be compared run to run, and a changed figure that probably means the data moved waits for the admin to confirm instead of counting as wrong.
 - Available in the web app, the CLI and, read-only, through MCP. Admins can see expected answers and answers only for people they may view as.
 
-**In preview**: a company decision log, Brain pages that summarise a subject with a "Not settled yet" section, automatic sorting of remarks into briefs and data requests (Brain autopilot), and screening of automatically captured personal notes for sensitive topics.
+**In preview**: a company decision log, Brain pages that summarise a subject with a "Not settled yet" section, automatic sorting of remarks into briefs and data requests (Brain autopilot), sensitive knowledge per domain (an admin writes in plain words what is sensitive in a domain and which groups may know it; with Brain autopilot on, a sensitive fact reaches only the groups of the domains it belongs to, admins included, and in a conversation read by several people the agent uses only what all of them may know), and screening of automatically captured personal notes for sensitive topics.
 
 ## Governance and security
 

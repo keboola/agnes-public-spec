@@ -1123,6 +1123,15 @@ an instance setting without its parameters, and what the app answers
 comes back as untrusted data with the app's status code. Only the agents you
 allowed (**Limit to these agents**) can call it.
 
+To call an action from a CI job or another program, ask an admin for a
+service account with access to this app and
+call the REST API with its token. Agent
+access must be on and the description synced, as for agents, or the call
+answers `409 agent_access_off` or `409 agent_access_not_ready`. Such a call
+shows no approval card, so the token can run your write actions too. An admin
+can grant it only once they can reach your app, for example after you share it
+with a group they are in.
+
 A parameter may list its allowed values in `oneOf` (or `enum`), for example
 a JSON body. Agnes refuses any other
 value at call time with `422 invalid_parameter` (naming the `parameter` and what is

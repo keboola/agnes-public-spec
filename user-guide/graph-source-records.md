@@ -32,7 +32,9 @@ removes what has gone. People can then ask what depends on a table or a metric:
 
 - an artifact **uses** a table, or a metric, when the live data of its current version
   queries it
-- a metric is **computed from** the tables it names
+- a metric is **computed from** the tables it names, and from the tables its formula uses. In a semantic
+  model, a formula such as `SUM(orders.amount)` links the metric to the registered table behind the `orders`
+  dataset
 - an artifact, a skill or an organisational memory item **mentions** a table or a metric that it names
 
 Name matching is exact and needs no model. A distinctive name, such as `gold_orders`, counts
@@ -116,7 +118,8 @@ without a link.
 Each time someone reads the graph, Agnes asks whether that person may open
 the artifact, the table, the metric, the skill or the memory item the claim cites. A metric needs
 access to every table it names, as it does in the metric catalog, so a metric that names no table is
-visible to everyone. A plugin's skill needs a grant on the plugin, and a Store skill needs what the
+visible to everyone, even when its formula links it to one in the graph. Someone who can't read that table still
+sees that the metric uses a table, as an entity with no name. A plugin's skill needs a grant on the plugin, and a Store skill needs what the
 Store listing needs. A memory item needs what delivery needs, so someone who dismissed an item stops
 seeing its claims.
 

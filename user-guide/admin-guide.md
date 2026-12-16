@@ -118,8 +118,22 @@ longer need. `agnes admin resources` prints the same numbers.
 
 You can choose tables in the **+ Add source** flow, or open
 Tables to see every registered table. On Tables you can
-register more, and set each table's query mode and sync schedule. There are
-three kinds of table:
+register more, and set each table's query mode and sync schedule.
+
+To register Live tables from another Snowflake database, choose **Add another
+connection** in the Snowflake setup. Give it a name and enter the database as
+it appears in Snowflake, a warehouse, a Snowflake account role and the connection's own
+credential. Then pick tables there, or choose that connection from **Register
+table** in Tables. If the Snowflake schema and table name are already used for
+another registration, choose a distinct **View name** in Tables. Synced
+Snowflake copies use the default connection.
+
+The role you enter is the Snowflake session's primary role. For independent
+permissions, use service users with access limited to their respective roles,
+or use a Snowflake policy that limits secondary roles in each session.
+[Snowflake documentation on active roles](https://docs.snowflake.com/en/user-guide/security-access-control-overview#authorization-through-primary-role-and-secondary-roles).
+
+There are three kinds of table:
 
 - **Synced copies** (query mode `local` or `materialized`): the server keeps
   a copy on a schedule, and analysts can copy it to their laptops with
@@ -1341,8 +1355,11 @@ records a separate an instance setting approval with the
 collector address, dataset, and credential fingerprint. They apply it to the
 writable configuration on the server. The card reports
 whether that approval applies. With no matching approval it reports metadata
-only. The approved export includes the user message, final answer, and selected
-Brain lookup fields. Dash0 evaluates new spans and can send their selected
+only. While session sensitivity is on, or a Brain domain has groups for
+sensitive facts, traces carry no text at all, even with an approval: a trace
+leaves before Agnes knows whether the conversation is sensitive. Otherwise
+the approved export includes the user message, final answer, and selected Brain
+lookup fields. Dash0 evaluates new spans and can send their selected
 attributes to a judging model before redacting them for storage.
 
 Group by an instance setting and an instance setting to follow one turn.

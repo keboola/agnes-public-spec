@@ -22,7 +22,9 @@ Allow access with the Google account that matches your Agnes sign-in;
 if your company signs in to Google through the same single sign-on, you are
 usually not asked for a password again. If you decline within ten minutes, you
 still land where you were going; later, you land on Settings › Connections. Either
-way you can connect later.
+way you can connect later. Signing in to the Agnes app on your phone or
+desktop, to the CLI, or from an AI tool that connects to Agnes skips this
+step and goes straight back to the app.
 
 You need a Google account with the same email address as your Agnes
 account; Agnes refuses any other. If you do not have one, ask your
