@@ -45,7 +45,8 @@ else, **Copy request for your Entra admin** on the card copies these steps for t
 3. **Grant admin consent** for your organization. Microsoft grants this
    permission for the whole tenant; there is no way in Microsoft 365 to limit
    it to some people, so the limits below are what keeps the import to the
-   people you choose.
+   people you choose. Only a Global Administrator or a Privileged Role
+   Administrator can grant consent to Microsoft Graph application permissions.
 4. **Certificates & secrets › New client secret.** Copy the value now; it is
    shown once. Note its expiry date: the import stops when it expires.
 5. From **Overview**, copy the **Directory (tenant) ID** and the
@@ -64,7 +65,7 @@ Open **Admin › Instance settings › Integrations** and find the
    messages today, writing nothing. When the import is limited to Entra groups,
    it also reads the first page of each group's members, to check that each
    group exists in the tenant and that the group permissions return their names. When the connection fails, the answer says
-   what to fix. When it works but your own sign-in has no license or is not in
+   what to fix, including a Conditional Access policy in your tenant that blocks the app. When it works but your own sign-in has no license or is not in
    the tenant, it says so; that does not stop the import for others. You can
    test someone else only once the import reaches them (they are listed under
    People on the card).

@@ -303,22 +303,24 @@ sees your labels, the app's owner included, and anyone who can open the app
 can label it. A label is trimmed and lower-cased, 1 to 40 characters, and an
 app takes at most 20 of yours.
 
-In the Artifacts list, tick apps and use **Add my label** on the bar, just as
-for pages. A label on an app and the same label on a page are the same label: the
-**My labels** filter and its counts include both. From a terminal use
-`agnes app label`, and from an agent the `data_app_label` tool.
+In the **Apps** list your labels show on each app. Choose **Edit my labels…**
+in an app's **⋯** menu, or open its details panel, to add or remove them; the
+list changes at once. **Filter › My labels** shows only the apps with the labels
+you pick, all of them or any of them, and the choice stays in the page address.
+A label on an app and the same label on a page are the same label, so the
+label picker suggests both. From a terminal use `agnes app label`, and from an
+agent the `data_app_label` tool.
 
-While your administrator has this switched off, apps cannot be labelled and
-the filter lists only pages.
+While your administrator has this switched off, apps cannot be labelled.
 
 ## Putting an app in a space
 
 A [space](artifacts.md#spaces) can hold apps as well as artifacts,
 so you can keep related apps together the way folders keep artifacts together.
-Choose **Add to space…** from an app's ⋯ menu or its details panel on
+Choose **Add to Space…** from an app's ⋯ menu or its details panel on
 Apps. The dialog lists the spaces you can edit, with the ones the app
 is already in ticked: tick a space to add the app, untick it to take the app
-out. **New space** creates one on the spot.
+out. **New Space** creates one on the spot.
 
 You need to be an Editor of the space and able to open the app. Putting an app
 in a space never changes who can open it: people still need the app shared with
@@ -327,7 +329,7 @@ space holds an app they can't open, never its name. Apps in trash and drafts
 are left out; an app you restore from trash is back in its spaces.
 
 On Apps, every space that holds apps shows as a folder card with how many apps
-it holds. Click a folder, or pick **In space** in the filter, to see only that
+it holds. Click a folder, or pick **In Space** in the filter, to see only that
 space's apps. An app's details say which spaces it is in under **Part of**.
 
 From a terminal use `agnes artifact space add-app`, `remove-app` and `apps`;
@@ -726,8 +728,9 @@ A new table, or a column added to one, takes a short while to become
 queryable: the app can save rows into it right away, and the rows show up in
 queries once Agnes has refreshed its catalog. `agnes app tables show
 <slug> <table>` says when that refresh is still pending, also when a refresh
-could not read the table's data: the table then keeps answering queries as
-before, and the next refresh tries again.
+could not read the table's data or could not finish for some of the app's
+tables: those tables keep their place in the catalog, answer queries again as
+soon as their data can be read, and the next refresh tries again.
 
 An agent can save rows into the app's tables too, for example a scheduled agent
 that keeps a daily snapshot. Writing is its own choice, apart from reading: under
@@ -1467,7 +1470,9 @@ app-owned tables or files (above), not inside the app itself.
 When the server that runs the apps restarts or is rebuilt or replaced, an app
 it stopped goes to sleep instead of failing, and its next visit starts it again
 the same way it wakes from sleep. A pause-mode app starts afresh then, so its
-in-memory state is lost. An app that crashed is shown as failed and needs a
+in-memory state is lost. The same holds when putting an app to sleep or waking it
+takes the server longer than Agnes waits but still finishes: the app ends up
+asleep or running, not failed. An app that crashed is shown as failed and needs a
 redeploy.
 
 An always-on internal app, or an internal app using pause mode, restarts briefly

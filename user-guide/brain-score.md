@@ -51,6 +51,18 @@ A run stops at its budget. Its cost counts every answer together with the gradin
 
 Choose **Stop run** to cancel. Answers already graded stay, answers still running are marked **Skipped**, not failed, and the run has no score.
 
+## Ask through another agent
+
+A run asks through each person's default agent. From the command line you can name one agent instead, for example to see whether the knowledge graph improves the answers:
+
+1. The person you measure as creates two agents that are the same except for **Knowledge graph**. A new agent is limited by default, so open every access mode. With `agnes agent create "Graph on" --slug graph-on`, then `agnes agent update graph-on --plugins-mode all --connections-mode all --tables-mode all --memory-mode all`, and the same for `graph-off` with `--graph-mode none` added. `agnes agent list` shows their ids.
+2. Run the set once through each agent, one after the other: `agnes brain-score run SET --agent ID --yes`.
+3. Compare them: `agnes brain-score compare RUN --against RUN`.
+
+An agent answers only as its owner, so a run with an agent asks as that one person and lists everyone else as left out. The owner is also left out, with the reason, when the agent is limited to some tables, tools, connections or memory, is paused, or the owner may not use it. An agent on the tools-only runtime is refused. The agent never gives a run more than the person's own access; its other settings, such as instructions and model, apply, so keep them the same on both agents. Someone who may not see the agent cannot run with it, and reads `hidden` in place of its id on its runs.
+
+The change on a run, the arrows in its grid and `compare` without `--against` look at the previous run of the same agent. The score in the set list and the Brain menu counts only runs without `--agent`. The set page opens on the newest run whichever agent it asked through, so run the set without `--agent` last when others read the score there.
+
 ## Read the grid
 
 The set page shows the score of the last run, its change since the run before, the cost, and a grid of questions by people. Open a cell to see the answer, how Agnes got there, and, for an answer that is not right, why it missed.
@@ -119,7 +131,7 @@ An answer never counts when the person says it is wrong or doubts it, rates it n
 
 ## What only the command line does
 
-Version 1 of the pages leaves three things to the command line: comparing any two runs, putting questions in a new order, and asking a question several times (`--repeats`, 1 to 5; the question is right only when every repeat is right, and its points are averaged).
+Version 1 of the pages leaves four things to the command line: comparing any two runs, asking through another agent, putting questions in a new order, and asking a question several times (`--repeats`, 1 to 5; the question is right only when every repeat is right, and its points are averaged).
 
 ## From the command line
 
@@ -129,6 +141,7 @@ Version 1 of the pages leaves three things to the command line: comparing any tw
 
 - `--budget USD` stops the run at that cost, from 0.01 to 10000. Without it the instance's default is used.
 - `--persona NAME` asks as that person only; repeat it for more.
+- `--agent ID` asks through that agent, as its owner only (see **Ask through another agent**).
 - `--json` prints the result for scripts.
 
 **Exit codes.** `run` exits 0 when the run finished and nothing leaked, 1 when an answer leaked, and 2 when the run did not finish (stopped, cancelled or incomplete), a request was refused or failed, or the command was typed wrongly. `compare` exits 0 when the two runs are comparable and no answer newly leaks, 1 when an answer leaks now that did not before, and 2 when the runs are not comparable, a request failed or the command was typed wrongly. A first run has nothing to compare with and does not fail `run`.
@@ -136,7 +149,7 @@ Version 1 of the pages leaves three things to the command line: comparing any tw
 **Follow a run.**
 
 - `agnes brain-score runs list SET` lists the runs of a set; `runs show RUN` shows one, and `--attempt ID` shows one answer; `runs cancel RUN` stops it.
-- `agnes brain-score compare RUN` shows the answers whose grade changed against the previous finished run, or against `--against RUN`. Two runs compare only when both finished with a score on the same questions and people.
+- `agnes brain-score compare RUN` shows the answers whose grade changed against the previous finished run of the same agent, or against `--against RUN`. Two runs compare only when both finished with a score on the same questions and people.
 - `agnes brain-score drift confirm ATTEMPT --version N` and `drift reject ATTEMPT --version N` decide an **Answer changed**; N is the version of the expected answer you looked at, so a decision made on an older one is refused.
 
 Answers and expected answers stay hidden unless you may view as that person; the command says so and shows `content hidden`. Answers are kept as long as the instance keeps chats; once a conversation is removed, its transcript is gone.

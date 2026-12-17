@@ -89,7 +89,9 @@ Admins, and members of a group that holds the **Usage and telemetry** ability
 (Grant access on the group's card on Access, under **Administration**,
 **Activity**). Holders find **Telemetry** and **Adoption** in their own
 navigation, and reach the same numbers with `agnes admin telemetry` and the
-`admin_telemetry_*` MCP tools. **View** shows adoption, tool and skill use,
+`admin_telemetry_*` MCP tools; the Adoption figures, daily series and top users are
+`agnes admin telemetry adoption`, `adoption-series` and `adoption-top-users` and the
+`admin_adoption_*` MCP tools. **View** shows adoption, tool and skill use,
 AI cost by person and model, and telemetry health; **Manage** also prunes
 usage events older than the retention window. What lets someone read a
 conversation stays with admins: the raw usage export, questions answered by

@@ -180,9 +180,17 @@ version and `agnes update` says so ("agnes was removed; rolled back to
 ..."). If even that fails, the message ends with the command that brings the
 CLI back. After an install the CLI starts the new version once to check it,
 and waits up to a minute for it (30 seconds on Windows when the update
-finishes after the command exits): a slow first start is not treated as a
-failed install. A version that exits with an error or reports the wrong
-version number is replaced by the one you had at once. On macOS or Linux:
+finishes after the command exits, and a second 30 seconds if it does not
+answer): a slow first start is not treated as a failed install. A version that
+exits with an error or reports the wrong version number is replaced by the one
+you had at once, and the one you had is checked the same way. If neither runs,
+the next `agnes` command says the CLI needs a reinstall.
+
+The automatic updates (at session start and in the background) do not install
+a version that failed this check again until the server offers another one.
+The next `agnes` command says once that the update failed and which version is
+skipped. `agnes self-upgrade` and `agnes update` run in a terminal still try
+it. To reinstall on macOS or Linux:
 
 *(Technical example omitted from the public copy.)*
 

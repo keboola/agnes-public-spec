@@ -395,19 +395,33 @@ ID or an email), attach an access policy to the table.
     `{package_id}`, `{table}`, `{user_email}` and `{reason}` are filled in, URL-encoded, and the host cannot contain one.
     The reader's table shows **Request opened**.
   - `webhook`: Agnes POSTs JSON `{package_id, tables, user, reason,
-    requested_at}` to an instance setting (https only, under the same
+    requested_at}` to an instance setting, the **Webhook address** you
+    set with the signing secret on the **Access request webhook** card under
+    **Connections** (https only, under the same
     egress rules as agent webhooks, up to three attempts, every attempt audited
     as an instance setting). The body is signed: the
     `x-agnes-signature` header is `sha256=` and the hex HMAC-SHA256 of the raw
-    body with the secret you store with `agnes admin access-requests
-    webhook-secret-set` (or the REST API; it
-    is never shown again). Answer 2xx with a JSON body; the reader sees the id and, if it is https, the link. Any
+    body with the secret you store under **Connections › Access request
+    webhook** on the same settings page (**Set secret…**, **New secret…**,
+    **Remove…**), with `agnes admin access-requests webhook-secret-set` or with
+    the REST API; it is never shown again.
+    An http address is accepted only for a host in **Hosts allowed on a
+    private network**. To let the package's owners decide, build a service workflow
+    as in Let package owners decide access requests. Answer 2xx with a JSON body; the reader sees the id and, if it is https, the link. Any
     other answer, a refused address or a timeout shows the reader an error and
     lets them try again.
   - One open request per reader, package and table; a declined request does not
     block a new one. The reason is plain text of at most 500 characters. A reader
     files a request from a signed-in browser session, a CLI login token or a
     personal token.
+- **List packages not shared with a person.** Turn on **List packages not shared
+  with a person, so they can request access** (an instance setting,
+  off by default) under **Access policies** to list every production data package a
+  reader is not shared with in their Library as **Not shared with you**, with
+  **Request access** in its details. Everyone then sees the name and description of
+  every production package. It works only while an instance setting is
+  `url` or `webhook`. Off, a reader can request access only from a package they
+  already see.
 - **Reporting a decision.** the REST API
   with a JSON body closes the request. A declined request shows to the
   reader as **Declined** with the note (plain text, up to 500 characters). It
@@ -421,8 +435,9 @@ ID or an email), attach an access policy to the table.
 - **Package owners propose access.** An admin can name an **owner group** on a data
   package (`agnes admin data-package edit <package> --owner-group <group id>`, or
   `owner_group_id` on the REST API); any group works,
-  including one synced from your identity provider. The owner group is set through
-  the API or the CLI, not in the web UI. Naming an owner group gives it no access to
+  including one synced from your identity provider. In the web, pick it under
+  **Owner group** in the package's Access section when you create or edit the
+  package; **No owner group** clears it. Naming an owner group gives it no access to
   the package: it only lets its members propose who the package is shared with,
   whether or not they can read it themselves. Sharing the package with the
   whole workspace is not part of a proposal and stays as it is. A system group

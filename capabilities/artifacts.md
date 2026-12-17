@@ -82,7 +82,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 ### Pages and Spaces
 
 - **Pages**: extra Markdown or HTML pages inside one artifact, each with its own versions; they share the artifact's access. A page tree, with pages under one another, is in preview. Page links survive link rotation; backlinks and a page map show how pages connect. Agents can read and replace one section of a page.
-- **Spaces**: an artifact acts as a homepage for several independently shared artifacts; artifacts can belong to several Spaces and Spaces can nest. Membership grants no access to a member's content.
+- **Spaces**: an artifact acts as a homepage for several artifacts, and Spaces can nest. A document can live in one Space: everyone who can open the Space can read it, and its owner sees who gains access before moving it in. Every other listing is a shortcut that gives nobody access.
 - A Space can show an authored homepage or an automatic overview, breadcrumbs that follow the reader's route, and a map showing the reader's role on each item. For people who are signed in, the map also lists the titles of documents placed directly in the Space that they cannot open, never their content. Visitors without sign-in see only what they can open. An admin can turn the map off.
 
 ### Covers and link previews

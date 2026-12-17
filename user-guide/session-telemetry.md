@@ -243,6 +243,14 @@ and tool inputs are included is set on your device by your organization, not
 by you. Cowork has no `/agnes-private` command, so a Cowork session cannot be
 marked private from inside it.
 
+### Agents on your Mac
+
+When the server takes them, the macOS app itself sends the conversations with your agents
+on your Mac, without `agnes telemetry enable`. The page then says so
+before the first message, and you can keep the conversation private there; if it says nothing, nothing is sent. `agnes push`
+never takes these sessions. Removing the conversation removes its sessions from Agnes as well,
+and `agnes mark-private --session <id>` removes everything that conversation sent.
+
 ## Who can read it
 
 You, in your Activity center, and the administrators of this
