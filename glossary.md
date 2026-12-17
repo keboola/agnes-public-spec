@@ -84,9 +84,9 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 **Artifact Decision**: A record on one Artifact of something decided about it: what was decided and why, its outcome (accepted, rejected or deferred), who decided and when, and the comments it came from. Editors record them and every reader sees them.
 
-**Artifact edit** *(in preview)*: A change applied to one version of an HTML Artifact by edit operations, such as replacing a piece of text, and published as its new version, leaving the rest of the page as it was.
+**Artifact edit**: A change applied to one version of an HTML Artifact by edit operations, such as replacing a piece of text, and published as its new version, leaving the rest of the page as it was.
 
-**Artifact fetch** *(in preview)*: A call an Artifact's live data makes to a read-only tool of a connected MCP source, as each reader with their own sign-in, whose rows the report's queries then read. Only tools an admin approved for reports can be fetched.
+**Artifact fetch**: A call an Artifact's live data makes to a read-only tool of a connected MCP source, as each reader with their own sign-in, whose rows the report's queries then read. Only tools an admin approved for reports can be fetched.
 
 **Artifact handover**: An admin moving the Artifacts a person owns, usually a deactivated person, to another active owner, with the result listed per Artifact. Existing sharing stays.
 
@@ -96,7 +96,7 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 **Artifact viewer** *(in preview)*: The page in Agnes where an Artifact is read and managed: the document on the whole screen with a slim bar of actions and a side panel of Comments, Versions, Decisions and Details.
 
-**Asset** *(in preview)*: An image, video, audio clip or file stored once for an Artifact and shown by its pages, so the same file is never stored twice for that Artifact.
+**Asset**: An image, video, audio clip or file stored once for an Artifact and shown by its pages, so the same file is never stored twice for that Artifact.
 
 **Attribute**: A named value an entity or a relationship carries, such as a company's revenue or a person's role in an engagement. Which attributes each type has is defined by the ontology.
 
@@ -404,7 +404,7 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 **Library Folder**: A Collection shown in Library > Files, where people can open it and manage its documents.
 
-**Live cursors** *(in preview)*: The pointers and names of signed-in readers shown to others reading the same version of the same Artifact document, with a reading-now list in the reader menu. A reader appears only after choosing Show my cursor.
+**Live cursors**: The pointers and names of signed-in readers shown to others reading the same version of the same Artifact document, with a reading-now list in the reader menu. A reader appears only after choosing Show my cursor.
 
 ## M
 
@@ -640,9 +640,9 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 **Source Record** *(in preview)*: A table, metric, artifact, skill, plugin, agent or memory item that a claim cites as its evidence instead of a document. Whether you can see the claim depends on whether you can access that object.
 
-**Space** *(in preview)*: A thematic published place with its own stable link that connects independently shared Artifacts. An Artifact, including another Space, may belong to several Spaces, and membership grants no access to its contents.
+**Space**: A thematic published place with its own stable link that connects independently shared Artifacts. An Artifact, including another Space, may belong to several Spaces, and membership grants no access to its contents.
 
-**Space map** *(in preview)*: A reader's navigation view of a Space: its nested Spaces, member Artifacts and their Pages, the reader's current location and their own access, as a tree beside the document or a full-screen map.
+**Space map**: A reader's navigation view of a Space: its nested Spaces, member Artifacts and their Pages, the reader's current location and their own access, as a tree beside the document or a full-screen map.
 
 **Spending Allowance** *(in preview)*: A person's daily and monthly limit on what agents may spend on their behalf.
 

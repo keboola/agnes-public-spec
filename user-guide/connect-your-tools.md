@@ -36,6 +36,10 @@ These steps happen inside the other tool, so its menus may move between
 versions. The guide on Use Agnes in your AI tool always has the
 current wording.
 
+Your admin chooses which tools the setup page offers, can add your
+organization's own instructions above the steps, and can remove the page. If a
+tool you use is missing from it, ask them.
+
 ## Check that your assistant uses an approved skill
 
 The guide includes a Skills over MCP check for supported clients. The connection, skill discovery and a successful answer are separate steps. In a new conversation, leave the regular SharePoint connector and the Agnes connector enabled if your team uses both. Ask a real question that names neither connector, such as “Who approves exceptions to the purchasing policy?”

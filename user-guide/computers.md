@@ -36,6 +36,26 @@ Where your administrator has turned on links for refused sites, an agent whose b
 
 If the computer was made from an out-of-date image, it has no browser: the computer's page and the agent panel say **This computer has no browser**, and the agent is told it has none. Agnes builds a new image on the host; once it is ready, restart the computer (**Reset** keeps your files and logins).
 
+## Working on your own ChatGPT plan
+
+If your administrator offers it to you, you can work with your own agents on your own ChatGPT plan. At the top of the agent's conversation, **In Agnes** and **On my computer in Agnes** say where you are and take you to the other place. Each place has its own conversation. The line under the message box says where your next message goes and who pays for it.
+
+The first time, choose **Continue with ChatGPT**. Agnes makes a computer called **My plans**, which can take a few minutes, and shows a code and a link to OpenAI's sign-in page. Copy the code, open the link, sign in there and enter the code. It is valid for 15 minutes, and the page gives you a new one when it expires. Agnes never sees your password. Enter the code only on a page of openai.com.
+
+Good to know:
+
+- **It goes on without you.** Close the page or your laptop and come back on any device; the answer waits there. Signing out of Agnes is different: the agent goes on, but can't use your Agnes data for that message any more. A sleeping computer wakes up with your message.
+- **The agent works without asking there.** It runs commands, installs programs and uses the internet on that computer. In Agnes it can only read, with your access. What it reads goes to OpenAI under your plan.
+- **One message at a time.** Your computer works on one message for all your agents. **Stop** ends the work, also while the computer still starts or your message is still on its way. If the agent has already finished, you get the answer.
+- **Nothing beyond your plan without your yes.** If your ChatGPT account can be charged for more than its plan, or Agnes can't read that, it asks you before anything is sent, and again when the account, its limit or the credits change, or when Agnes couldn't read them after the last message.
+- **The conversation is yours, the session is recorded.** Only you see the conversation in Agnes: your messages, the answers and what kind of steps the agent took. The whole session, with commands and their output, also goes to Agnes's session records, like a session you send from your own Claude Code or Codex, where you and Agnes administrators can read it. Turn on **Keep this conversation private** before the first message and it stays out of there. It can't be changed later.
+- **Files stay on the computer.** Ask the agent to put what you need into its answer.
+- **Models**: pick one under the agent's name. The list is what your plan offers.
+
+In the panel beside the conversation you see which ChatGPT account is signed in and how much of the plan is used, and you can **Sign out**. On Computers, **My plans** is marked **My plan**: no agent can be assigned to it and it has no snapshots. **Reset** keeps your sign-in; **Remove** deletes it with the files on that computer, and your agents no longer remember those conversations, though you can still read them. If your administrator stops offering this to you, the agent's panel still lists your conversations. You can sign out there or on **My plans** in Computers.
+
+An agent can't work on your plan when it may use only part of what you can reach, has its own rules for its tools, or follows an artifact for its instructions. Its schedules, Slack and connections stay in Agnes, paid by your company.
+
 ## Saved logins
 
 You can save a login for a site on the computer so your agents can sign in to it without the password appearing in the conversation or in their tools. Save one with `agnes computer login add <computer> --origin example.com --username you@example.com`; the password (at least 4 characters) is asked for without being shown, and goes to Agnes's vault. `agnes computer logins <computer>` lists them (site, label and username, never a password) and `agnes computer login remove <computer> <login>` removes one. Agents can no longer sign in with a removed login; its password is kept encrypted for 30 days so Agnes can still hide it if it shows up in a conversation, then deleted, and removing the computer deletes it at once. Saved logins belong to the computer, so every agent working on it can ask for them; an agent working on another of your computers cannot.

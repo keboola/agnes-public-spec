@@ -225,7 +225,10 @@ it** dropdown, the same one a data package uses for Optional and Automatic;
 raising a sensitive ability to Manage asks first. The ability's ⋯ menu revokes
 it, with the same confirmation as revoking any other grant.
 
-Not every ability can be given yet. Today **Feature switches** works; one that
+Not every ability can be given yet. Today these work: **Feature switches**,
+**Data catalog**, **Lake snapshots**, **Semantic layer**, **Brain quality**, **Library
+administration**, **Apps and artifacts administration**, **Workspace content**,
+**Usage and telemetry**, **Maintenance** and **Issue reports**. One that
 does not work yet is listed in Grant access with "We're working on this. It
 can't be given yet." and cannot be chosen. The same refusal comes from the CLI
 and the API, so no group can hold an ability that would start working later
@@ -245,7 +248,15 @@ Administration abilities are never given to Everyone: the Everyone card has no
 Abilities or Administration section, Grant access for Everyone does not offer
 them, and the API refuses them. Admins keep everything they can do today; an ability only lets people who are not admins do one part of
 it. What a holder of Feature switches sees is on
-[Feature switches](admin-feature-switches.md).
+[Feature switches](admin-feature-switches.md). The others:
+
+- **Data catalog** and **Semantic layer**: [Data catalog and Semantic layer abilities](admin-data-abilities.md).
+- **Brain quality**: [Brain Score](brain-score.md).
+- **Library administration**, **Workspace content** (Prompts and the News editor): the [admin guide](admin-guide.md).
+- **Apps and artifacts administration**: [Artifacts](artifacts.md).
+- **Usage and telemetry** (Telemetry and Adoption): [Usage reporting](usage-reporting.md#who-can-see-usage).
+- **Lake snapshots** and **Maintenance**: [restoring and lake tables](admin-storage-restore.md#who-can-run-this).
+- **Issue reports**: [issue reporting](admin-issue-reporting.md#who-can-work-the-queue).
 
 The same ability can be read from the resource side: open
 Access by resource and look under

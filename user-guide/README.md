@@ -40,17 +40,22 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Skills and plugins](skills-and-plugins.md): Find, add and build the skills, plugins and agent templates that teach Agnes how your team works.
 - [Skill review findings](skill-guidelines.md): What each advisory finding on a skill means, why it matters and how to fix it.
 - [Artifacts](artifacts.md): Publish a report, dashboard or write-up as a document with a stable link, share it with the right people, and collect comments on it.
+- [Page links and backlinks](artifact-page-links.md): See which pages of an artifact link to a page, and which pages it links to.
+- [Images, video, audio and files](artifact-assets.md): Store images, video, audio clips and files for an artifact, show them on its pages and see how much room is left.
+- [Edit one section of a page](artifact-page-sections.md): Read the outline of a page and one section of it, and replace a section of a Markdown page without sending the whole page.
+- [Properties on a revision](artifact-revision-properties.md): Attach a small map of your own fields, such as a kind or an owner, to each revision of an artifact or page.
 - [Sharing an artifact from the chat](artifact-sharing-from-chat.md): Ask the chat to share an artifact with a person or a group, change their role, and undo it.
 - [Handing an artifact to someone else](artifact-ownership-offers.md): Offer an artifact you own to another person; it changes hands only when they accept, and you stay an Editor.
 - [Publishing an artifact on a schedule](artifact-scheduled-publishing.md): Let a nightly job or a CI pipeline publish a new version of the same artifact under a service account, so the link never changes and nothing depends on one person.
 - [Report actions: define your own action](report-actions.md): Let a report open a ready-made chat with one of your agents, with your task and the reader's own numbers already written in.
+- [Seeing who else is reading an artifact](artifact-live-cursors.md): See the cursors and names of colleagues reading the same document, choose whether yours is shown, and turn it off for an artifact.
 - [Data apps](data-apps.md): Host a small web app — a dashboard, a form, an internal tool — next to your data, built with Agnes's help and shared with the people who need it.
 - [Your computer](computers.md): A persistent machine of your own, with files, a browser and Docker, where your agents do their work and where you can watch them.
 
 ## Using Agnes in your tools
 
 - [Connecting your AI tools](connect-your-tools.md): Use Agnes from Claude Code, Cursor, VS Code and other MCP clients with one connector URL.
-- [Connecting Claude Desktop, Claude.ai, ChatGPT and Gemini Enterprise](connect-cloud-assistants.md): Add Agnes as a connector to an assistant that runs in its vendor's cloud.
+- [Connecting Claude Desktop, Claude.ai, ChatGPT, Microsoft 365 Copilot and Gemini Enterprise](connect-cloud-assistants.md): Add Agnes as a connector to an assistant that runs in its vendor's cloud.
 - [The Agnes CLI and Claude Code](cli-and-claude-code.md): Install the agnes command-line tool, work with your data from Claude Code, and keep your workspace up to date.
 - [Chatting with Agnes in Microsoft Teams](teams.md): Find the Agnes bot in Teams, link your Teams account once, then ask questions in a 1:1 chat or by mentioning it in a channel. Send new to start over and stop to stop an answer.
 - [Using Agnes from Codex](using-agnes-from-codex.md): Set up Agnes for the Codex command-line tool, trust its hooks once, and run agnes commands and upload sessions from a Codex workspace.
@@ -78,8 +83,10 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Admin guide: the directory](admin-directory.md): How to import where people sit in the company, what the import file holds, how a plan is checked by guards, applied and reverted, how to refresh it from a job, how to check what people and the Activity center see, and how to keep it current.
 - [Feature switches](admin-feature-switches.md): Turn features on and off for the instance, as an admin or as a member of a group that holds the Feature switches ability.
 - [Admin guide: setting up issue reporting](admin-issue-reporting.md): How issue reporting runs on your instance, how triage sends each report to the right team, and what you agree with your operator.
+- [Data catalog and Semantic layer abilities](admin-data-abilities.md): What a member of a group that holds the Data catalog or Semantic layer ability can see and change.
 - [Admin guide: the database backend](admin-database-backend.md): Where your instance keeps its application state, how to move it between DuckDB and Postgres from the admin page, and how to cancel or follow a migration.
 - [Admin guide: setting up the Microsoft Teams bot](admin-teams.md): What to create in your Microsoft tenant for the Teams bot, and where to enter its app ID, tenant ID, app type and app password in Agnes.
+- [Admin guide: importing Microsoft 365 Copilot conversations](admin-m365-copilot.md): Let Agnes learn from your people's Microsoft 365 Copilot chats the way it learns from Claude Code and Codex sessions. What to create in your Microsoft tenant, what to enter in Agnes, how to limit who is imported and how often.
 - [Admin guide: Google MCP servers (Gmail, Calendar, BigQuery and more)](admin-google-mcp.md): How to create the Google OAuth client that Google's Workspace MCP servers accept, with "Use this client for an AI-powered agent" turned on, and connect Gmail, Google Calendar, Chat, Drive, Docs or Sheets; and what Google BigQuery needs instead.
 - [Admin guide: handing over a leaver's artifacts](admin-artifact-handover.md): Move the artifacts a deactivated person owns to someone else, and what stays the same and what needs setting up again.
 - [Admin guide: serving your instance on your own domain](admin-custom-domain.md): How to move Agnes to an address on your organization's domain, what your DNS team and your operator each do, and what changes for your users.

@@ -87,7 +87,8 @@ in again:
 
 *(Technical example omitted from the public copy.)*
 
-You can also repeat step 1 of **Set up your tools** on Home. In a
+If Home still offers the terminal setup, you can also repeat step 1 of
+**Set up your tools** on Home. In a
 Claude Code workspace, Agnes warns you at the start of a session when
 your token is about to expire.
 
@@ -97,7 +98,8 @@ inactive MCP connection, reconnect from your MCP client.
 
 If your personal access token expires during `agnes init`, the CLI points you
 to `/setup` on your instance. The setup guide directs you to **Set up your tools**
-on Home to get a fresh token.
+on Home to get a fresh token. If that section is not there,
+create one in Settings › API & CLI.
 
 Your tokens are listed under **Personal access tokens** on your
 Settings, where you can create new ones and revoke old
@@ -126,7 +128,8 @@ installed CLI version takes effect the next time you run `agnes` or start a
 Claude Code session.
 
 If `agnes` isn't found at all, add `~/.local/bin` to your `PATH` or reinstall
-it using **Set up your tools** on Home.
+it using **Set up your tools** on Home, or **Manual install** on
+the CLI install page if that section is not there.
 
 On Windows a new CLI version can only be installed while nothing runs from the
 installed one, and every open Claude session runs `agnes mcp` from it. When the
@@ -151,7 +154,8 @@ are. On macOS or Linux:
 *(Technical example omitted from the public copy.)*
 
 On Windows, repeat the CLI step of **Set up your tools** on
-Home.
+Home. If your admin removed that step, follow **Manual install** on
+the CLI install page.
 
 Then run `agnes --version`. If it still shows the old version, an older copy
 installed with pip or pipx comes first on your `PATH`. Remove it with

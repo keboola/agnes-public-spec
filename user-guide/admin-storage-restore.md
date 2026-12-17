@@ -10,6 +10,25 @@ object storage and files live in a storage bucket. On any other instance the
 commands below answer that they are not available. Your operator sets the
 profile up; you do not change it here.
 
+## Who can run this
+
+Admins, and members of a group that holds the ability for that part (Grant
+access on the group's card on Access, under **Administration**):
+
+- **Lake snapshots** (under **Data**). **View** lists a lake table's snapshots.
+  **Manage** also brings a lake table back to a snapshot and deletes a custom
+  connector's table. Neither can be undone, which is why this is its own
+  ability.
+- **Maintenance** (under **Instance**). **View** lists background jobs and
+  scheduled jobs and the cache warm-up state; what a job was given and its
+  error show as `withheld`. **Manage** also reconciles storage,
+  warms the cache and runs the retention and blocked-bundle purges. A restore or
+  drop that takes longer than a minute keeps running; following its job needs
+  Maintenance View.
+
+Starting a job, the database backend state and anything that runs code on the
+server stay with admins.
+
 ## After the database is restored
 
 Restoring the Postgres database returns the rows to an earlier moment. The

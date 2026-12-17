@@ -56,7 +56,8 @@ Agnes is one harness reached from many places. The same person, with the same ac
 
 - Two MCP servers: a local one started by the CLI for local data, and a hosted HTTP MCP server on the instance.
 - The hosted server exposes the platform's tools (data catalog and queries, semantic layer, collections and documents, memory, artifacts, data apps, agents, notifications and admin tools for admins; workflows, wallet and monitoring where those previews are on), plus connected third-party tools in passthrough mode, all filtered by the caller's grants.
-- Cloud assistants connect as a custom connector with browser sign-in and consent: Claude Desktop, Claude.ai, ChatGPT; Gemini Enterprise with a registered client.
+- Cloud assistants connect as a custom connector with browser sign-in and consent: Claude Desktop, Claude.ai, ChatGPT; Gemini Enterprise with a registered client; Microsoft 365 Copilot once the company's Microsoft administrator has added Agnes to their tenant.
+- Admins choose which AI tools people get setup steps for, add their own instructions, or remove the setup page.
 - Admins can see MCP usage per client (for example Claude Code, Cursor, a Claude connector).
 - An identity-aware proxy can assert the signed-in person for cloud agents that cannot do OAuth themselves (admin-enabled).
 

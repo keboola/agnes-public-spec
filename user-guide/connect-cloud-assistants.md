@@ -1,4 +1,4 @@
-# Connecting Claude Desktop, Claude.ai, ChatGPT and Gemini Enterprise
+# Connecting Claude Desktop, Claude.ai, ChatGPT, Microsoft 365 Copilot and Gemini Enterprise
 
 Add Agnes as a connector to an assistant that runs in its vendor's cloud.
 
@@ -18,6 +18,21 @@ else. That is expected. Check your Connectors list first, because an admin may
 already have added Agnes for the whole workspace. If it isn't there, the
 Claude.ai and Claude Desktop guides have a **Copy request for your admin**
 button with a ready-made message you can send.
+
+## Microsoft 365 Copilot
+
+There is nothing to install and no connector URL to copy. Your Microsoft 365
+administrator adds the Agnes agent for your organization. After that, each
+person:
+
+1. Opens [Microsoft 365 Copilot](https://m365.cloud.microsoft), chooses
+   **Plugins** or **Agents** in the left pane, and picks Agnes.
+2. Asks a first question, signs in to Agnes with their work account when
+   Copilot asks, and allows access.
+
+If Agnes is not in the list, ask your Microsoft 365 administrator to make
+the agent available to you. The setup page shows these steps when your
+Agnes admin has ticked Microsoft 365 Copilot for it.
 
 ## Gemini Enterprise
 

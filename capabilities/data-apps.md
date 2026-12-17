@@ -51,6 +51,7 @@ Agnes hosts small web applications next to the organization's data: interactive 
 
 - Before an owner-identity app is shared broadly, Agnes asks for confirmation, names the data packages that carry row-level rules, and records the confirmation in the audit log; it never switches the identity by itself. Adding a collaborator to an app that reads the owner's (or a service account's) data also asks the owner to confirm first.
 - Owner and viewer apps stop reading data while their owner's account is deactivated, until it is reactivated or the app is transferred. Where BigQuery reads as each person, a viewer app receives rows, never the person's cloud credentials.
+- Keep related apps together in a Space, the same place that groups artifacts: on the Apps page each Space shows as a folder that narrows the list to its apps. Putting an app in a Space never changes who can open it; a person who can open the Space but not an app sees only a count, never its name.
 
 ### Agent access to app data (in preview)
 

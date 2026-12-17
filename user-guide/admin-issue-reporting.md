@@ -8,6 +8,23 @@ Agnes sends each issue report to whoever should answer it: one of your
 teams, your admins, or your operator's support team. How people file and
 follow a report is in [Reporting a problem](reporting-a-problem.md).
 
+## Who can work the queue
+
+Admins, and members of a group that holds the **Issue reports** ability (Grant
+access on the group's card on Access, under **Administration**, **Activity**).
+**View** lists the queue with each report's status, responder and details, and
+reads triage health, responder history and the rubric (`agnes admin issue list`,
+the `issue_queue_list` MCP tool). Opening a report from the queue shows its
+status, details and replies (`agnes admin issue show <id> --queue`, the
+`issue_queue_get` MCP tool); what was sent with the report, its screenshots,
+participants and the reply box stay with admins and the report's team.
+**Manage** also resolves a report from that page, marks it as waiting on its
+reporter, releases it from the support tracker and edits the triage rubric. A report session analysis filed on its own, and a report from a
+page about other people's conversations or the audit log, stay out of a
+holder's queue: they need Other people's conversations or Audit log. The
+conversation behind a report and the Issue Connectors, with their tokens, stay
+with admins.
+
 ## Two ways to run it
 
 **Coordinators** are the group of your people who take every report no team

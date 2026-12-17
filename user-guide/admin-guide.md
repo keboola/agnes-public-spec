@@ -706,6 +706,14 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
 
 ## 7. Skills, plugins and tools
 
+Members of a group that holds the **Library administration** ability find
+Marketplaces and Submissions in their own navigation. At
+View they read them; at Manage they also sync marketplaces, turn plugins off
+and on, and review submissions. Adding, editing or deleting a marketplace,
+removing a plugin's grants and the template-share queue stay with admins,
+because a marketplace holds the access token of its repository and grants
+decide who gets a plugin.
+
 - Marketplaces: register the git repositories of
   Claude Code plugins and skills that the instance ingests. They sync
   nightly, and you can sync one on demand. Grant plugins to groups from
@@ -937,6 +945,18 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
   you fix the repository and sync again. The same tab binds an agent's system
   prompt to a file in the repository, so the prompt follows that file on
   every sync.
+
+  **Who can open Prompts and the News editor.** Admins, and members of a
+  group that holds the **Workspace content** ability (Grant access on the
+  group's card on Access, under **Administration**, **Instance**). Holders
+  find **Prompts** in their own navigation. At **View** they read the prompts
+  and the news versions, with the reason they cannot change them; at
+  **Manage** they also edit the install and workspace prompts, bind them to a
+  file in the template repository, and write, publish and unpublish
+  news (`agnes admin news`). The **Repository** tab, linking or removing the
+  repository and its access token, agent prompt bindings, the facts
+  extraction prompt (what it extracts reaches company memory) and the default
+  numbers on Home stay with admins.
 - Submissions: the skills, plugins and agent
   templates people upload to the store, with their review state. One search
   box finds a submission by its name, version or submitter's email; every
@@ -1005,12 +1025,12 @@ owns it, in the same layout as Apps: cards or a table, switched from
 **Display**, with the same quick look panel (select a card or press Space on it).
 Each app shows its state (running, deploying, sleeping, stopped, failed, linked
 or in trash), who owns it, how often it was opened (for every hosted app when
-**Count opens of artifacts and apps** is on, otherwise only when its owner
+**Count opens of artifacts and hosted apps** is on, otherwise only when its owner
 switched on usage tracking), when it was last used with how many days it has been
 unused, and whose data it reads; the table has **Last used** and **Data identity**
 columns and the panel adds the number of collected tables and when and by whom an
 app was moved to trash. When **Count opens
-of artifacts and apps** is on, **Apps** in the Activity menu shows opens,
+of artifacts and hosted apps** is on, **Apps** in the Activity menu shows opens,
 different people and last opened for every app, for the window you pick at the top
 (today since midnight UTC, or the last 7, 30, 90 or 365 days). Search it by name, slug or owner, filter by state, where it runs, owner or
 type, and order it by days unused, name or owner from **Display**; it shows
@@ -1065,6 +1085,44 @@ values are invalid (`hidden_invalid_keys`) or their keys are unknown
 comments, including when you save the export with `--out`. With `--json`,
 the lists are on stderr only.
 
+### Choose what the tool setup page shows
+
+People connect Agnes to their AI tool on one setup page. You decide what is
+on it in Integrations, under **AI tool
+setup**:
+
+- **Tools on the setup page:** tick only the tools your organization uses, for
+  example only Microsoft 365 Copilot, and people see steps for nothing else.
+  Microsoft 365 Copilot starts unticked, because its agent has to be added in your
+  Microsoft 365 tenant first.
+- **Your own setup instructions:** text you write in Markdown, shown above the
+  steps.
+- **Show the tool setup page:** turn it off to remove the page, its Help menu
+  entry, its Getting started step and the links to it. New people then start on
+  the home page.
+
+These settings change only what the page shows. A tool that is already
+connected keeps working, and what people can read still depends on their access.
+
+### Turn artifacts on (technical)
+
+Artifacts are turned on by whoever runs the server, not in Instance settings.
+An instance needs:
+
+- the Postgres app-state backend;
+- a reader address, a host name of its own that is different from the
+  instance's main address, set as an instance setting in a server file;
+- a route for that host in the proxy in front of the server and a certificate
+  that covers it. The bundled proxy does not read a server file: it takes the
+  host from a server setting in `.env`;
+- an object store for the documents, set under an instance setting;
+- an instance setting, then a restart. When the environment sets
+  a server setting, that value wins over the file, so change it there.
+
+The steps for each kind of installation are in a server file,
+a server file and a server file of the
+source repository.
+
 ### Copy the whole setup to another instance (technical)
 
 `agnes admin setup export <folder>` writes this instance's setup into a folder
@@ -1101,6 +1159,20 @@ when hosted apps are off on this instance.
 The settings history lists changes that were saved. A request that was refused,
 for example one from a signed-in person who is not an admin, changed nothing and is not
 listed there; it stays in the Audit log with its status.
+
+Everything about artifacts is in one area, **Artifacts**.
+The settings most instances change come first: public links, guests, exporting
+a whole artifact, live cursors, open counts, the Space map, Ask Agnes, and
+the personal agent with its monthly budget. Under **Advanced settings** the rest
+is grouped by what it does: Sharing & access, Privacy & activity, Editing &
+publishing, AI assistance, Personal agent, Notifications & updates, Reports &
+live data, Data from MCP tools, Spaces & import, Sheets, Files & ZIP, and
+Previews & rendering. Artifacts themselves are turned on where the server is
+deployed: see [Turn artifacts on](#turn-artifacts-on-technical).
+Open counts and screenshots also cover hosted apps. The search model, shared
+with collections, stays under **Integrations**, and file storage under
+**Server & operations**. A saved link to a setting or a connection that has
+moved opens it in the area where it is now.
 
 Use **Search settings** on the overview or inside an area to find settings by
 label, key prefix or related words. Search keeps letters and numbers from any
@@ -1214,14 +1286,12 @@ open reports at once.
 **Report numbers from connected tools.** A report that shows each reader
 their own data can also take numbers from an MCP tool, such as Linear's
 issue list or GitHub's pull request search, called as each reader with
-their own sign-in. It is off until you do two things in
-Instance settings:
-
-1. Turn on the feature switch `artifact_mcp_live_data`.
-2. Add each tool reports may call to **MCP tools reports may fetch from**
-   (an instance setting), written `source/tool`, for example
-   `linear/list_issues`: the source's name in Agnes and the tool's own
-   name. The list starts empty, so no tool is allowed until you add one.
+their own sign-in. You decide which tools in
+Instance settings: add each tool reports may call to
+**MCP tools reports may fetch from** (an instance setting), written
+`source/tool`, for example `linear/list_issues`: the source's name in
+Agnes and the tool's own name. The list starts empty, and an empty list
+means no report fetches anything, so it is also how you turn this off.
 
 A listed tool is used only while it is a tool in passthrough mode (called
 live, not materialized into tables), enabled, and recorded
@@ -1230,8 +1300,8 @@ MCP sources is **Read-only** or **Marked read-only**, or
 set with `agnes admin mcp tool update <tool_id> --no-mutating`), and only for an
 enabled source where each person signs in with their own account. A tool that can change data is
 refused even for admins. Reports that already use a tool stop showing its
-numbers the next time they are opened after you remove it from the list,
-disable it, or turn the switch off. The limits are in the same place:
+numbers the next time they are opened after you remove it from the list
+or disable it. The limits are in the same place:
 **MCP tool fetches per report** (default 10), **Pages per MCP tool fetch**
 (10), **Rows per MCP tool fetch** (10,000), **Largest MCP tool fetch**
 (5 MiB), **Largest MCP tool fetches per refresh** (20 MiB) and **MCP tool
@@ -1523,7 +1593,7 @@ its feature is switched on.
 
 ### Search model
 
-**Search model**, under **Integrations → Advanced settings → Artifact search** in
+**Search model**, under **Integrations → Advanced settings → Search** in
 Instance settings, picks the model that lets search rank
 by meaning. **BGE-small** and **BGE-M3** are built into Agnes and run on your
 server. **Keboola GPU** is a model service run by Keboola.
@@ -2386,7 +2456,12 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   Agnes workspace, not Codex or other folders (see
   [Session telemetry](session-telemetry.md)).
 - Artifacts: how artifacts are used, exposed and
-  rendered, shown while Artifacts is on. Pick a window of 7, 30 or 90 days;
+  rendered, shown while Artifacts is on. Members of a group that holds the
+  **Apps and artifacts administration** ability open it, and Apps
+  usage, from their own navigation: at View they read the overview and the
+  Inventory with titles and owners, never content; at Manage they also queue
+  failed previews again. Turning off a public link and handing over or
+  purging someone else's artifacts or apps stay with admins. Pick a window of 7, 30 or 90 days;
   every number says what it counts and when it was read, and a gap says
   "not measured" rather than 0. **Attention** lists what needs you (a stalled
   preview queue, an unreachable artifact store, artifacts of deactivated

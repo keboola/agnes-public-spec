@@ -260,6 +260,24 @@ From the Agnes CLI:
   schedule for it already exists, or in an agent shared with you. It needs
   the Postgres app-state backend, like schedule proposals.
 
+- **Let it tell you when something happens:** after your agent does
+  something whose answer comes later, such as an email to support, it may ask
+  "Shall I let you know when support replies?". Answer yes, or react with 👍,
+  and it sets that up: a schedule that waits for the reply instead of running
+  at set times, shown in **When it runs** as "Once, when something changes in
+  Gmail" (or the service it watches). You can also ask for one yourself, for
+  example "tell me when the invoice thread gets an answer". Every two minutes
+  Agnes looks at what the agent chose to watch, without the agent and
+  without using its budget; the agent runs only when that has changed. If the
+  change is not what you are waiting for, the run stays quiet and the wait
+  goes on. Once the agent has told you, the schedule removes itself; if
+  nothing comes within 14 days it ends on its own. It watches only with a tool
+  that reads, never one that sends or changes something, and it creates the
+  schedule the same way as a time-based one: at **YOLO mode** or **Auto mode**
+  at once with **Undo**, at **Always ask** on a card. It needs the Postgres
+  app-state backend, and an admin can switch it off with the
+  `agent_event_routines` switch.
+
 - **Ask your agent to change them:** where the chat card is switched on, say
   in plain words what you want about the agent's schedules: "move the morning
   report to 8:16", "pause the weekly digest", "resume it", "delete the Friday

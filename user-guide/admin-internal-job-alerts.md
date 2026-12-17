@@ -90,3 +90,26 @@ the new details.
   ones, and up to a day for memory questions to people.
 
 Postgres only.
+
+## Collections without embeddings
+
+When the Collection embedding backfill fails, or finishes and leaves passages
+without an embedding, every admin also gets one Inbox item per affected
+Collection, named after it. Search finds those passages by words only.
+
+- One item per Collection, however many passages it has and however often the
+  backfill runs. Items stay open across a restart and are not sent again.
+- A passage counts after an hour without an embedding, so a fresh upload does
+  not alert. A passage that still has a vector of an earlier model does not
+  alert either.
+- No new item is opened while the backfill is working through its backlog. An
+  item closes once its Collection has an embedding for every passage, or the
+  Collection is deleted.
+- When many Collections fail at once, the alert webhook gets one message that
+  lists them. At most 100 Collections have an open item at a time.
+- With no embedding model configured the backfill does not run, so nothing is
+  opened or closed.
+
+`agnes admin search-models check` lists every Collection with its share of
+embedded passages, the model and its dimension, and the passages that have a
+vector of another model only.

@@ -8,7 +8,7 @@ Audience: administrators.
 
 **Brain Score** tells you whether Agnes gives the answers you expect, and why it does not when it misses. You keep a **set** of questions, write the answer you expect for each in plain words, and choose the people the questions are asked as. A run asks every question as every person, grades each answer and how Agnes got there, and stores a score you can compare with the last run.
 
-Open Brain Score from Brain. Only admins use it.
+Open Brain Score from Brain. Admins use it, and so do members of a group that holds the **Brain quality** ability: at View they read sets and runs, at Manage they also write sets and questions and start runs. A member who is not an admin asks only as themselves: they can add only themselves as a person a set is asked as, and the expected answers of other people stay hidden. Harvesting questions from conversations stays with admins, and so does the set of harvested questions: a member does not see it.
 
 ## Write a set
 

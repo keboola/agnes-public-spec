@@ -37,9 +37,13 @@ Google asks a person to confirm some actions in Gmail, Calendar and its other Wo
 such as sending an email, moving one to the trash or reading items that came from outside your
 organization. For those the approval card is that confirmation: it shows what Google asks, and when
 you choose **Allow**, Agnes confirms that one call to Google. Such a card always waits for a
-person. When Google asks to confirm an action that ran without a card, the action does not happen,
-and the agent's next try asks for your OK on a card. When Google asks to confirm a read, such as opening one spreadsheet, only that same read asks
-on a card from then on, not every read of the tool.
+person. In **Auto mode** and **YOLO mode**, Agnes answers Google's question for you when the
+action is not critical, such as reading a Gmail thread that holds a reply from outside your
+organization: the chat, and a schedule or a routine that waits for a reply, go on without a card.
+At **Always ask**, when Google asks to confirm an action that ran without a card, the action does
+not happen, and the agent's next try asks for your OK on a card. When Google asks to confirm a read,
+such as opening one spreadsheet, only that same read asks on a card from then on, not every read of
+the tool.
 
 The same Google question reaches you outside Agnes too, when Claude Code or another MCP app
 calls Google through Agnes's MCP server. An app that can ask you shows Google's question with
@@ -52,7 +56,9 @@ the call's subject or summary, then who it goes to, so two calls of one tool rea
 answered in the browser** in the app if it still asks, or ask the agent to try the same call again;
 that try goes through once within 15 minutes. Closing the question in the app without an answer is not **Don't allow**: Google does not run the call, and the question keeps waiting in your Inbox. The question waits 15 minutes, only for the person whose Google
 account the call uses, and never allows more than that one call: trying the same call again while it
-waits brings back the same question.
+waits brings back the same question. A service account has no person to answer it: an admin can
+let Agnes answer it for that account instead (see
+Service accounts).
 
 Under its sentence the card says in one line why it asks:
 
@@ -67,6 +73,11 @@ Under its sentence the card says in one line why it asks:
   allowed the step, but its answer was late, so the card asks you instead. Choose **Allow** to go on.
 - "Critical actions always need your OK, at any approval level": the action is one of the critical
   ones, such as sending an email or sharing with everyone.
+- "Google asks a person to confirm this, so it needs your OK at any approval level": the action is
+  not critical, but Google asked a person to confirm it, for example a Gmail search that reads mail
+  from people outside your organization. It shows at **Always ask**; in Auto mode and YOLO mode
+  Agnes answers such a question for you. Your Google Workspace admin decides which actions
+  Google asks to confirm.
 
 Choose **Allow** to let the agent go ahead, or **Deny** to stop it. Nothing happens until you
 answer. Where your admin lets people choose how much agents may do without asking, a card can also

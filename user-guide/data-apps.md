@@ -311,6 +311,29 @@ for pages. A label on an app and the same label on a page are the same label: th
 While your administrator has this switched off, apps cannot be labelled and
 the filter lists only pages.
 
+## Putting an app in a space
+
+A [space](artifacts.md#spaces) can hold apps as well as artifacts,
+so you can keep related apps together the way folders keep artifacts together.
+Choose **Add to space…** from an app's ⋯ menu or its details panel on
+Apps. The dialog lists the spaces you can edit, with the ones the app
+is already in ticked: tick a space to add the app, untick it to take the app
+out. **New space** creates one on the spot.
+
+You need to be an Editor of the space and able to open the app. Putting an app
+in a space never changes who can open it: people still need the app shared with
+them, and anyone who can open the space but not the app sees only that the
+space holds an app they can't open, never its name. Apps in trash and drafts
+are left out; an app you restore from trash is back in its spaces.
+
+On Apps, every space that holds apps shows as a folder card with how many apps
+it holds. Click a folder, or pick **In space** in the filter, to see only that
+space's apps. An app's details say which spaces it is in under **Part of**.
+
+From a terminal use `agnes artifact space add-app`, `remove-app` and `apps`;
+from an agent the `artifact_space_app_add`, `artifact_space_app_remove` and
+`artifact_space_apps` tools.
+
 ## Alerts for your app
 
 When your administrator has turned **Alerts** on, the owner of an app is told

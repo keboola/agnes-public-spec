@@ -14,6 +14,11 @@ only want to ask questions from an assistant you already use, the
 
 ## Setting it up
 
+Your admin can leave the command line out of the setup page, or remove the page.
+If **Set up your tools** or its **Terminal & data agent** tab is not on Home,
+follow **Manual install** on the CLI install page instead, here and wherever
+this page sends you to Home.
+
 The guided setup is in **Set up your tools** on Home, under the
 **Terminal & data agent** tab. It takes about five minutes:
 

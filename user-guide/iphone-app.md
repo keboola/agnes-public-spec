@@ -399,6 +399,55 @@ answers an approval or a question card.
   and speech recognition. If you said no, the app shows a short note with a
   link to Settings.
 
+### Talking to an agent in the car (CarPlay)
+
+On iOS 26.4 or later, Agnes appears on a CarPlay screen. Tap it and
+choose an agent; the car screen shows only the agents' names. Then just speak.
+
+When your admin has turned on voice mode, it is a natural conversation: the
+agent speaks with a natural voice, answers briefly, says what it is doing while
+it works, and you can interrupt it by speaking. Where the car's sound does not
+allow that, use the microphone button instead. See
+[Calling an agent](voice-calls.md). Otherwise, or when your voice
+minutes are used up, Agnes listens, repeats your question so you know what
+it heard, tells you where it is looking, then reads the answer with your
+iPhone's voice and listens again. It says so when the natural voice is not
+available or when you are already on a call somewhere else. When the minutes run out during a
+conversation, the agent says goodbye and the conversation ends.
+
+The natural voice needs your permission once, because your voice itself is then
+sent to the server: Agnes asks the next time you open the app on your
+iPhone. Until you allow it, the car uses your iPhone's voice.
+
+- **Same conversation.** It is the agent's main conversation, the same one you
+  see on your iPhone, so you can read it later.
+- **Nothing to read while driving.** The car screen never shows the answer, only
+  whether Agnes is listening, thinking or answering.
+- **Ending.** Tap the cross or the back button. Agnes also ends the
+  conversation when you stay silent. The microphone button silences
+  the agent while it speaks, so you can ask again. Without voice mode it also
+  stops the agent's work on your question.
+- **Approvals.** Nothing you say in voice mode counts as a yes while you drive.
+  A change that needs your approval is not made during the call. Agnes
+  tells you whether the approval waits in your Inbox, where you decide on your
+  iPhone later, or whether you need to ask again when you have stopped. While an
+  approval waits, the agent gets no further request, but Agnes can still
+  look things up. Without voice mode
+  Agnes tells you that the agent needs your confirmation and ends the
+  conversation.
+  If you have not allowed sharing with AI yet, Agnes says so,
+  and the question waits for you when you open the app on your iPhone.
+- **Where your voice goes.** In voice mode your voice goes through your
+  Agnes server to the speech model your instance uses, and the minutes
+  count toward your voice limits. Agnes does not keep the audio. Without
+  voice mode your iPhone turns your words into text, as in dictation.
+- **Language and audio.** In voice mode Agnes speaks the language set for
+  the agent or for you, otherwise your dictation language, and keeps the car's
+  audio, so the radio is silent until you end the conversation. Without voice
+  mode it uses your dictation language and the best voice for that language installed
+  on your iPhone; iOS offers better ones to download in the accessibility
+  settings for spoken content.
+
 ### What an answer can show
 
 Answers look the way they do on the web:

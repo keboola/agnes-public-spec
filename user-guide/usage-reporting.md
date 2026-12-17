@@ -83,6 +83,19 @@ person the days they opened Home and how many items they opened from it. The
 page names people the same way its other tables do. Opening an item counts;
 approving or answering it right on Home is not counted separately.
 
+### Who can see usage
+
+Admins, and members of a group that holds the **Usage and telemetry** ability
+(Grant access on the group's card on Access, under **Administration**,
+**Activity**). Holders find **Telemetry** and **Adoption** in their own
+navigation, and reach the same numbers with `agnes admin telemetry` and the
+`admin_telemetry_*` MCP tools. **View** shows adoption, tool and skill use,
+AI cost by person and model, and telemetry health; **Manage** also prunes
+usage events older than the retention window. What lets someone read a
+conversation stays with admins: the raw usage export, questions answered by
+generated SQL, single AI calls, chat feedback, chat cost per session, page
+journeys, identity assignment and reprocessing sessions.
+
 **Data access**
 
 - A table refused to you on a query, a catalog read, a snapshot or a data

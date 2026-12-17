@@ -32,15 +32,15 @@ How it works for the user:
 
 Status: available. Faster opening of per-reader reports, prepared per-reader numbers and report actions that hand a reader's numbers to an agent are in preview.
 
-### Data from connected tools (in preview)
+### Data from connected tools
 
 What it gives the organisation:
-- Reports are not limited to warehouse tables: a certified query can read inputs from a connected tool.
+- Reports are not limited to warehouse tables: a report can read rows from a connected tool an admin listed for reports, and a certified query can read inputs from one (in preview).
 - Each reader's rows are fetched with that reader's own sign-in to the source.
 
 How it works for the user: it works only in per-reader reports, never with shared data. A reader who is not connected to the source sees a link to connect instead of numbers.
 
-Status: in preview.
+Status: available once an admin lists the tools; the list starts empty. Connected tools in certified queries are in preview.
 
 ### Per-reader data and row rules
 
@@ -82,7 +82,7 @@ How it works for the user:
 1. The owner adds a webhook address, picks events and sends a test before saving.
 2. A reader clicks the watch control and picks a channel once.
 
-Status: webhooks and watches are available. Read and expiry events for watch managers, Artifact updates, comment reply emails and Google Chat delivery are in preview.
+Status: webhooks and watches are available, with read and expiry events for whoever manages the artifact. Artifact updates, comment reply emails and Google Chat delivery are in preview.
 
 ### Measuring reading
 
@@ -101,14 +101,14 @@ Status: available, opt-in per artifact.
 
 What it gives the organisation:
 - Any artifact can be presented as slides, also on a phone.
-- Live cursors: signed-in readers of the same version see each other's pointer and how many people are reading now (in preview).
+- Live cursors: signed-in readers of the same version see each other's pointer and how many people are reading now; an admin can turn them off.
 - A browser editor with a private working copy (in preview).
 
 How it works for the user:
 1. A reader opts in to showing their cursor; position is never stored and an Editor can turn cursors off per artifact.
 2. Presenting starts from the document menu.
 
-Status: presenting is available; live cursors and the browser editor are in preview.
+Status: presenting and live cursors are available; the browser editor is in preview.
 
 ### Asking Agnes about a report
 
@@ -125,7 +125,7 @@ Status: available, enabled per artifact by an Editor.
 What it gives the organisation:
 - Agents create and change whole reports through MCP tools and the CLI, under their person's access.
 - Text-only edits leave markup, styles and scripts untouched and return a receipt (in preview).
-- Composed artifacts keep content, data, design and behaviour apart; the owner can lock design and scripts so no person or tool changes them while text and numbers still can (in preview).
+- Composed artifacts keep content, data, design and behaviour apart; the owner can lock design and scripts so no person or tool changes them while text and numbers still can.
 - One call gives an agent an artifact's outline, decisions, comments, links, versions and queries (in preview).
 
 How it works for the user:
@@ -177,9 +177,9 @@ Status: in preview.
 What it gives the organisation:
 - Reader, Commenter and Editor roles for people and groups; everyone signed in or a public link with an optional password and access end dates.
 - Access requests, and guests from outside the organisation invited by email to one artifact (in preview).
-- Spaces that group artifacts without granting access (in preview).
+- Spaces that group artifacts without granting access.
 
-Status: available; the single Share dialog, guests, Spaces and role choice on access requests are in preview.
+Status: available; guests are in preview.
 
 ### Number verification (in preview)
 
@@ -200,7 +200,7 @@ Status: in preview.
 | User filters, row-level security | Per-reader data with row and column rules | Same when readers hold table access; plus a security check per version |
 | Embedded credentials | Service account for shared data | Same; plus an admin-set audience |
 | Creator / Explorer / Viewer | Reader / Commenter / Editor on each artifact | Different: no one-to-one mapping. Tableau site roles are licence capabilities; Agnes roles apply to one artifact. A Commenter cannot change a report, only an Editor can; anyone allowed to create artifacts can have an agent build a separate one |
-| Projects and permissions | Sharing, groups, Spaces (in preview) | Different: Spaces organise artifacts but grant no access; access is granted to each artifact |
+| Projects and permissions | Sharing, groups, Spaces | Different: Spaces organise artifacts but grant no access; access is granted to each artifact |
 | Certified data source | Verification status per number, Check numbers (in preview) | More: verification per number shown |
 | Subscriptions | Watches, webhooks, Artifact updates (in preview) | Less: no scheduled snapshot email |
 | Data-driven alerts | Webhooks and watches on document events | Less: no threshold alerts on numbers |

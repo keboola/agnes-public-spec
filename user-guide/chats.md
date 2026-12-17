@@ -415,9 +415,9 @@ When Agnes is busy or your connection drops, opening a conversation can
 fail to load its earlier messages. The conversation then says "Couldn't load
 the earlier messages in this conversation. Nothing is lost." at the top, with
 a **Retry** button. Nothing was deleted, and an answer that is being written
-keeps arriving below. Press **Retry** to load the earlier messages again; if
-an answer is still being written, they load once it finishes. Agnes also
-tries again by itself after each answer finishes.
+keeps arriving below. While Agnes cannot be reached, the page keeps
+trying by itself, also while an answer is being written, and the note goes
+away as soon as the earlier messages load. Press **Retry** to try at once.
 
 ### If the model for a chat can't be confirmed
 
@@ -432,7 +432,8 @@ message tries the model again.
 On an instance with durable answers on, which is the default when Agnes runs on
 Postgres, an answer that is being written when Agnes restarts, or when the server running it is lost, ends
 as interrupted. You keep the part that had been written, and the conversation
-shows it marked as interrupted. When the server running it is lost, the part
+shows it marked as interrupted. After a restart the mark says "The server restarted at this point", or "The
+server restarted before the answer began" when nothing had been written yet. When the server running it is lost, the part
 you keep is what had been saved, which can miss the last few seconds you saw
 on the page; the page reconnects by itself and shows it. Your question is not sent again by itself, so
 ask it again if you still need the answer. Work the answer had already done in
@@ -444,9 +445,9 @@ conversation at a time, so a page that reaches the wrong server waits and
 retries for up to two minutes before it asks you to reload.
 
 A message that had not started yet, for example because its computer was still starting, is not lost:
-Agnes starts it as soon as it is back, as long as it is back within two minutes of the restart. A
-message that could not start in time is marked "Not answered", also after you reload the page, with
-Send again to send it once more.
+Agnes starts it as soon as it is back, and it gets a fresh two minutes to start from then, as long as
+Agnes is back within fifteen minutes of the restart. A message that could not start in time is marked
+"Not answered", also after you reload the page, with Send again to send it once more.
 
 ### If the server running your conversation is lost, or your files cannot be saved
 

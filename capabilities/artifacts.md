@@ -31,15 +31,17 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 - Editors can make an older version current and compare any version with the current one, including side by side with changed blocks highlighted.
 - **Draft / Final** status with a **Valid until** date and expiry reminders. Status never controls who can read; an admin can turn Draft/Final off for the instance.
 - Readers are told when a newer version appears; a wall-screen mode follows new versions and refreshes live data no faster than the author allows. **Present as slides** works from the document menu.
+- **Live cursors**: signed-in readers of the same version see each other's pointer and who is reading now. Nobody is shown until they choose to be; an Editor can turn it off per artifact, an admin for the instance.
+- **Open counts**: everyone who can see an artifact or a hosted app sees how many times and by how many people it was opened, without names; an admin can limit this to items whose owner tracks readership.
 
 ### Sharing and access
 
 - Three roles for groups and people: **Reader** (reads; comments while commenting is open to everyone), **Commenter** (always comments), **Editor** (publishes versions, changes settings, handles comments).
 - **Who can open the link**: listed people and groups only, **everyone signed in**, or a **public link** without sign-in. The owner can set a **password** on a public link and **rotate the link**, retiring the old address for good.
 - **Access end dates** on the public link, on everyone-signed-in access, on a group or on a person; afterwards that route is closed on every path (web, API, agents, anonymous readers).
-- **Access requests**: a signed-in person asks the owner with a short message; the owner approves (as Reader) or declines from the artifact page. Choosing the role when approving, and deciding directly from the request email, are in preview.
+- **Access requests**: a signed-in person sees who owns the artifact (never the owner's email), who the request goes to and when it was last updated, and asks with a short message. The owner picks the role or declines, from the artifact page or the request email, which changes nothing until the owner confirms.
 - Owners can share from the chat ("give the Sales group edit access") with an Undo card; making an artifact public or open to everyone still needs an approval card.
-- Shares notify people by email, Slack, Telegram or Google Chat where set up. A single Share dialog and a focused settings layout are in preview.
+- Shares notify people by email, Slack, Telegram or Google Chat where set up. **Share** opens one dialog with access requests, people, groups, roles and the link. A focused settings layout is in preview.
 
 ### Guests from outside the organization (in preview)
 
@@ -64,21 +66,24 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 - **Verified numbers** (in preview): a query can use an approved metric or a certified query; numbers count as verified only while the approval stands and the data is traceable and fresh. Readers open **Check numbers** for the proof and can **Request certification**.
 - Report components (KPI card with target, table, chart, provenance), reader filters the metric owner allows, reader-chosen date ranges and parameters, click-to-filter. A filter can only narrow, never widen, what a reader sees.
 - Author-set refresh interval within an admin floor; per-query row limits that show an error instead of partial data; a per-query data status view.
-- In preview: numbers from connected tools fetched with the reader's own sign-in, per-person data approvals for shared data, prepared per-reader numbers visible only to that reader, staying on the last approved version while a new one is checked, and report actions that pass numbers to an agent the reader may run.
+- **Numbers from connected tools**: a per-reader report can take rows from tools such as Linear or GitHub, fetched with the reader's own sign-in. Only read-only tools an admin listed can be used; the list starts empty.
+- In preview: per-person data approvals for shared data, prepared per-reader numbers visible only to that reader, staying on the last approved version while a new one is checked, and report actions that pass numbers to an agent the reader may run.
+
+### Precise edits and render
+
+- Precise text edits to HTML artifacts (markup and scripts untouched) with a receipt; composed artifacts keep text, data, design and behaviour apart, and the owner can **lock the look**.
+- **Render**: a headless-browser check at desktop, tablet and phone sizes reporting console errors, failed requests and whether live data loaded, run with the requester's own access. It needs a renderer on the instance; without one, editing and publishing still work.
 
 ### Editing in the browser (in preview)
 
 - Write or edit Markdown in the browser; changes live in a private, auto-saved **working copy** until published. **Edit with Agnes** rewrites or shortens selected text.
-- Precise text edits to HTML artifacts (markup and scripts untouched) with a receipt; composed artifacts keep text, data, design and behaviour apart, and the owner can **lock the look**.
-- **Render**: a headless-browser check at desktop, tablet and phone sizes reporting console errors, failed requests and whether live data loaded, run with the requester's own access.
-- **Agent content grants**: the owner lets a named agent edit content without any authority over sharing or settings; grants can be revoked.
 - **Sheets**: spreadsheet artifacts with formulas and `.xlsx` import and download.
 
-### Pages and Spaces (in preview)
+### Pages and Spaces
 
-- **Pages**: extra Markdown or HTML pages inside one artifact, each with its own versions, in a page tree; they share the artifact's access. Page links survive link rotation; backlinks and a page map show how pages connect. Agents can read and replace one section of a page.
-- **Spaces**: an artifact acts as a homepage for several independently shared artifacts; artifacts can belong to several Spaces and Spaces can nest. Membership grants no access: readers see only members they can open, without hidden ones being revealed.
-- A Space can show an authored homepage or an automatic overview, breadcrumbs that follow the reader's route, and a map showing the reader's role on each item.
+- **Pages**: extra Markdown or HTML pages inside one artifact, each with its own versions; they share the artifact's access. A page tree, with pages under one another, is in preview. Page links survive link rotation; backlinks and a page map show how pages connect. Agents can read and replace one section of a page.
+- **Spaces**: an artifact acts as a homepage for several independently shared artifacts; artifacts can belong to several Spaces and Spaces can nest. Membership grants no access to a member's content.
+- A Space can show an authored homepage or an automatic overview, breadcrumbs that follow the reader's route, and a map showing the reader's role on each item. For people who are signed in, the map also lists the titles of documents placed directly in the Space that they cannot open, never their content. Visitors without sign-in see only what they can open. An admin can turn the map off.
 
 ### Covers and link previews
 
@@ -87,7 +92,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 ### Watches, webhooks and artifact updates
 
-- **Watch** any artifact you can read to get new versions and comments in a channel you choose (your own agent or a URL). The owner never sees who watches.
+- **Watch** any artifact you can read to get new versions and comments in a channel you choose (your own agent or a URL); whoever manages the artifact can also watch reads and expiry. A channel's name, timing and receiver URL can be changed later. The owner never sees who watches.
 - **Webhooks** for owners and Editors on new versions, comments, reads, expiry and (with certified queries, in preview) re-certification of a used certified query; deliveries are signed and go only to HTTPS addresses on the public internet.
 - **Artifact updates** (in preview): Agnes follows artifacts you took part in, messages you only about changes that matter, and sends a daily digest. It reads only what you can read and never changes an artifact.
 
@@ -106,10 +111,14 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 - An admin creates a service account and a time-limited token, shown once and renewable only from an admin's signed-in session. A job then publishes a new version of the same artifact on every run, so the link never changes and nothing depends on one person's account.
 
-### Assets, export and import (in preview)
+### Agent content grants
+
+- The owner lets a named agent edit content without any authority over sharing or settings; grants can be revoked.
+
+### Assets, export and import
 
 - Store images, video, audio and files per artifact, deduplicated by content.
-- Export a whole artifact as a ZIP readable in any Markdown editor or Obsidian, with versions, pages, comments, form answers and decisions, and import it on another Agnes instance. Sharing, passwords, webhooks and live-data settings are not carried; imported authors appear as "Originally ..." and are not linked to local accounts.
+- Export a whole artifact as a ZIP readable in any Markdown editor or Obsidian, with versions, pages, comments, form answers and decisions, and import it on another Agnes instance. An admin can turn this export off for the instance. Sharing, passwords, webhooks and live-data settings are not carried; imported authors appear as "Originally ..." and are not linked to local accounts.
 
 ### Ownership, trash and restore
 
@@ -161,5 +170,5 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 - Artifacts is off until an admin enables it per instance.
 - It needs the Postgres app-state backend, an object store for documents (S3-compatible bucket, Google Cloud Storage, or local disk on a single host) and a separate host name with TLS for the reader host. A store failure stays inside Artifacts.
 - The same code runs on the managed cloud and on a customer's own infrastructure.
-- Public links, guests, Draft/Final, live-data limits and refresh floors are instance settings changed at runtime without a restart.
-- In preview (off until an admin turns them on): Pages and Spaces, the browser editor, Edit with Agnes, text edits and render, Sheets, guests, the single Share dialog with role choice on access requests, verified numbers, Artifact updates, comment reply emails, meaning-based search, Nearby artifacts, Content review, Recently opened, assets, export and import, offline copies on iPhone, embeds, live cursors, per-person data approvals, prepared numbers, live data from connected tools, and fallback to the last approved version.
+- Public links, guests, live cursors, open counts, the Space map, Draft/Final, live-data limits and refresh floors are instance settings changed at runtime without a restart.
+- In preview (off until an admin turns them on): the page tree, the browser editor, Edit with Agnes, Sheets, guests, verified numbers, Artifact updates, comment reply emails, meaning-based search, Nearby artifacts, Content review, Recently opened, offline copies on iPhone, embeds, per-person data approvals, prepared numbers, and fallback to the last approved version.
