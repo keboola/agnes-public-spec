@@ -1159,7 +1159,9 @@ when hosted apps are off on this instance.
 
 The settings history lists changes that were saved. A request that was refused,
 for example one from a signed-in person who is not an admin, changed nothing and is not
-listed there; it stays in the Audit log with its status.
+listed there; it stays in the Audit log with its status. `agnes admin config history`
+and the MCP tool `admin_settings_changes` read the same list with your own token or
+Claude connector; an agent run cannot read it.
 
 Everything about artifacts is in one area, **Artifacts**.
 The settings most instances change come first: public links, guests, exporting
@@ -2405,6 +2407,10 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   such entries; the run's `tool_denials` count keeps the full number. Filter
   the action an instance setting to count refusals per day, or run
   `agnes admin activity --action chat.tool_denied --since 24h`.
+  For what changed rather than every row, `agnes admin activity summary`
+  (or `--period this_week`) lists the newest changes with who changed what,
+  before and after, and a count per action; the MCP tool `activity_summary`
+  answers the same for your own assistant.
 - Service workflows: the workflows that run for
   the whole instance and the jobs Agnes runs on its own schedule, with
   each job's last run (point at it to see the last failure). A failing job also lands in your

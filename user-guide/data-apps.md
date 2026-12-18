@@ -545,9 +545,10 @@ Only the latest matching answer listens for commands such as showing more
 detail. If the card suggests a question, review it and choose **Send question**
 or **Cancel**. The surrounding answer stays available if the card cannot load.
 
-In **Settings → Apps**, choose the published app. A choice such as the default
-month saves automatically and applies to everyone who uses the app, including
-assistants. To undo a change, select the previous value.
+**Settings → Apps** lists the shared settings of every published app you own.
+A choice such as the default month saves automatically and applies to everyone
+who uses the app, including assistants. To undo a change, select the previous
+value.
 
 Ask an admin to enable **Agents read hosted apps**, which is off by default.
 The app needs synced agent access and must describe the setting or card. Cards
@@ -560,10 +561,12 @@ access. Here is an example for an app that shows orders.
 
 *(Technical example omitted from the public copy.)*
 
-This version supports one setting with two to six choices and one card. Declare an app table named
-`preferences` with a text column matching the choice key. Each save appends
-a row. The named view must take no arguments and return one row with the
-current value in that column. Use the same view to choose the app's default.
+This version supports up to six settings, each with two to six choices and its
+own key, and one card. A repeated key or one invalid setting turns all of them
+off. Declare an app table named `preferences` with a text column matching each
+key. Each save appends a row. The named view must take no arguments and return
+one row with the current value in that column. Use the same view to choose the
+app's default. Settings → Apps lists the settings of every app you own.
 
 Declare a read-only action with one required string parameter. Describe when
 to call it in the app's instructions. After a successful `data_app_action_read`,

@@ -560,7 +560,7 @@ CLI refuses it there. The MCP tool `directory_search` takes the same range as `a
 chat uses the same search: ask it who is away next week.
 
 The MCP tools are `directory_search`, `directory_units`, `directory_route`, `directory_person`,
-`directory_unit` (pass the unit's name or path as `unit`), `directory_groups`, `directory_group` (the group's id only; find it with `directory_groups`), `directory_reporting_lines` (also takes `access_group`), `directory_resolve`, `directory_changes`, `directory_job_description`, `directory_job_description_set`,
+`directory_unit` (pass the unit's name or path as `unit`), `directory_groups`, `directory_group` (the group's id, label or Group Key; a name several groups match asks which one), `directory_reporting_lines` (also takes `access_group`), `directory_resolve`, `directory_changes`, `directory_job_description`, `directory_job_description_set`,
 `directory_correction_report`, `directory_correction_confirm`, `record_help`, `help_records_list`,
 `help_record_decide`, `find_capability`, `capabilities_list`,
 `capability_declare` and `capability_confirm`; an agent run also has

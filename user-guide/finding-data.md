@@ -175,6 +175,12 @@ This reads the matching chunk and its immediate neighbors. If the result has
 `agnes collections cat <corpus_id> <file_id>` without `--chunk-id` to read
 the file from the beginning. You can also omit `--chunk-id` for a content
 match when you want to read the whole file.
+
+If document search runs out of time, `agnes search` and `agnes collections search`
+warn you that results may be incomplete. Try fewer distinctive words or narrow
+the search to one folder. A missing result in a partial search does not tell
+you whether the file exists.
+
 ## Organizing uploaded files
 
 In **Library → Files**, choose **New folder** to create an empty folder. Drag a file into the folder or choose **Move to folder…** in the file’s menu. A folder you create this way keeps its name and opens as a folder even if it contains only one file or you move its last file elsewhere.

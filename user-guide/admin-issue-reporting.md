@@ -110,6 +110,12 @@ off by default: a report someone marks as waiting gets one reminder after 5
 days and is resolved 5 days later if nobody replies. The days and both texts
 are set beside it.
 
+**Known problems** are reports your teams or admins mark, with a public
+summary, so others say "affects me too" instead of filing again. A resolved one
+stays listed for the days set in
+Integrations › Advanced › Support
+(7 by default).
+
 **Failure reports** come with session analysis: wherever it is on,
 Agnes files a report from `system:session-analysis` when the same one of
 its own errors or the same failing tool comes back across several people's

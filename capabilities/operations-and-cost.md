@@ -22,7 +22,7 @@ Agnes measures what AI costs instead of estimating it: every LLM call, from chat
 - Uncached input, output, cache reads and cache writes are recorded separately.
 - Chat cost per session and model is a measurement from recorded calls, not a model; turns that used several models are marked as such, and incomplete accounting is reported as partial or unavailable, never as zero.
 - An unknown model is priced at a conservative default and the record says so; where per-task model routing (in preview) is used, an admin can set a price for a model the table does not know.
-- Admins read cost grouped by kind of work, agent, person, model or purpose from the CLI and API.
+- Admins read cost grouped by kind of work, agent, person, model or purpose from the CLI, the API and their own Claude connector; an agent run cannot read it.
 
 ### Budgets and limits
 
@@ -113,7 +113,7 @@ Agnes measures what AI costs instead of estimating it: every LLM call, from chat
 |---|---|
 | Web | Activity center, Inbox, My reports, Report a problem, agent budget controls, admin cost and usage views, telemetry health, built-in jobs, server resources, per-person extra budget, Home monitored numbers |
 | CLI | `agnes telemetry`, `agnes notifications`, `agnes issue`, `agnes push-devices`, `agnes query` on usage tables; admin telemetry (cost, LLM calls, health, identities), daily budget, product events, ops export, resources, scheduled jobs, issue connectors, push secrets |
-| MCP | `notifications_list` and read state, `report_issue`, issue queue tools, `monitoring_*`, telemetry status and admin telemetry health tools |
+| MCP | `notifications_list` and read state, `report_issue`, issue queue tools, `monitoring_*`, telemetry status and admin telemetry health tools, admin LLM cost and settings change history (a person only, never an agent run) |
 | REST API | Admin cost, usage and telemetry endpoints; notifications; issue reports; per-person usage export |
 | Slack / Telegram / email | Notification delivery where configured |
 | Google Chat | Notification direct messages (in preview) |

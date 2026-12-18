@@ -181,7 +181,8 @@ used AI (the **Workload** column) for the last 24 hours, 7 days, 30 days or
 all time. Image transcription is the row named `vision`, separate from
 `chat`. An image attached in a chat shows up in both: the chat reads it
 (`chat`), and its copy in the Library is transcribed (`vision`). From the
-command line, `agnes admin telemetry llm-cost` shows the same numbers, and `--window today|week|month|year` adds up the calendar day, week, month or year so far. The
+command line, `agnes admin telemetry llm-cost` shows the same numbers, and `--window today|week|month|year` adds up the calendar day, week, month or year so far; the MCP tool
+`admin_llm_cost` reads them through your own Claude connector, never in an agent run. The
 cost view needs an instance whose app state is on Postgres; on other
 instances the section says so and shows no totals.
 

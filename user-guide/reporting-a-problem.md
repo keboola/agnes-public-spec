@@ -20,6 +20,10 @@ chat channel your admins post reports to can open it without signing in for
 Sending the same report again within ten minutes, while it is open, does not
 file a second one: you are told you already reported it.
 
+Problems already reported are listed above the form as known problems. If
+yours is one of them, click **Affects me too** instead of reporting it: you are
+told when it is resolved, and a recently resolved one shows what to do.
+
 On some instances the button opens your organization's own form instead, and
 those reports are not listed in My reports.
 
@@ -90,6 +94,10 @@ Only staff see these events, except any marked **Reporter sees this**.
 **Back to open**, sets the report back to Open. **Mark as duplicate** resolves
 a report, points it to the original and adds its people there. The number you
 type shows the original's title, status and team before you confirm.
+
+**Mark as known problem** lists a report, with a one-line summary you write,
+to everyone who reports a problem, so the same problem is reported once.
+Everyone sees the summary, so write it for them.
 
 Coordinators answer the reports no other team takes, and with admins can
 take a report back from support by reassigning it.

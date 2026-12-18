@@ -129,9 +129,18 @@ agnes memory notes remove <id>
 
 A fact for everyone goes through `agnes memory notes suggest` instead and is checked exactly like **Suggest for everyone** in the chat: by a reviewer, or by Agnes within a few minutes with Brain autopilot. `agnes memory notes list` shows what is saved, and the notes page at /settings/memory shows the same notes. A note saved from your computer applies from your next conversation on every surface, the web chat included. With **Don't remember** chosen, the command is refused and the agent stops asking.
 
+To forget or change a note without looking up its id, name it by its words:
+
+```bash
+agnes memory notes forget "litres"
+agnes memory notes forget "captain" --instead "Call me Zdeněk."
+```
+
+One note changes. When several fit equally well, nothing changes and the command lists them so you can say which; `--all` changes every one that fits. A forgotten note moves to Removed on the notes page, where Restore brings it back.
+
 ## From Microsoft 365 Copilot and other outside assistants
 
-An outside assistant that signs in to Agnes over MCP, such as Microsoft 365 Copilot or a Claude connector, can suggest a fact for everyone with the `remember` tool. The suggestion is checked exactly like **Suggest for everyone** in the chat, and nothing uses it until it passes. When the suggestion reads as an observation about the data rather than a rule, such as "this count looks too low", it goes to your admins as a source gap to look into instead. An outside assistant cannot save a personal note: save those in the Agnes chat or from Claude Code or Codex.
+An outside assistant that signs in to Agnes over MCP, such as Microsoft 365 Copilot or a Claude connector, can suggest a fact for everyone with the `remember` tool. The suggestion is checked exactly like **Suggest for everyone** in the chat, and nothing uses it until it passes. When the suggestion reads as an observation about the data rather than a rule, such as "this count looks too low", it goes to your admins as a source gap to look into instead. An outside assistant cannot save a personal note: save those in the Agnes chat or from Claude Code or Codex It can forget or change a note about you when you ask, with the `memory_forget` tool, the same way `agnes memory notes forget` does; an agent running on its own cannot.
 
 ## What it will not remember
 

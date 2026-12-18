@@ -709,6 +709,8 @@ This is a safety net, not a guarantee. A trusted source can still hold text an o
 
 ## Doing it from the CLI (technical)
 
+The same group steps are MCP tools for your own Claude connector (`admin_group_list`, `admin_group_members`, `admin_group_create`, `admin_group_member_add`). Creating a group and adding a member are yours to do: an agent run is refused, and a chat's change waits for you to approve its card. Adding a member works in the web or with your own token, not through the connector.
+
 *(Technical example omitted from the public copy.)*
 
 With super admin mode off, an admin needs the owner to share another person's

@@ -183,7 +183,9 @@ To link Telegram, send `/start` to your instance's bot in a private chat (in a g
 - `agnes notifications delete <id>` deletes one update, or dismisses work that still needs you: it leaves your Inbox and its counts, and the request behind it stays open. An agent flag that only you can clear is refused until it is handled. `agnes notifications delete --read --updates` deletes every read update and never touches work that needs you or such a flag.
 - `agnes notifications count` shows what the bell counts: the work that still needs you and how much of it is new, the unread updates and the unread total. `agnes notifications seen` records that you have looked at your Inbox, which only resets the "new" count: nothing is marked read and nothing is handled. Both take `--json`.
 
-Your own assistant can read the same list through the MCP tools `notifications_list` (with `section="needs_you"` for work waiting on you) `notification_mark_read` and `notification_mark_unread`. There is no tool to delete. An agent profile's own token cannot read your notifications.
+- `agnes notifications whats-new` shows, in one go, what is new for you everywhere: your notifications, the update digests of the pages you follow, the pages you watch, comments, mentions, shares and form fills, the artifacts changed most recently and your drafts. `agnes notifications waiting` shows everything that waits for you: Inbox items that need you, workflow approvals, agents and Brain requests. A place that could not be read is shown as "not read", never as empty. Both take `--json`.
+
+Your own assistant can read the same list through the MCP tools `notifications_list` (with `section="needs_you"` for work waiting on you) `notification_mark_read` and `notification_mark_unread`, and the two overviews through `my_whats_new` and `my_waiting`. There is no tool to delete. An agent profile's own token cannot read your notifications.
 
 ## Tips
 
