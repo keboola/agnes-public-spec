@@ -2,7 +2,7 @@
 
 ## Summary
 
-Corporate memory (also called company memory, or the Brain) keeps an organization's reviewed knowledge about how to read its data and run its work: rules, caveats, known pitfalls and procedures such as "partner revenue is booked a month late" or "ignore accounts flagged as internal". Knowledge is captured from real conversations, turned into proposals, checked, and reviewed by people before it reaches anyone. Approved items are grouped into **memory domains** that are granted to groups, and each agent session receives the items that reach its user. Company memory is on by default; an admin can turn it off.
+Corporate memory (also called company memory, or the Brain) keeps an organization's knowledge about how to read its data and run its work: rules, caveats, known pitfalls and procedures such as "partner revenue is booked a month late" or "ignore accounts flagged as internal". Knowledge is captured from real conversations and turned into proposals. By default Agnes approves or rejects each proposal itself against the person's own words (Brain autopilot) and writes what it knows up as Brain pages; contradictions that are not settled by agreement and changes to agreed definitions still wait for a person, and an admin can turn autopilot off so that people review every proposal. Approved items are grouped into **memory domains** that are granted to groups, and each agent session receives the items that reach its user. Company memory is on by default; an admin can turn it off.
 
 ## Who uses it
 
@@ -26,7 +26,7 @@ Corporate memory (also called company memory, or the Brain) keeps an organizatio
 
 - **Dismiss** an item: it stops reaching that person everywhere (chats, workspace files, searches) but still reaches everyone else; restore it at any time.
 - **Report a problem** with an item: the report goes to a reviewer as a correction; the item is never edited directly by a report. Reports are rate-limited per person per day.
-- **Suggest for everyone** from a chat answer: the fact becomes a proposal for reviewers; nobody receives it until it is approved.
+- **Suggest for everyone** from a chat answer: the fact becomes a proposal; nobody receives it until it is approved, by Agnes under Brain autopilot or by a reviewer.
 - Correct the agent in conversation; session analysis notes teaching and correction moments and turns them into proposals with the conversations they came from as evidence.
 - **Questions colleagues asked**: under a finished answer on a related topic, the agent may show an unanswered question colleagues asked (only the question, never who asked). A person can answer, say "Not me", or turn these off. Open questions are also routed to a likely expert, such as the metric owner or a domain owner, without flooding anyone.
 
@@ -35,7 +35,7 @@ Corporate memory (also called company memory, or the Brain) keeps an organizatio
 - A new lesson becomes a proposal to add, change or retire an item, a flagged contradiction, or extra support for a proposal already open; duplicates do not pile up.
 - Each proposal is checked automatically for whether it improves answers, within a daily budget an admin sets; reviewers see the result and a clear next step (ready to approve, needs a rewrite, waiting for checks, someone else decides).
 - Approve, reject, edit, merge or change who an item reaches; every decision says what it will do before confirmation and leaves a record.
-- Organizations can choose to approve some proposals automatically after their checks pass; otherwise nothing is applied without a person.
+- Under Brain autopilot, on by default, Agnes approves or rejects proposals itself and lists each decision with its reason under What changed, where an admin or a curator of all its domains can undo it while the fact is still as the change left it; with autopilot off, organizations can approve some proposals automatically after their checks pass, and otherwise nothing is applied without a person.
 - A rejected lesson stays rejected unless new people teach it again later.
 - Items are re-checked over time; an item that no longer holds up or goes unused produces a proposal to update or retire it.
 - Knowledge that names an agreed metric or glossary term waits for a person by default and is routed to the metric's owner, because definitions in the semantic layer come first.
@@ -58,13 +58,13 @@ Corporate memory (also called company memory, or the Brain) keeps an organizatio
 - Each answer is graded, together with how Agnes reached it; a miss comes with a diagnosis, and a suggested fix can be sent to memory review as a proposal. Scores can be compared run to run, and a changed figure that probably means the data moved waits for the admin to confirm instead of counting as wrong.
 - Available in the web app, the CLI and, read-only, through MCP. Admins can see expected answers and answers only for people they may view as.
 
-**In preview**: a company decision log, Brain pages that summarise a subject with a "Not settled yet" section, automatic sorting of remarks into briefs and data requests (Brain autopilot), sensitive knowledge per domain (an admin writes in plain words what is sensitive in a domain and which groups may know it; with Brain autopilot on, a sensitive fact reaches only the groups of the domains it belongs to, admins included, and in a conversation read by several people the agent uses only what all of them may know), and screening of automatically captured personal notes for sensitive topics.
+**In preview**: a company decision log, a "Not settled yet" section on Brain pages, automatic sorting of remarks into briefs and data requests, sensitive knowledge per domain (an admin writes in plain words what is sensitive in a domain and which groups may know it; with Brain autopilot on, a sensitive fact reaches only the groups of the domains it belongs to, admins included, and in a conversation read by several people the agent uses only what all of them may know), and screening of automatically captured personal notes for sensitive topics.
 
 ## Governance and security
 
 - **Scoped delivery.** An item reaches a person only when it is shared with everyone or with one of their groups and sits in a memory domain granted to them. An item in a domain not yet shared with any group reaches admins only, and the admin view says so.
 - **Team-scoped knowledge stays in the team.** A lesson judged to concern one team (one deal's terms, one client's setup) reaches only its author's group, and only a person can widen it. Organizations can list groups that keep their own knowledge (for example one per company in a group of companies).
-- **Human review by default.** A proposal becomes an item only after an admin or domain owner approves it, unless the organization explicitly enables automatic approval of checked proposals.
+- **Approval with a record.** A proposal becomes an item only once Agnes (under Brain autopilot, on by default) or an admin or domain owner approves it; every automatic decision keeps its reason, and an admin or a curator of all its domains can undo it while the fact is still as the change left it. An organization that wants a person to approve every proposal turns Brain autopilot off.
 - **Evidence, not transcripts, for owners.** Domain owners and decision owners see a summary of a proposal's evidence and the short supporting quote, not other people's conversations. Admins see full evidence; with super admin mode on, reading the underlying conversations needs Transcript access.
 - **Sensitive topics are not broadcast.** Questions about a person, pay, HR, health, legal matters or one client's business are never offered to colleagues, and such questions are counted but not listed in improvement summaries. Questions never appear in shared or private conversations, agent runs, schedules or the API.
 - **Keeping a session out.** A Claude Code session marked private is never uploaded, and its live telemetry is kept without content, so it never feeds memory; marking it private also erases what its earlier knowledge searches recorded. Usage counting records only item ids, never messages.

@@ -1,6 +1,6 @@
 # Admin guide: artifacts, tables, metrics, skills, memory and organisations as graph evidence
 
-What the settings for Source Records do to the knowledge graph, who can see a claim that cites one, and when they stay off.
+What Source Records do to the knowledge graph, and who can see a claim that cites one.
 
 Audience: administrators.
 
@@ -8,21 +8,17 @@ A claim in the knowledge graph normally cites a document. A Source Record is
 something else a claim can cite: so far, an artifact, a table, a metric, a skill, an
 organisational memory item or a row of an entity list.
 
-Five settings under **Knowledge Graph** in Server configuration
-control this. All of them are on by default:
+Agnes records them on its own, with no setting to turn on. Once the knowledge graph is on:
 
-- **Use artifacts and tables as graph evidence** turns on the permission rule these
-  claims use.
-- **Fill the graph from tables, metrics and artifacts** turns on the sweep that
-  writes them. It needs the first setting on too.
-- **Add skills and organisational memory to the graph** adds those two to the sweep. It
-  needs the other two on too.
-- **Add organisations from an entity list** adds organisations from a table you name. It needs
-  the first two on too. See [Organisations from an entity list](#organisations-from-an-entity-list).
-- **Say which dependents the graph doesn't record** makes an answer about what relates to a table or a
-  metric also say that data apps, and pipelines that run outside Agnes, aren't recorded, so whether
-  any of them depends on it is unknown. Without it, an agent can read their absence as "nothing depends on
-  it". It changes only what answers say, not what the sweep writes.
+- Each read asks the cited object's own permission rule, so a claim that cites a Source Record is
+  as visible as the object itself.
+- An hourly sweep writes tables, metrics, artifacts, skills and organisational memory items as claims.
+- An answer about what relates to a table or a metric also says that data apps, and pipelines that run
+  outside Agnes, aren't recorded, so whether any of them depends on it is unknown. An agent therefore
+  doesn't read their absence as "nothing depends on it".
+- Organisations come from a table you name, under **Knowledge Graph** in
+  Server configuration. See
+  [Organisations from an entity list](#organisations-from-an-entity-list).
 
 ## What the sweep records
 
@@ -141,26 +137,15 @@ seeing its claims.
 An admin's *revealed* correction on an entity still shows that entity to everyone,
 with its attributes. It never shows the name of a source the reader cannot open,
 or the quote: the entity appears under a name only if the reader can open a source
-that gave it one. That holds only while the setting is on: with it off, these
-claims stay hidden even on a revealed entity.
+that gave it one.
 
 An admin can correct an entity only if they can read its evidence. With super
 admin mode on, an admin who cannot open the artifact gets "not found".
 
-## When it stays off
+## While SharePoint permissions are read per document
 
-- **While SharePoint permissions are read per document**, unless **Use artifacts and
-  tables as graph evidence with per-document permissions** is on too. Until then the
-  setting has no effect there, and Server configuration says
-  so. With both on, each read still asks the source's own rule. For people who can
-  open almost every document, a search for one record type and the relationship
-  counts on the Knowledge Map can be slow there.
-- **If you turn it off later.** Claims already written stay stored but are hidden
-  from everyone, admins included, until it is on again.
-- **Turning off skills and memory** skips them in the sweep and hides what it wrote from
-  everyone, admins included. Admins stay on the slower reads described below until you run
-  `agnes admin graph records remove --kind skill` and `--kind memory`. Those commands refuse
-  while the setting is on, and turning it on again writes the records back with no model call.
+Each read still asks the source's own rule. For people who can open almost every document, a search for
+one record type and the relationship counts on the Knowledge Map can be slow there.
 
 ## What skills and memory change for admins
 
@@ -185,5 +170,3 @@ while super admin mode is on:
 - SharePoint connections show their graph counts, except with the visibility mode set to all evidence.
 - An admin on a narrowed credential, or an ordinary admin while super admin mode is on, sees corrections
   without names and SharePoint counts as unavailable, as before.
-- **Turning off the sweep** stops new writes. What it already wrote stays, and follows
-  the first setting.

@@ -39,14 +39,14 @@ Two rules hold for every agent:
 Agnes itself is your default agent: your home conversation is with
 it, it uses everything you can reach, and it cannot be deleted.
 Agents is where all your conversations are: it shows Agnes
-on its own at the top, then the agents you made
+on its own at the top, then your other agents under the heading **Custom agents**
 (see [The agents list](#the-agents-list)). Every conversation
 belongs to an agent, and a new conversation starts as a
 [topic](agent-topics.md) of Agnes or of another agent.
 
 With no agents yet, Agents explains what they are. Describe a job
 in a sentence and Agnes opens with your sentence ready to send, or choose
-**+** to create an agent at once.
+**New agent** to create an agent at once.
 
 ## Creating an agent in conversation
 
@@ -56,7 +56,7 @@ The new agent uses only the resources both you and the agent helping you can alr
 
 ## Creating and setting up an agent
 
-**+** on Agents creates an agent at once and opens its conversation. It is called
+**+ New agent** beside the **Custom agents** heading on Agents creates an agent at once and opens its conversation. It is called
 **New agent** and asks what it should do for you.
 When you answer, it names itself after the job, and the answer shows **Rename** and **Undo**.
 A New agent you never wrote to is removed after a day, so a stray click leaves nothing behind.
@@ -607,20 +607,25 @@ Agents starts with Agnes, on her own above the others with a star
 on her picture, because she is your default agent. Opening her shows your one lasting
 conversation with her in the middle of the page. She is
 [your agent](your-agent.md), so it is your home conversation and stays pinned in
-the navigation too. Below her are your other agents in one list, ordered by
+the navigation too. Below her, under the heading **Custom agents**, are your other agents in one list, ordered by
 the newest message from you or another agent, its opening message, or the
 newest finished run: an agent that just received work, such as a handoff, or
 that Agnes just created for you, moves up under Agnes.
-Changing an agent's settings doesn't move it. **Display** (the sliders beside
-**+**) orders the list by **Name** instead, hides the preview line (the rows then shrink to one line) and chooses
-whether topics and done topics show under the open agent; the list remembers your choice in this browser. Each row shows the agent's
+Changing an agent's settings doesn't move it. **Display** (the sliders above
+the list) orders the list by **Name** instead, hides the preview line (the rows then shrink to one line) and chooses
+whether topics and done topics show under each agent; the list remembers your choice in this browser.
+Every agent's open topics show under it; the arrow on its row hides them, and the list remembers that too.
+**+** on an agent's row, beside the arrow, starts a new [topic](agent-topics.md) with that agent. Each row shows the agent's
 picture, name and a one-line preview of its last message. A dot and a bold
 name mean it posted something you haven't read yet, including the greeting of
 an agent Agnes created for you; opening the agent clears it. A separate mark shows when it needs you: a question, a failed run or one
 running too long. The **⋯** menu, or a right-click on the row, has **Mark as
 unread** (**Mark as read** while it is unread) and, on your own agents,
-**Rename** and **Delete**. **+** creates a New agent and opens its chat. The magnifier next to **+**
-opens a search box. The list shows no hint about **Admin → Agents** to
+**Rename** and **Delete**. **+ New agent** beside **Custom agents** creates a New agent and opens its chat. The magnifier above the list
+opens a search box. The gear beside it holds the settings of Agents: **When you open Agents from the menu**
+chooses what the **Agents** entry in the left menu opens. **Always start a new topic** (the default) opens
+Agnes on a new topic; **Continue my last conversation** opens Agnes on your latest topic, with its history.
+The choice is saved for your account, so it follows you to every browser. The list shows no hint about **Admin → Agents** to
 admins.
 
 ## The agent panel

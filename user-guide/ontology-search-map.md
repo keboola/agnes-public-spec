@@ -5,8 +5,7 @@ How a saved ontology adds the other names of a thing to a document search, what 
 Audience: administrators.
 
 People name the same thing differently. A question asks for the "service", the
-document says "application" or "component". With the ontology search setting on,
-Agnes reads the ontology you saved and uses its other
+document says "application" or "component". Agnes reads the ontology you saved and uses its other
 names of a thing when it searches your documents.
 
 ## Where it comes from
@@ -52,12 +51,6 @@ search within about ten seconds. See [Build the ontology](ontology-builder.md).
 The map uses only the ontologies the person asking can read. Chat does not count
 admin rights, so an admin gets nothing there either until the ontology's semantic
 model is granted to one of their groups or linked to a data package they have.
-
-## Turning it off
-
-**Search Collections with the ontology's synonyms** in Instance settings
-(Knowledge Graph) is on by default. Off: search and the prompt ignore the
-ontology.
 
 ## Tips
 

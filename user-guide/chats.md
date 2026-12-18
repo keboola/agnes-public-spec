@@ -63,9 +63,9 @@ A few things in a conversation are worth knowing:
   artifact's Agnes panel, opened full size, shows here with the
   document docked beside it (**Show beside chat** brings it back, or shows
   another artifact you can read; see [Artifacts](artifacts.md)).
-  Where Nearby artifacts is turned on, its **Nearby artifacts** tab lists
-  other artifacts that cover a similar topic; see
-  Find nearby artifacts.
+  Its **Nearby artifacts** tab lists other artifacts that cover a similar
+  topic; see
+  [Find nearby artifacts](artifact-nearby.md).
   Every write in it asks for your approval; it closes when the artifact's
   chat is turned off or its pinned agent changes, and **New conversation**
   starts over. It says what it is about ("Discussing: …") and, while it is
@@ -823,6 +823,11 @@ Good to know:
   images stay with the conversation only; when that happens the upload tells
   you, and saving as `.docx` or exporting a PNG gives you a copy that is
   searchable too.
+- Deleting a conversation or topic for good also deletes the files uploaded
+  in it, unless you added a file to another conversation too; that one stays
+  there. Library copies stay in your Library. If a file from a deleted
+  conversation is still listed under **From another conversation**, removing
+  it from the message box or `agnes chat upload-remove <upload id>` deletes it.
 - A file you attach is only for your conversation. It does not change the
   data your organization shares in the Library.
 

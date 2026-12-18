@@ -532,6 +532,75 @@ message box without sending it.
 Conversations you had in the app's former Ask panel are under Agnes in
 Agents; an old link to one opens it on the chat page.
 
+## See a record in chat and change the app's default
+
+If you own a published hosted app, ask for a particular record in web chat.
+When the assistant reads that record through the linked action, the app can
+show its own interactive card below a short introduction. Ask for the card
+by topic, for example “Show me the delayed shipment card from our delivery
+planner so I can try different arrival dates.” Ask for a separate analysis
+if you want an explanation of the figures. You can close the full app.
+The card loads the current record, so it can change when you revisit a chat.
+Only the latest matching answer listens for commands such as showing more
+detail. If the card suggests a question, review it and choose **Send question**
+or **Cancel**. The surrounding answer stays available if the card cannot load.
+
+In **Settings → Apps**, choose the published app. A choice such as the default
+month saves automatically and applies to everyone who uses the app, including
+assistants. To undo a change, select the previous value.
+
+Ask an admin to enable **Agents read hosted apps**, which is off by default.
+The app needs synced agent access and must describe the setting or card. Cards
+also need a separate app domain.
+
+### Declare the setting and card
+
+Add an `extensions` field to a server file, publish and sync agent
+access. Here is an example for an app that shows orders.
+
+*(Technical example omitted from the public copy.)*
+
+This version supports one setting with two to six choices and one card. Declare an app table named
+`preferences` with a text column matching the choice key. Each save appends
+a row. The named view must take no arguments and return one row with the
+current value in that column. Use the same view to choose the app's default.
+
+Declare a read-only action with one required string parameter. Describe when
+to call it in the app's instructions. After a successful `data_app_action_read`,
+the card receives that parameter in its URL, for example
+`/order-card?order_id=123`. Use a non-sensitive identifier and check the
+viewer's access when loading the record. The card sends `agnes:ready` to
+the parent and can receive the theme and declared non-destructive UI commands
+for that record. Check the parent window and its exact origin on every message.
+
+### Let the assistant work with a live card
+
+Keep the chat tab visible. The most recent app card in the active conversation
+can respond to commands. Switching tabs pauses new requests and keeps your edits
+in the card. The card can still report the result of a command in progress. Each conversation addresses its own card, even when another chat shows the same record. Keep just one copy of the same conversation open. Reload older tabs after an upgrade.
+
+For example, move a slider and ask “What if we start two weeks later?” without
+pasting any values into chat. An app author can support this through two
+non-destructive targets in an instance setting. List both names in the card's
+`commands` and describe them in the app instructions. These names are a
+convention for authors. The app supplies their behavior.
+
+1. Declare `read_widget` as a click with the required record key. Return a
+   small JSON object in `agnes:command-result.result` with `inputs`, a
+   calculated `summary` and a unique `revision`. Only expose fields meant
+   for the assistant. For large datasets, return a reference and provide a
+   permission-checked read action for details.
+2. Declare `update_widget` as a fill with the same record key, a required
+   string `revision` and optional typed parameters for the editable inputs.
+   Reject a different record, a stale revision or invalid values before
+   changing anything. Apply just the supplied fields to the live preview,
+   recalculate, then return the new state. Change the revision on every
+   manual or assistant edit and on each new card instance.
+3. For an open card the assistant uses `data_app_ui_step` to read before
+   changing it. Keep the existing card. Check the returned status before
+   reporting success. On timeout check the current state before retrying.
+   Use separate, authorized actions for saving or approving changes.
+
 ## Put an app's pages in the left menu
 
 An app's owner, a collaborator or an admin can put the app's pages in
@@ -1381,6 +1450,49 @@ can set secrets on the app's page or with `agnes app secrets set`, which also
 takes `--token-kind service|personal` and `--token-owner "<name>"`. The assistant
 can also change plain settings and remove a secret for you.
 
+## Cookies an app receives
+
+By default an app receives **no cookies** from the browser: the platform keeps its own sign-in
+cookies away from the app, and the app's own cookies are not sent back either. An app that
+needs cookies (a Flask or Streamlit session, a saved preference, a CSRF token in a form) can
+ask for them.
+
+Open the app's **Settings**, then **Cookies**, and list the name prefixes the app should
+receive, one per line, for example `myapp_`. The app then gets back only the cookies it set
+itself whose name starts with one of those prefixes. Name the app's cookies to start with the
+prefix, or set the cookie name in the framework's settings. Cookies used to sign people
+in (`access_token`, `session`, `web_csrf`, names starting `agnes_` or `adp_preview`) never
+reach the app, and a prefix that could match one of them is refused. A prefix is 3 to 32
+characters long (letters, digits, `_`, `-`, `.`), and an app can list up to 10. From the
+command line use `agnes app set <slug> --cookie-prefix myapp_` (repeat the option for more) or
+`--no-cookie-prefixes` to pass none.
+
+Each cookie is tied to the app that set it: the browser stores it under the app's name plus a short
+suffix that the platform adds and removes, so an app never sees cookies left by an earlier app
+that used the same address. The app itself sees its own plain names. A script running in the
+browser that reads an instance setting sees the suffixed names.
+
+### Example: Flask
+
+Flask's session cookie is called `session` by default, which is one of the cookies that never
+reach an app, so rename it and list the new prefix:
+
+*(Technical example omitted from the public copy.)*
+
+In **Settings → Cookies** add one line, `myapp_`. Flask then gets its session back on every
+request. When the app is opened under `/apps/<name>/` on the main address (the preview in the
+chat, for example) a cookie whose `Path` points outside `/apps/<name>/` is dropped, so also set
+`app.config["SESSION_COOKIE_PATH"] = "/apps/<name>/"`; on the app's own address this is not
+needed.
+
+### Example: Streamlit
+
+Streamlit names its cookies itself and the names cannot be changed. Its XSRF cookie is
+`_streamlit_xsrf` (on by default; file uploads and forms need it back), and sign-in with
+Streamlit's own login uses `_streamlit_user` and `_streamlit_user_tokens`. In **Settings →
+Cookies** add one line, `_streamlit_`. An app that uses none of these (no uploads, forms or own
+login) needs no cookies.
+
 ## Seeing how often an app is used
 
 An app's owner, its collaborators and admins can switch on **Usage tracking** for a hosted app,
@@ -1463,7 +1575,21 @@ afresh). A program
 that calls the app instead of a browser, such as an MCP client or a script,
 wakes it the same way. While the app starts, its requests get the answer 503
 with `{"status": "waking"}`, and once the app is ready the next request
-reaches it. Keep
+reaches it.
+
+An app can serve its own MCP server, and an admin can add it as an MCP source.
+A tool call through such a source counts as the app being used, so daily use
+keeps it from going to sleep, and a call that arrives while the app sleeps starts
+it and waits until it is ready before the call is sent. This holds for the app's
+internal address (`http://agnes-dataapp-<slug>:8888/...`, on Kubernetes
+`http://agnes-dataapp-<slug>.<work namespace>:8888/...`) and for its public
+address. The wait comes before the call is sent and never causes the call to be
+sent again. It lasts at most three minutes, or less when the caller (for example a
+workflow step) gives the call a shorter time; if the app is not up by then, the call
+fails without being sent and can be made again. If the app is stopped or has failed, the call fails with
+a message that says so and does not start it. An admin who adds such a source is
+the one who decides that people allowed to use the source may keep that app awake
+through it, even when they could not open the app themselves. Keep
 anything that must last — such as submitted answers or uploaded pictures — in
 app-owned tables or files (above), not inside the app itself.
 

@@ -217,7 +217,10 @@ Agnes the group holds, each at **View** (see that part) or **Manage**
 
 You give an ability with **Grant access**, next to resources: **Build apps**,
 and the Administration abilities, each listed once under its area (People and
-access, Instance, Data, Content and Activity). An ability is given at **View**
+access, Instance, Data, Content and Activity). The dialog opens with the
+**Access** list folded to its heading and a count, so the **Abilities** and
+**Administration** sections show at once; click **Access** to open the kinds of
+access. An ability is given at **View**
 (or at its only level) to everyone in the group for the whole instance and
 takes effect at once. Giving one marked **Sensitive** asks you to confirm
 first. On the card, set the level afterwards in the ability's **How they get
@@ -225,10 +228,17 @@ it** dropdown, the same one a data package uses for Optional and Automatic;
 raising a sensitive ability to Manage asks first. The ability's ⋯ menu revokes
 it, with the same confirmation as revoking any other grant.
 
+A member finds the admin pages their abilities open at the foot of their own
+menu, under **Admin**, each with its own icon and a name the main menu
+does not use: People holders find **Accounts**, Data catalog holders find
+**Data catalog** for the Data packages page. Brain quality opens
+**Brain Score**, which is in the Brain menu instead.
+
 Not every ability can be given yet. Today these work: **Feature switches**,
 **Data catalog**, **Lake snapshots**, **Semantic layer**, **Brain quality**, **Library
 administration**, **Apps and artifacts administration**, **Workspace content**,
-**Usage and telemetry**, **Maintenance** and **Issue reports**. One that
+**Usage and telemetry**, **Maintenance**, **Issue reports**, **People** and
+**Groups and access**. One that
 does not work yet is listed in Grant access with "We're working on this. It
 can't be given yet." and cannot be chosen. The same refusal comes from the CLI
 and the API, so no group can hold an ability that would start working later
@@ -244,9 +254,10 @@ group holds them instead, except **Full data access**: a super admin still
 gives that right to the group like to any other, and its card lists it once
 given.
 
-Administration abilities are never given to Everyone: the Everyone card has no
-Abilities or Administration section, Grant access for Everyone does not offer
-them, and the API refuses them. Admins keep everything they can do today; an ability only lets people who are not admins do one part of
+Abilities are never given to Everyone: the Everyone card has no Abilities or
+Administration section, Grant access for Everyone lists them locked with
+"Everyone can't hold abilities. Give them to a group.", and the API refuses
+them. Admins keep everything they can do today; an ability only lets people who are not admins do one part of
 it. What a holder of Feature switches sees is on
 [Feature switches](admin-feature-switches.md). The others:
 
@@ -257,11 +268,44 @@ it. What a holder of Feature switches sees is on
 - **Usage and telemetry** (Telemetry and Adoption): [Usage reporting](usage-reporting.md#who-can-see-usage).
 - **Lake snapshots** and **Maintenance**: [restoring and lake tables](admin-storage-restore.md#who-can-run-this).
 - **Issue reports**: [issue reporting](admin-issue-reporting.md#who-can-work-the-queue).
+- **People** and **Groups and access**: [below](#people-and-groups-and-access-without-the-admin-group).
 
 The same ability can be read from the resource side: open
 Access by resource and look under
 **Administration**. An ability that cannot be given yet has its **Share**
 button off, with the same reason.
+
+## People and Groups and access without the Admin group
+
+**People** lets a group do the everyday people work: at View it sees people,
+service accounts, each person's groups and their tokens (never a token's
+value); at Manage it also invites people, edits a person's name, deactivates
+and reactivates accounts, creates service accounts and turns them on and off,
+and revokes tokens. Only an admin issues a service account's token.
+
+**Groups and access** lets a group look after groups: at View it sees groups,
+their members, what each group holds and the share requests; at Manage it also
+creates, renames and deletes groups, adds and removes members, gives and
+revokes data packages, apps and other resources, gives abilities, and answers
+access requests.
+
+A holder can give a group a data package, app or other resource even when they cannot read it themselves; only abilities are limited to the levels the holder holds. A holder never gets more abilities than they hold. They cannot:
+
+- change the **Admin** group, a group holding **Other people's
+  conversations**, **Audit log** or **Full data access**, or a group holding an
+  ability or a level they do not hold themselves;
+- give an ability they do not hold, or a higher level than theirs, or give
+  anything to everyone or to a group they are in;
+- change their own group memberships, or add an admin or super admin to any group or remove one from it;
+- edit, deactivate, reactivate or revoke the tokens of an admin, a super admin,
+  or someone whose groups hold more than they do;
+- set or reset another person's password, change their email or sign-in,
+  delete a person, hand over their content, or view as them. An invite from a
+  holder sends the person their own sign-in link and never shows it to the
+  holder; without email set up, only an admin can invite with a link.
+
+What a holder cannot do shows on the page as a control that is off, with the
+reason; the API, the CLI and the chat refuse it the same way.
 
 ## Check before you tell someone: Access by person
 

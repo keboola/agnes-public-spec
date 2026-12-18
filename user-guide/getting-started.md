@@ -39,7 +39,7 @@ gone. Nothing was lost:
 - **Agnes is beside every page.** A round Agnes button, or a bar
   if you chose that placement, is on Workflows, Artifacts, Apps, the Library,
   People, the Inbox and the admin pages; on the Dashboard the ask box opens
-  it. Ask about what you are looking at without leaving the page. ⌘J (Ctrl+J on Windows and Linux) opens and closes it. See
+  your conversation in Agents instead. Ask about what you are looking at without leaving the page. ⌘J (Ctrl+J on Windows and Linux) opens and closes it. See
   [Ask Agnes beside the page](agnes-beside-the-page.md).
 - **Agnes opens pages for you.** Ask it to show or open something, such as
   "show me the workflow Morning brief", and the page opens while the

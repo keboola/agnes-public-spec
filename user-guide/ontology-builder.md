@@ -80,6 +80,21 @@ the ontology. The price estimate counts the documents in the sampled collections
 and uses the average cost per document on your instance over the last 30 days.
 With no such history it says there is no estimate.
 
+## What each type would add
+
+Before accepting or dropping a type, an admin can ask what it is worth. From the
+CLI or an agent, start the estimate: a background job reads up to 300 documents
+of the draft's sampled collections with the draft's types and pending
+suggestions, one model call each. Then read the draft: for every type it shows
+the share of documents that mention it and the estimated number of entities or
+relationships across all documents in scope. That number is what you gain by
+keeping the type and lose by dropping it.
+
+These are estimates from a sample. At 300 documents a share near 3% is right to
+about 2 points, only the first 60,000 characters of a document are read, and
+types under 3% are not listed. The run costs far more than a proposal and counts
+toward the daily extraction spend cap. The page does not show the estimate yet.
+
 ## What publishing changes
 
 - **New and changed documents** use the published ontology the next time they are
@@ -91,8 +106,8 @@ With no such history it says there is no estimate.
   and the estimated cost. Uploaded Collections cannot be re-read yet: any other
   document there gets the new ontology only after its content changes and an
   extraction runs, and uploads are not counted.
-- **Search** picks up the new names at once, without a re-read, when the
-  [ontology search map](ontology-search-map.md) is on.
+- **Search** picks up the new names at once, without a re-read, through the
+  [ontology search map](ontology-search-map.md).
 
 ## From an agent or the CLI
 
@@ -108,6 +123,7 @@ use them.
 | 3. Proposal | `agnes admin ontology propose <id> --use-draft-sample` | `admin_ontology_propose` |
 | 4. Review | `agnes admin ontology suggestion accept\|dismiss\|restore <id> <suggestion id>`, `agnes admin ontology update <id> --body <file>` | `admin_ontology_suggestion_decide`, `admin_ontology_draft_update` |
 | 5. Test | `agnes admin ontology dry-run <id> --collection <collection id> --file <file id>` | `admin_ontology_dry_run` |
+| Estimate per type | `agnes admin ontology estimate <id>`, then `agnes admin ontology show <id>` | `admin_ontology_estimate`, `admin_ontology_draft_get` |
 | 6. Publish | `agnes admin ontology save <id>` | `admin_ontology_save` |
 | Import a file | `agnes admin ontology import <id> <file>` | `admin_ontology_import` |
 | Delete a draft | `agnes admin ontology delete <id>` | `admin_ontology_draft_delete` |

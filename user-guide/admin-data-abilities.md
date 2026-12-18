@@ -14,10 +14,11 @@ Manage in the ability's **How they get it** dropdown on the card; see
 ## Who can open the pages
 
 - **Admins** open every Data page, as before.
-- **Members holding Data catalog** find **Tables** and **Data packages** in
-  their own navigation.
-- **Members holding Semantic layer** find **Semantic sources** in their own
-  navigation, and the **Semantic layer** health page from there.
+- **Members holding Data catalog** find **Tables** and **Data catalog** (the
+  Data packages page) in their own navigation.
+- **Members holding Semantic layer** find **Semantic layer health** and
+  **Semantic sources** in their own navigation. Admins find both as tabs of
+  Admin › Data.
 
 Nobody gets to read a table's rows through these abilities: a holder reads
 data only through their own access, as before.

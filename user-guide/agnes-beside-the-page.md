@@ -34,7 +34,7 @@ While Agnes answers with the window closed, the Agnes button at the right end of
 
 An answer follows you. If you move to another kind of page while Agnes is answering, the window there says so on a line under its header ("Agnes is answering in Artifacts", then "Agnes replied in Artifacts"), and **Open** switches the window to that topic. The button beside the closed message box (or the round button) on every page says **Answering** while that answer is coming and **Replied** once it is in and unread, wherever you asked, with where in its tooltip ("Agnes is answering in Artifacts · Open"), and opens on that topic; there the box says "Reply in this Artifacts topic…". A long message stays at six lines in the box and scrolls inside it. You can send your next message while Agnes is answering: with text in the box, Enter or Send sends it and it waits under the answer as **Queued · answered next**; with the box empty, the button stops the answer.
 
-⌘J (Ctrl+J on Windows and Linux) opens and closes it from anywhere on the page. Esc closes it wherever you are on the page, unless a menu or dialog is open; with a half-typed message the first Esc only leaves the box.
+⌘J (Ctrl+J on Windows and Linux) opens and closes it from anywhere on the page; on the Dashboard it opens your conversation in **Agents** instead. Esc closes it wherever you are on the page, unless a menu or dialog is open; with a half-typed message the first Esc only leaves the box.
 
 ## The message box
 
@@ -77,7 +77,7 @@ An artifact's own page works the same way: the header switches between **Agnes**
 
 ## On the Dashboard
 
-The Dashboard has no bar: its own "Ask Agnes anything" box is the way in. The round button shows there only while Agnes is answering or has an unread reply, also one started on another page, with its dot and the page it is on ("Agnes is answering in Library · Open"); Open takes you to it. Asking there opens the same window beside the page, in your main conversation, without leaving the Dashboard. Closing the window (or Esc) leaves nothing behind and puts you back in the box; the next question from the box opens the window again, and **Continue conversation** right under the box (or ⌘J, Ctrl+J) opens it as it was; it is there from the moment the page loads once you have a main conversation, so the cards under it do not move. While the window is open the box is dimmed and sends you to the window, and the window opens below the question cards so they stay whole.
+The Dashboard has no bar: its own "Ask Agnes anything" box is the way in. The round button shows there only while Agnes is answering or has an unread reply, also one started on another page, with its dot and the page it is on ("Agnes is answering in Library · Open"); it opens that conversation as a full page in **Agents**, and so does ⌘J (Ctrl+J) on the Dashboard. A question from the box opens your main conversation as a full page in **Agents**, where the answer comes in; **Back** returns you to the Dashboard, and **Your conversation with Agnes** in the box's list opens the same page. Asking about a single card on the Dashboard still opens the window beside the page, below the question cards so they stay whole, and the box stays usable while it is open.
 
 ## Agnes knows its other topics
 

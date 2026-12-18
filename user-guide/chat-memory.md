@@ -131,7 +131,7 @@ A fact for everyone goes through `agnes memory notes suggest` instead and is che
 
 ## From Microsoft 365 Copilot and other outside assistants
 
-An outside assistant that signs in to Agnes over MCP, such as Microsoft 365 Copilot or a Claude connector, can suggest a fact for everyone with the `remember` tool. The suggestion is checked exactly like **Suggest for everyone** in the chat, and nothing uses it until it passes. An outside assistant cannot save a personal note: save those in the Agnes chat or from Claude Code or Codex.
+An outside assistant that signs in to Agnes over MCP, such as Microsoft 365 Copilot or a Claude connector, can suggest a fact for everyone with the `remember` tool. The suggestion is checked exactly like **Suggest for everyone** in the chat, and nothing uses it until it passes. When the suggestion reads as an observation about the data rather than a rule, such as "this count looks too low", it goes to your admins as a source gap to look into instead. An outside assistant cannot save a personal note: save those in the Agnes chat or from Claude Code or Codex.
 
 ## What it will not remember
 

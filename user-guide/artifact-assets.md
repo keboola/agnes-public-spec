@@ -35,6 +35,21 @@ nothing is stored. The same happens when Agnes cannot tell with certainty how th
 published first. Retrying with the same key returns the original answer. Earlier revisions keep their
 inline media, so the artifact's storage grows first and is not released by the conversion.
 
+## Download a file
+
+Anyone who can open an artifact can fetch the files its published pages use, the same files the web
+gives them. Run `agnes artifact asset download <artifact> <hash>` to save one next to where you are, or
+add `--output` for a file or folder. Agnes checks the bytes against the hash before the file
+appears and never replaces an existing file unless you add `--force`. Your assistant does the same with
+`artifact_asset_download`: a small file comes back directly, a larger one comes back with the link a
+signed-in person opens and the command to run. Reading a page or an artifact lists its files with
+`agnes artifact page read` and `agnes artifact read`.
+
+An artifact whose public link has a password does not give its files to a signed-in reader here; open it
+in the browser and enter the password. A file that only a comment uses, an unknown file and a file no
+page uses all answer the same "no such asset". Editors still see every stored file with its usage;
+readers see no author, usage or deletion dates.
+
 ## Limits and cleanup
 
 A single file, the size of all files of one artifact and the number of files are capped; an admin

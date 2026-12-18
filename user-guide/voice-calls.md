@@ -23,8 +23,9 @@ goodbye too and hangs up.
 The call knows where it runs: on a phone-width screen, in an app without
 Agnes's pages, or in the car, the voice describes where things are in
 words instead of opening pages. While you drive it makes no change that needs
-your yes; when the agent has prepared one, it tells you the approval waits in
-your Inbox, to approve later on your phone.
+your yes. Ask for one anyway and it offers to prepare it; say yes and the agent
+prepares it, and the voice tells you the approval waits in your Inbox, to
+approve later on your phone.
 
 This feature is **experimental** and needs a Postgres-backed Agnes
 instance. An admin turns it on and sets it up; an agent's owner then decides
@@ -172,11 +173,27 @@ agent:
   workflow is saved, the voice tells you what was saved and whether it is on,
   as the app recorded it.
 
-Before anything that cannot be undone, or that approves, sends, publishes,
-shares or deletes, the voice tells you what will happen and waits for your
-"yes". It clicks only after you have answered; the confirmation dialogs of the
-app stay as they are. An approval card in the conversation can be confirmed
-this way too. The call bubble and its buttons are never clicked by voice.
+The screen is for showing and moving around. Every change the voice makes
+(deleting, switching a workflow on, sharing, adding a group member) goes
+through the app directly, as you: during the call it acts with your own
+identity and your own permissions, marked as a voice call in the audit log,
+and that credential stops working the moment the call ends. Before anything
+you did not order yourself, or that cannot be undone, or that approves, sends,
+publishes, shares or deletes, the voice tells you what will happen and waits
+for your "yes". Changes that cannot be undone, that reach other people or
+that only a person may make (deleting or trashing, switching a workflow on or
+off, handing over, lending a connection, adding a group member, sharing,
+transfers) always wait for your "yes", even when you asked for them yourself.
+
+The voice can also decide what waits for you: an approval card in the
+conversation, a workflow approval or a workflow task. It first reads it to
+you (what it is, which workflow asked, what it will do) and decides only after
+your answer once it has finished reading: "Ano" approves, "Zamítni" rejects,
+and "počkej" or "přečti to znovu" decides nothing. If you were
+an admin with your admin rights paused when the call started, the call acts
+without them, as the web chat does. The call bubble and its buttons are never
+clicked by voice. In the car the voice changes and decides nothing and offers
+to leave it for later in your Inbox.
 Saving a new workflow as a draft, switched off, needs no "yes"; switching it
 on does. Saying goodbye never counts as a "yes".
 

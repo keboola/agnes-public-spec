@@ -84,7 +84,7 @@ One instance serves one organization. Users inside an instance are separated by 
 
 - Report suspected vulnerabilities privately through the private vulnerability reporting channel of the Agnes source repository; do not open a public issue, pull request or discussion.
 - Include the affected version, the deployment shape and reproduction details; acknowledgement is aimed for within a few business days.
-- Agnes is released continuously. Security fixes ship in the next stable release; older releases do not receive backports, so self-hosted operators should track the stable channel.
+- Security fixes ship in new builds. Self-hosted operators should keep their installations current because older versions receive no backports.
 - In scope: the application, CLI, connectors, agent runtime, web surfaces and packaging. Out of scope: the operator's own infrastructure, third-party services, and findings that require an already-compromised operator or admin account.
 
 ## Governance and security

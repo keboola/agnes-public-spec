@@ -60,7 +60,7 @@ The organization chooses its model provider: the Anthropic API, Google Vertex AI
 - Every **stable** build is tested automatically as the released image; a build that fails that test is withdrawn automatically and the stable channel returns to the previous good build.
 - An instance can follow a channel with automatic upgrades, pin a specific build, or upgrade manually.
 - Database schema changes are applied automatically as part of an upgrade, before the new version serves requests.
-- Security fixes ship in the next stable release; older releases are not patched, so self-hosted operators should track stable.
+- Security fixes ship in new builds. Self-hosted operators should keep their installations current because older versions receive no backports.
 - Images can be mirrored into the operator's own registry and pinned so that nobody upstream can move them.
 
 ## Operations

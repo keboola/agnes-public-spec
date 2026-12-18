@@ -43,7 +43,9 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Page links and backlinks](artifact-page-links.md): See which pages of an artifact link to a page, and which pages it links to.
 - [Images, video, audio and files](artifact-assets.md): Store images, video, audio clips and files for an artifact, show them on its pages and see how much room is left.
 - [Edit one section of a page](artifact-page-sections.md): Read the outline of a page and one section of it, and replace a section of a Markdown page without sending the whole page.
+- [Find nearby artifacts](artifact-nearby.md): See which other artifacts cover a topic similar to an artifact, one of its pages or one section, and where they match.
 - [Properties on a revision](artifact-revision-properties.md): Attach a small map of your own fields, such as a kind or an owner, to each revision of an artifact or page.
+- [Review artifacts for clean-up](artifact-content-review.md): List the artifacts you can open with what helps decide what to keep, and move many of them to the trash at once.
 - [Sharing an artifact from the chat](artifact-sharing-from-chat.md): Ask the chat to share an artifact with a person or a group, change their role, and undo it.
 - [Handing an artifact to someone else](artifact-ownership-offers.md): Offer an artifact you own to another person; it changes hands only when they accept, and you stay an Editor.
 - [Publishing an artifact on a schedule](artifact-scheduled-publishing.md): Let a nightly job or a CI pipeline publish a new version of the same artifact under a service account, so the link never changes and nothing depends on one person.
@@ -77,7 +79,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 
 - [Admin guide: setting up your instance](admin-guide.md): The first-day path for an admin, from connecting a data source to checking what your analysts will see.
 - [Admin guide: connecting SharePoint](admin-sharepoint.md): The end-to-end path for SharePoint documents, from what to ask IT for, which folders to index and which read model to choose, to the first crawl and how permissions stay current.
-- [Admin guide: artifacts, tables, metrics, skills, memory and organisations as graph evidence](graph-source-records.md): What the settings for Source Records do to the knowledge graph, who can see a claim that cites one, and when they stay off.
+- [Admin guide: artifacts, tables, metrics, skills, memory and organisations as graph evidence](graph-source-records.md): What Source Records do to the knowledge graph, and who can see a claim that cites one.
 - [Admin guide: people, groups and access](admin-access.md): How groups, grants and data packages decide what each person can reach, and how to check it before you tell anyone.
 - [Admin guide: company sign-on (SSO)](admin-sso.md): How to let people sign in to Agnes with your company's own login (Microsoft Entra, Okta or another OpenID Connect provider), what to ask your identity provider's admin for, and how to test it before anyone sees the button.
 - [Admin guide: the directory](admin-directory.md): How to import where people sit in the company, what the import file holds, how a plan is checked by guards, applied and reverted, how to refresh it from a job, how to check what people and the Activity center see, and how to keep it current.
@@ -86,7 +88,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Data catalog and Semantic layer abilities](admin-data-abilities.md): What a member of a group that holds the Data catalog or Semantic layer ability can see and change.
 - [Admin guide: the database backend](admin-database-backend.md): Where your instance keeps its application state, how to move it between DuckDB and Postgres from the admin page, and how to cancel or follow a migration.
 - [Admin guide: setting up the Microsoft Teams bot](admin-teams.md): What to create in your Microsoft tenant for the Teams bot, and where to enter its app ID, tenant ID, app type and app password in Agnes.
-- [Admin guide: importing Microsoft 365 Copilot conversations](admin-m365-copilot.md): Let Agnes learn from your people's Microsoft 365 Copilot chats the way it learns from Claude Code and Codex sessions. What to create in your Microsoft tenant, what to enter in Agnes, how to limit who is imported and how often.
+- [Admin guide: importing Microsoft 365 Copilot conversations](admin-m365-copilot.md): Let Agnes learn from your people's Microsoft 365 Copilot chats the way it learns from Claude Code and Codex sessions. How to connect your Microsoft tenant with the provided app or your own app registration, how to limit who is imported and how often.
 - [Admin guide: Google MCP servers (Gmail, Calendar, BigQuery and more)](admin-google-mcp.md): How to create the Google OAuth client that Google's Workspace MCP servers accept, with "Use this client for an AI-powered agent" turned on, and connect Gmail, Google Calendar, Chat, Drive, Docs or Sheets; and what Google BigQuery needs instead.
 - [Admin guide: handing over a leaver's artifacts](admin-artifact-handover.md): Move the artifacts a deactivated person owns to someone else, and what stays the same and what needs setting up again.
 - [Admin guide: serving your instance on your own domain](admin-custom-domain.md): How to move Agnes to an address on your organization's domain, what your DNS team and your operator each do, and what changes for your users.

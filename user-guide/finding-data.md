@@ -37,7 +37,7 @@ Each agent uses only what you attach to it in the agent's settings; the details 
 
 An agent's Library listing shows the data packages and memory domains its session can access.
 
-The set of things your agents can use is sometimes called your **stack**, and the CLI's `agnes stack` commands use that word. To see only what's in it, open **Filter** and choose **Agents use it**.
+The set of things your agents can use is sometimes called your **stack**, and the CLI's `agnes stack` commands use that word. To see only what's in it, open **Filter** and choose **Agents use it**. Collections of files are the exception: you can search every collection you can reach, in the chat and from an outside assistant such as Microsoft 365 Copilot, whether or not it is in your stack.
 
 Your admin decides which data you can reach. You decide what your agents do with it.
 
@@ -218,11 +218,7 @@ concurrently. Different spellings may still need a reviewed merge.
 
 ### Exact numbers from the knowledge graph
 
-A new instance created from the instance module starts with the settings this
-section and **The knowledge map** below name already turned on, except the one for
-reading permissions per document.
-
-If an admin has turned on **Exact answers from the graph**, your agent and `agnes graph aggregate` can give an exact count, sum, average, median, minimum or maximum over one type of thing or one type of relationship. For example, how many clients use a tool, or the median price of projects above a size:
+Your agent and `agnes graph aggregate` can give an exact count, sum, average, median, minimum or maximum over one type of thing or one type of relationship. For example, how many clients use a tool, or the median price of projects above a size:
 
 *(Technical example omitted from the public copy.)*
 
@@ -245,14 +241,14 @@ agnes graph aggregate count --edge-type in_industry --dst <industry-id> --of src
 
 `--via` names the second relationship and the end of the first one it starts from, and `far.` in a filter or group-by reads the thing at the other end. A thing counts once if any of its second relationships passes. **No second hop** counts things with no second relationship you can read. When you group by the far end, one thing can sit in several groups, so the groups can add up to more than the number. `--row-attribute` shows a value on each row, such as a reason, without changing the number.
 
-If an admin has also turned on **Mark facts from drafts as provisional**, every fact keeps the status of the document it came from, such as draft or final. A value that only a draft, proposal or superseded document gives is **provisional**:
+Every fact keeps the status of the document it came from, such as draft or final. A value that only a draft, proposal or superseded document gives is **provisional**:
 
 - In search results and a thing's details, a value that also appears in a final document shows the final one. A value that only drafts give is marked `provisional`, and each piece of evidence you can read carries its document's status.
 - An exact answer leaves provisional values out and counts them next to the number as **provisional**. Add `--include-provisional` to count them; the answer then says so, and marks each provisional row.
 
 The status comes from the source when it reports one for the file. Otherwise it comes from the document itself: the status the graph read off it, a `Status:` line near the top, a status word in its first heading such as "(draft)", or one in its file name. A sentence in the body that mentions a draft doesn't count. A draft that says so nowhere in those places still goes unmarked. An admin sets which statuses count as provisional, and can turn off a place that marks final documents by mistake, such as file names on an instance with a `proposal-template` folder; each extraction pass reports how many documents each place marked.
 
-If an admin has also turned on **Typed numbers, dates and lists in the graph**, attributes the ontology declares as numbers, dates or lists are read as such when a document is read into the graph:
+Attributes the ontology declares as numbers, dates or lists are read as such when a document is read into the graph:
 
 - A declared number reads "1,200" and "$1,200" both as 1200, and keeps `$` as its unit. Text such as "about a dozen" still counts as **unparsed**.
 - Values in different units are never added together. A sum or average over several units shows no single number; it lists each unit's own count and value instead, and a value with no unit counts as its own unit.
@@ -261,11 +257,11 @@ If an admin has also turned on **Typed numbers, dates and lists in the graph**, 
 
 *(Technical example omitted from the public copy.)*
 
-The value as written and its quote stay unchanged. Facts read before the setting was turned on need a one-off rebuild by an admin.
+The value as written and its quote stay unchanged. Facts read before typed values came on need a one-off rebuild by an admin.
 
 A period is a value on the fact itself, such as a fiscal year, and it has to match exactly: `FY22` and `2022` are different. If the server is busy, or the read can't finish in 20 seconds, you get no number at all, never a partial one, so retry or narrow the question.
 
-Where SharePoint permissions are read per document, an exact answer counts only facts from documents you can open, and it needs an admin to have turned that on as well. The first answer about a large subject can take too long and answer on a retry.
+Where SharePoint permissions are read per document, an exact answer counts only facts from documents you can open. The first answer about a large subject can take too long and answer on a retry.
 
 ### The knowledge map
 

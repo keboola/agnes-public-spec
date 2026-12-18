@@ -707,7 +707,8 @@ an owner may also be removed with `agnes admin metrics owner <id> --remove`.
 ## 7. Skills, plugins and tools
 
 Members of a group that holds the **Library administration** ability find
-Marketplaces and Submissions in their own navigation. At
+Marketplaces and Submissions in their own navigation, and Store moderation
+while it is on. At
 View they read them; at Manage they also sync marketplaces, turn plugins off
 and on, and review submissions. Adding, editing or deleting a marketplace,
 removing a plugin's grants and the template-share queue stay with admins,
@@ -2001,11 +2002,9 @@ full-surface personal access token, or run `agnes init --as-admin --server-url <
 ## Merge duplicate entities in the knowledge graph
 
 The knowledge graph can hold one client under several spellings, or fuse two
-different things into one entity. With **Knowledge Graph merge tools** on in
-**Server configuration**, you can repair both by hand. A merge keeps every name,
+different things into one entity. You can repair both by hand. A merge keeps every name,
 quote and relationship, and each person still sees only what their collections
-allow. A new instance created from the instance module starts with the setting
-on.
+allow.
 
 The `agnes admin graph` commands for merging need a full admin credential, because
 they work on entities whatever collection they came from. The token `agnes login`
@@ -2410,6 +2409,15 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   the whole instance and the jobs Agnes runs on its own schedule, with
   each job's last run (point at it to see the last failure). A failing job also lands in your
   Inbox (see Admin guide: service workflows).
+- Answer time: how long chat answers take. Each
+  question a person sends gets one answer time, from sending it until the
+  answer is stored, time waiting in line included. The page shows the median
+  and the 90th percentile per week, how many answers took over a minute, and
+  the slowest answers in the period with where their time went: the model
+  writing, the tool calls (the steps the agent took, queries they ran
+  included) and the rest. With transcript access, a slow answer opens its
+  chat. Stopped and failed answers, private chats and Brain Score runs are
+  left out. The same numbers: `agnes admin telemetry answer-time`.
 - Telemetry: tool, skill and agent use, query activity
   and AI cost. Pick a time window, search the events, or narrow them by
   user, tool, source and event type; each filter shows how many events it
@@ -2455,10 +2463,10 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   Adoption page: their numbers count only sessions uploaded from their
   Agnes workspace, not Codex or other folders (see
   [Session telemetry](session-telemetry.md)).
-- Artifacts: how artifacts are used, exposed and
+- Artifacts overview: how artifacts are used, exposed and
   rendered, shown while Artifacts is on. Members of a group that holds the
-  **Apps and artifacts administration** ability open it, and Apps
-  usage, from their own navigation: at View they read the overview and the
+  **Apps and artifacts administration** ability open it, and App usage,
+  from the Admin section of their menu: at View they read the overview and the
   Inventory with titles and owners, never content; at Manage they also queue
   failed previews again. Turning off a public link and handing over or
   purging someone else's artifacts or apps stay with admins. Pick a window of 7, 30 or 90 days;
@@ -2801,6 +2809,16 @@ Improvement. A person whose window holds tool calls and
 no sessions is marked **Tool calls only** in Users by activity, and their own
 Adoption page says so. `agnes admin telemetry mcp-clients` shows which
 assistants made the calls.
+
+A person's own Adoption page also lists, under **Suggested for everyone**,
+each time they asked an assistant (an outside one or the web chat) to remember
+something for the whole company, and what happened to it: it became a proposal
+or a source gap (admins open it from the row), it waits for the Brain, it
+changed nothing because the Brain already knew it or does not keep it as
+company knowledge, or the Brain refused it, with the reason. An outside
+assistant can only suggest for everyone, so a request it sends to save a
+personal note is refused and shows here. A refused call also counts as a
+failed call under **MCP clients** on Telemetry.
 
 ### Weak search results
 
