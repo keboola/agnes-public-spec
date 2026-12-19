@@ -50,7 +50,9 @@ calls Google through Agnes's MCP server. An app that can ask you shows Google's 
 **Allow once** and **Don't allow**: **Allow once** lets only that one call through, and **Don't
 allow** keeps Google from running it. Through `agnes mcp`, and in an app that cannot ask you, you get a
 link to a Agnes page that shows the question, the exact call and the app that asked, with the
-same two buttons. Whichever app asked, the same question also waits in your Inbox, and you can
+same two buttons. An app that can open links for Agnes, such as Claude Code, shows that link as a
+button that opens the page; continue in the app after **Allow once** there, and the call runs. If you
+continue before answering the page, the app shows the link again. Whichever app asked, the same question also waits in your Inbox, and you can
 answer it there: the item names the tool ("Allow Gmail.send_message?") and its preview line starts with
 the call's subject or summary, then who it goes to, so two calls of one tool read apart. After **Allow once** on the page or in the Inbox, pick **Allow once** or **I
 answered in the browser** in the app if it still asks, or ask the agent to try the same call again;

@@ -18,7 +18,7 @@ Agnes hosts small web applications next to the organization's data: interactive 
 ### Create and change an app
 
 - Ask for an app in chat in plain language; Agnes builds a draft and shows a live preview in the conversation, iterates on requested changes, and publishes only when the person says so. An existing app can be opened in a chat that already knows which app is meant.
-- Create an empty app and push code to its own git repository with a short-lived push address scoped to that repository, or create an app that tracks a branch of an external git repository.
+- Create an empty app and push code to its own git repository with a short-lived push address scoped to that repository, or create an app from an external git repository, public or private, that Agnes fetches and deploys at the latest commit of a branch or at a chosen commit. Where an admin allows it.
 - Link an app that runs elsewhere (for example a BI report): Agnes hosts nothing and only lists it with a description and sharing. Admins can catalog every app a connected MCP server lists and publish them to chosen groups.
 - Read code and changes in the web page; edit, add, upload, rename and delete files in a web editor. Edits always go into a personal **draft** with its own preview, never into the running app.
 - A draft has its own empty tables, files, variables and secrets, never runs as a service account and does not run scheduled jobs. Variable and secret names can be copied from live without revealing values.

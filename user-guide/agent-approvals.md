@@ -41,9 +41,13 @@ Some actions always ask, whatever you choose:
 
 A suggested next step can also make an agent ask. When an answer read content from outside
 Agnes, such as an email, a web page or a connected app, whoever wrote that content may have
-put its next steps there. Clicking one of them still sends it, and the agent still looks things up
-without asking, but anything it would change, send or share waits for a card first, whatever level
-you chose and even for tools you pre-approved. A change to the agent's own settings or schedules
+put its next steps there. That counts only for a step that names something from that content you
+never wrote in the conversation yourself: a number, a code, a name, an address or a web address,
+such as "Remove the DHL delivery 4711" after reading an email about it. A step that names nothing
+like that, such as "Try opening the shop again", works at your usual level. Clicking a step that
+names something from outside still sends it, and the agent still looks things up without asking,
+but anything it would change, send or share waits for a card first, whatever level you chose and
+even for tools you pre-approved. A change to the agent's own settings or schedules
 becomes a proposal you confirm, and creating an agent or saving a standing instruction from that click is
 refused. Write the request in your own words to work at your usual level.
 

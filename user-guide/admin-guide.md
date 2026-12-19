@@ -390,6 +390,41 @@ first of the two links the person uses sets the password and cancels the other.
 Every account joins the **Everyone** group automatically. Everything else
 reaches a person only through the groups they belong to.
 
+### See how each person signs in
+
+The **Sign-in** column on People names how each account signs
+in: Google, Microsoft, Keboola, your SSO provider by the name on the sign-in
+page, Email link, or Password. An account shows every way it has signed in.
+Password shows only when the account has a password it can use: password
+sign-in is on and SSO is not forced for its address's domain. **Never signed
+in** means no sign-in has been recorded since the account was created.
+**Unknown** means the account is older than the oldest sign-in still in the
+audit log, so whether it signed in before that cannot be told.
+
+To answer "which accounts do not go through our identity provider", open
+**Filter › Sign-in**. **No single sign-on** lists every account that can sign
+in without your identity provider: every account with no sign-in through
+Google, Microsoft, Keboola or SSO (the Unknown ones included), and every
+account that has one but also has a password it can use.
+When your company's identity provider is one of several that are turned on,
+pick it by name instead (for example your Okta door) and compare. **Password**
+lists the accounts that can sign in with a password. The same menu narrows the
+list by **Group**. `agnes admin list-users --sign-in no_sso` gives the same
+list in a terminal.
+
+The **Created** column, and a person's own page under **How it was created**,
+say how the account came to exist: at its first sign-in, and with which
+provider (an account your identity provider lets in through a group is
+created this way the first time the person signs in); added by a person (an
+invitation or **+ Invite person**, `agnes admin add-user`); at instance setup
+(the first admin, or the admin the instance was deployed with); by an
+instance sync; by an import; or by break-glass (`agnes admin break-glass`).
+**Unknown** means nothing recorded it: accounts from before this was kept,
+accounts made with `agnes admin break-glass` before it recorded itself, and
+accounts removed from **Everyone** later. A person's page also shows when
+they last signed in, to an admin who holds Audit log access. This information needs the Postgres backend; on a DuckDB
+instance the column shows a dash.
+
 Who reports to whom and which unit each person is in come from the directory,
 an import an admin loads from the HR system and refreshes by hand. It describes
 the organization and grants nothing. How to import it, check it and keep it
@@ -604,7 +639,14 @@ compute anything, so this step pays off quickly.
   and `agnes admin semantic source sync` say "nothing pruned" with the
   reason, and every admin gets a Needs you item in the Inbox that resolves
   itself after the next sync without problems. A model you removed at the
-  source stays until then. For a private git
+  source stays until then. To put a new version of an uploaded model in
+  place, choose **Edit** on its source's row and paste the new version of the
+  document, or drop the new project folder of a TMDL upload (on the command line:
+  `agnes admin semantic source update <id> --file <path>`). Saving replaces the model and syncs it. Adding a
+  second source for a model that is already uploaded is refused, and the page
+  opens the existing source's **Edit** with your new version instead, since
+  two uploads would keep two copies of every metric. Deleting a source keeps
+  the models it imported. For a private git
   repository, paste an access token in the **Access token** field of the
   form, or use **Set token** on the source's row later. Agnes keeps it
   encrypted, never shows it again, and uses it for that source's clones;
@@ -973,6 +1015,39 @@ decide who gets a plugin.
   would put a blocked version of such an item back in use is refused:
   override it or ask the owner for a fixed version.
 
+### MCP sources, chat channels and agents without the Admin group
+
+Two abilities on the Access page hand this work to a group:
+
+- **Integrations**: the member finds **MCP sources** under **Admin** at the
+  foot of their menu. At **View** they see the sources, their tools and
+  whether a secret is stored; at **Manage** they register, test and change
+  sources and their tools and replace a source's secret. A secret is never
+  shown back. The member never chooses who gets a source or a tool, a
+  source open only to groups the member is not in stays with an admin, and
+  pointing a source at a server environment variable or launching a command
+  on the server needs an admin or a super admin. An address a member types
+  must be https and reach a public address (or a host on the instance's
+  allowed list), even when the instance accepts internal addresses from an
+  admin. A member adds masking to a tool but never removes it, never marks a
+  tool that changes things as one that does not, and never points a tool at
+  another tool on its server. A source a member creates, from the catalogue
+  or by hand, starts turned off and open to nobody; the catalogue registers
+  the tools it finds. When the member turns it on, it opens to admins only
+  and the member no longer changes it. An admin chooses who gets it on the
+  source's page. The same ability lists,
+  archives and deletes chat channels (never one an admin started) and
+  tests the chat and voice setup. The **Microsoft 365 Copilot import** card
+  shows on MCP sources for them: they run and test the import, connect or
+  disconnect the Microsoft tenant, and read its people and runs; its
+  settings stay with an admin in Instance settings.
+- **Agents administration**: the member finds **Agent inventory** under
+  **Admin**. At **View** they see every agent and which tools it gives a
+  person; at **Manage** they revoke an agent's tokens or delete it. An
+  agent owned by an admin, a super admin or anyone whose groups hold more
+  than theirs stays with an admin. Handing an agent to a new owner stays
+  with a super admin.
+
 ### Who may use Agnes and agents
 
 Two permissions decide who may talk to an agent. You find both in
@@ -1340,6 +1415,12 @@ to 16 per worker). A step that finds no free reader within 30 seconds fails.
 When statement preparation refuses a query over a built-in table, its audit
 record includes a hash of the statement and the built-in table IDs. Execution
 requests use an instance setting and dry runs use an instance setting.
+
+Any other query refused before it runs, such as one with a syntax error or
+one that names a table the person can't read, is audited with a hash of the
+statement. When the refusal has a code, such as `sql_not_parseable` or
+`sql_function_not_allowed`, the record keeps it too. The statement itself is
+not kept.
 
 **Refreshes per report per day** (an instance setting,
 default 500), in the same place, caps how often one report's data may be
@@ -1722,13 +1803,16 @@ From the command line (technical): `agnes admin user daily-budget show <email>`,
 `agnes admin user daily-budget clear <email>`. For `set`, enter a finite dollar
 amount greater than zero. To remove the extra budget, use `clear` instead.
 
-### Voice calls
+### Voice control and voice calls
 
-People can call an agent out loud, from the browser or by phone, and talk to
-the chat in voice mode. You set it all up in the **Voice** area of
-Instance settings, without a restart:
+Two separate features share the **Voice** area of
+Instance settings and one Gemini key. **Voice
+control** lets people talk to the chat out loud in the app; it answers and works
+the screen for them. **Voice calls** are calls to and from agents, from the
+browser and by phone (Twilio, phone workflows). Each has its own switch in its own
+group of the area, so you can turn on either one alone. Changes apply without a restart:
 
-1. Turn on **Voice calls**.
+1. Turn on **Voice control**, **Voice calls**, or both.
 2. Under **Connections**, paste a Google Gemini API key into **Gemini key**
    (get one in Google AI Studio). Saving it tests the key at once, and
    **Test the key** tests it again: it checks that Google accepts the key and
@@ -1738,15 +1822,18 @@ Instance settings, without a restart:
    chat's AI provider and key, set in the Chat area;
    voice has no Claude key of its own.
 
-The top of the page says whether voice is ready: **Voice is off**, **On, but
-the Gemini key is missing**, **On, but the chat's AI provider isn't working**
-or **Ready**. Under Essentials you also choose who leads the conversation, the
-Claude model that leads a cascade call, the default voice, voice mode in chat
-and how many minutes a call, a person a day and an agent a month may use.
-Phone numbers, speech models and timeouts are under **Advanced settings**.
+The top of the page says whether voice is ready: **Voice control and voice
+calls are off**, **Voice calls on, but the Gemini key is missing** (or **Voice
+control on**, or both), **… but the chat's AI provider isn't working** or **…,
+ready**. The settings sit in three groups: **Shared** (the Gemini key, the
+models, the voice and the limits, which voice control and voice calls count
+against together), **Voice control** and **Voice calls** (phone numbers and
+outbound calls). Phone numbers, speech models and timeouts are under
+**Advanced settings**.
 Phone calls and phone-number verification also need a Twilio account: paste its
 account SID and auth token into **Twilio for phone calls** under **Connections**.
 How people use it:
+Talking to the app by voice and
 [Calling an agent](voice-calls.md).
 
 ### AI providers in one list
@@ -2000,6 +2087,22 @@ the multi-process section of the deployment guide. The command needs a
 full admin credential: the token a plain `agnes auth login` issues is refused. Use a
 full-surface personal access token, or run `agnes init --as-admin --server-url <url>`
 (add `--force` in a workspace that is already set up).
+
+To see how far the reading has got, open **Claim Extraction** in the **Data** tabs, or
+**Claim Extraction progress** in the menu of a Collection. With SharePoint turned on, pick the **Collections** view; otherwise the page opens on it. It lists every Collection,
+whatever its source: uploaded, Confluence, Drive or SharePoint. For each one it shows the
+Documents read, pending, empty and failed, the Claims, what the reading cost today (since
+00:00 UTC) and in total, and what state it is in: running, waiting, up to date, stopped at its
+Document limit, blocked by the daily spend cap or because today's spend cannot be read, or
+not read because Claim Extraction is turned off, the Collection is not shared with a group, or it is managed or read through a SharePoint
+connection (**Off** while SharePoint is turned off). A queued or running pass shows as such, also for a Collection that would otherwise not be read automatically. A Collection that is up to date but has failed Documents carries a red mark with the count, such as **1 failed**, and says so in the **Why**
+column. Documents already read stay counted while no Ontology is saved. A Collection read through a
+SharePoint connection links to that connection's runs while SharePoint is on. The view lists the Collections the Collections
+list shows you; for one another person keeps private it shows only the name, source and state, no Document counts, Claims or cost. A condition that stops several Collections is explained once at the top, with a
+link to **Server configuration**, or to the **Ontology** page when none is saved. Up to 500 Collections load at once, those that need attention or are running or waiting first, and the filter matches a name, a source or a state word such as "waiting" or "not shared"; the command line and the tool read further with
+`--offset` or `offset`. Cost covers the model calls that are still kept in the call
+ledger, including those of deleted Documents, except the members of a deleted or replaced archive. The counts refresh every 30 seconds. The same data is
+`agnes admin extraction collections` and the `admin_extraction_collections` tool.
 
 ## Merge duplicate entities in the knowledge graph
 

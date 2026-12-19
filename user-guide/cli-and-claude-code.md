@@ -336,6 +336,16 @@ the backslash, use `--` for comments, and don't nest comments or put quote
 and comment marks inside one another. The same applies to
 `agnes snapshot create --from-query`.
 
+A server-side query with a syntax error shows the line that failed, with a
+`^` under the place DuckDB stopped reading. When Agnes can confirm the
+fix, because the corrected statement parses, it adds a hint, for example
+`ASOF is a DuckDB keyword: as a column or table name it needs double quotes`.
+Hints cover a keyword used as a column name, `TOP n`, `[bracketed]` names, a
+comma where `CAST`, `EXTRACT`, `POSITION` or `BETWEEN` need a word, a stray
+comma before a clause, `LIMIT offset, count` and `* EXCEPT`. A function from
+another SQL dialect, such as `ISNULL` or `DATEADD`, names its DuckDB
+equivalent.
+
 ### CLAUDE.local.md upload limit
 
 `agnes push` skips a `CLAUDE.local.md` file over the server's size limit

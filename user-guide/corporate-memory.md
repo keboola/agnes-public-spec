@@ -202,6 +202,16 @@ An admin can settle an open question from its panel on Open questions and tell t
 - **The people who asked are told.** Each person who asked, except you, gets a notification with the question in their own words and the answer, as long as they can see the result: the question's domain must reach them, and for a decision they must be able to open it. For a decision or a metric note they are told at once; for company memory they are told when the proposal is approved, by a reviewer or automatically, and not at all if it is rejected. This also holds for an answer given with **Answer**, in chat or from the Inbox. A decision request filed from a question tells its askers the same way when it is decided; the person who filed the request and those who voted on it hear from the request itself, once.
 - **Improvement summary.** The button of that name on Open questions shows the questions closed, the decisions made and the knowledge approved in the last 7, 14 or 30 days, as Markdown to copy into release notes. Only knowledge that reaches the whole organization is listed, and a question about a person, pay, health, a client or another sensitive subject is counted but not listed.
 
+### Memory administration without the Admin group
+
+An admin can give a group the **Memory administration** ability on Access. Its members look after company memory, but only in the memory domains they can read themselves, worked out the same way as what reaches them: a domain shared with one of their groups.
+
+- **At View** they see the memory domains they read under **Admin › Memory domains**, the proposals and items in those domains (Review, Waiting on you, `agnes admin memory proposals list` and `items list`), and, when they also hold **Other people's conversations**, the open questions and source gaps whose domain is one of theirs.
+- **At Manage** they also approve and reject those proposals, edit and merge them, retire items, answer, dismiss, merge and split those open questions, set a question's or a gap's domain to another domain they read, and run the Brain with `agnes admin memory autopilot run`, which then judges only proposals in their domains.
+- **Never.** A domain they do not read is never listed, and opening one says it is outside their reach. They never see knowledge kept for a group they are not in, other people's conversation quotes in the evidence, anyone's private notes, or the conversations themselves without **Other people's conversations**. Creating, deleting or editing a domain, choosing who may know what is sensitive in it, sharing it with groups and widening knowledge to everyone stay with admins: the domain page shows those actions off, with the reason.
+
+Every request the ability lets through is recorded in the audit log as done through Memory administration.
+
 ### For admins and domain owners
 
 - `agnes admin memory proposals list`, `show`, `approve`, `reject`, `edit <id> --statement …` (rewrite a waiting proposal and re-check it) and `merge <keep> <other> --statement …` (merge two waiting proposals of one domain into the first) review proposals. `list --target source_gap` lists the source gaps, and `agnes admin memory proposals promote <id>` promotes one (`--to semantic_model --address … --op … --text …` for the semantic layer).

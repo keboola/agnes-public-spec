@@ -42,6 +42,13 @@ conversation among their own sessions and can mark it private.
 - The person's prompts and Copilot's answers, with their time. Microsoft does
   not export token counts or the model, so these sessions show no usage or
   cost.
+- The Agnes tools Copilot called to answer each prompt, inside that
+  prompt's turn: each call's name, whether it failed, and how long it took.
+  Agnes keeps no call arguments, so the session shows none. Microsoft
+  sometimes stamps a prompt only when the answer is ready, so a turn starts at
+  its first tool call when that is earlier. Active time (Time spent on
+  Adoption) runs from there to the answer, plus the gaps between turns of up
+  to 10 minutes.
 - Not imported: agents built in Copilot Studio, people without a Copilot
   license (Microsoft keeps nothing to read for them), and people who have no
   Agnes account. Agnes never reads anyone's conversations unless they

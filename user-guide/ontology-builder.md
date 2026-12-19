@@ -76,8 +76,11 @@ not the passage.
 ## Testing and price
 
 A test shows what would be extracted from one document and what had no home in
-the ontology. The price estimate counts the documents in the sampled collections
-and uses the average cost per document on your instance over the last 30 days.
+the ontology. Each fact shows the entity's name and the attribute values read for
+it, and each relationship the names of both ends, so you can check that prices,
+dates and other attributes come out before anything is published. The price
+estimate counts the documents in the sampled collections and uses the average
+cost per document on your instance over the last 30 days.
 With no such history it says there is no estimate.
 
 ## What each type would add

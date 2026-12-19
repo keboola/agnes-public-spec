@@ -145,6 +145,11 @@ resource instead, open Access by resource: it
 lists everything that can be granted with the groups that hold it. Open one to
 change a group's tier, revoke a grant or share it with more groups.
 
+A card names every grant by what it points at, such as an artifact's title,
+including drafts and things the Grant access dialog does not offer. A grant
+whose data package or artifact was deleted, or never existed, is listed under
+**Points at nothing**, where you can revoke it.
+
 A grant on a Library collection also has a level. **Reader** (the default)
 lets the group open, search and download the collection's files; **Editor**
 also lets it upload, replace, move, delete and re-ingest them. The owner and
@@ -196,7 +201,8 @@ a reader sees:
 
 - **Access policy**: rows are filtered or columns hidden per reader. The
   link opens the policy; the info icon beside it shows the policy's note.
-- **Passthrough**: reads run as each person, with their own permissions in
+- **Passthrough**: reads run as each person (or as the Google service account bound to a service
+  account), with their own permissions in
   the source. The source decides what they see; an access policy can only
   narrow it. The info icon beside it says the same.
 
@@ -210,13 +216,38 @@ naming the fix also says what sharing the whole package would expose.
 ## Abilities and Administration: give a group part of the admin work
 
 A group's card on Access lists what the group holds, the
-same way its **Access** list does. **Abilities** lists what the group can
-create, such as **Build apps**. **Administration** lists the parts of running
-Agnes the group holds, each at **View** (see that part) or **Manage**
-(also change it). A section the group holds nothing in says so.
+same way its **Access** list does. A grant is always Access; abilities are
+counted as abilities, never as grants. The row of numbers under the card's name
+shows **Members**, **Access** (the group's own grants), **Abilities** and
+**Administration** (its own abilities), the same numbers as those sections'
+headers, without what it gets from Everyone; the Admin group's Administration
+reads **All**. The group list reads "N members · M grants", adding "· K
+abilities" when the group holds any, and "holds everything" for the Admin
+group. The card's sections follow the Grant access
+dialog: **Access**, **Abilities**, **Administration**, then **Members**, **Set
+elsewhere** and **Points at nothing**. **Abilities** lists what the group can create and use: **Build
+apps**, **Agents - Custom agents** (make agents and use them) and **Agnes
+- default agent** (each person's Default agent). **Administration** lists the
+parts of running Agnes the group holds, each at **View** (see that part)
+or **Manage** (also change it). A section the group holds nothing in says so.
+
+Every person also gets what **Everyone** holds. A new instance gives Everyone
+**Agents - Custom agents** and **Agnes - default agent**, so every other
+card lists them under **Abilities** too, below the group's own, with **Through
+Everyone** in **How they get it**, linking to the Everyone card where they are
+changed; they have no actions on the group's card. The count reads like "1 of
+its own, 2 through Everyone". Where a grant has no level or tier to choose,
+**How they get it** says how it was given, in the words of the **Where it came
+from** filter: **Granted here** (with the admin who gave it, when known),
+**Shared by** the owner, or **Managed elsewhere**.
+
+Every section of a card folds under its title: click the title, or press Enter
+or Space on it. A section with more than six entries starts folded; a shorter
+one starts open.
 
 You give an ability with **Grant access**, next to resources: **Build apps**,
-and the Administration abilities, each listed once under its area (People and
+**Agents - Custom agents**, **Agnes - default agent**, and the
+Administration abilities, each listed once under its area (People and
 access, Instance, Data, Content and Activity). The dialog opens with the
 **Access** list folded to its heading and a count, so the **Abilities** and
 **Administration** sections show at once; click **Access** to open the kinds of
@@ -231,14 +262,16 @@ it, with the same confirmation as revoking any other grant.
 A member finds the admin pages their abilities open at the foot of their own
 menu, under **Admin**, each with its own icon and a name the main menu
 does not use: People holders find **Accounts**, Data catalog holders find
-**Data catalog** for the Data packages page. Brain quality opens
+**Data catalog** for the Data packages page, Memory administration holders
+find **Memory domains**. Brain quality opens
 **Brain Score**, which is in the Brain menu instead.
 
 Not every ability can be given yet. Today these work: **Feature switches**,
-**Data catalog**, **Lake snapshots**, **Semantic layer**, **Brain quality**, **Library
-administration**, **Apps and artifacts administration**, **Workspace content**,
-**Usage and telemetry**, **Maintenance**, **Issue reports**, **People** and
-**Groups and access**. One that
+**Data catalog**, **Lake snapshots**, **Semantic layer**, **Brain quality**, **Memory
+administration**, **Library administration**, **Apps and artifacts administration**, **Workspace content**,
+**Usage and telemetry**, **Maintenance**, **Issue reports**, **People**,
+**Groups and access**, **Integrations**, **Agents administration** and
+**Other people's private content**. One that
 does not work yet is listed in Grant access with "We're working on this. It
 can't be given yet." and cannot be chosen. The same refusal comes from the CLI
 and the API, so no group can hold an ability that would start working later
@@ -248,27 +281,34 @@ conversations**, **Audit log** and **Full data access** are the three rights
 described under
 [Super admins, Content admins and the three rights](#super-admins-content-admins-and-the-three-rights);
 only a super admin gives them, and the card lists them only when the group
-holds them. The **Admin** group holds every ability, so its card lists them
+holds them. **Sessions rated sensitive** is never given to a group: reading sessions
+marked private or for deletion, and changing how they are rated, stays a
+super admin's own work, and Grant access lists it locked with that reason. The **Admin** group holds every ability, so its card lists them
 all and none can be changed. With super admin mode on, the **Super admin**
 group holds them instead, except **Full data access**: a super admin still
 gives that right to the group like to any other, and its card lists it once
 given.
 
-Abilities are never given to Everyone: the Everyone card has no Abilities or
-Administration section, Grant access for Everyone lists them locked with
-"Everyone can't hold abilities. Give them to a group.", and the API refuses
+The abilities under **Abilities** can be given to Everyone, and the Everyone
+card lists the ones it holds. **Administration** is never given to Everyone:
+the Everyone card says so in its Administration section, Grant access for
+Everyone lists the Administration abilities and the three rights locked with
+"Everyone can't hold Administration. Give it to a group.", and the API refuses
 them. Admins keep everything they can do today; an ability only lets people who are not admins do one part of
 it. What a holder of Feature switches sees is on
 [Feature switches](admin-feature-switches.md). The others:
 
 - **Data catalog** and **Semantic layer**: [Data catalog and Semantic layer abilities](admin-data-abilities.md).
 - **Brain quality**: [Brain Score](brain-score.md).
+- **Memory administration**: [Company memory](corporate-memory.md#memory-administration-without-the-admin-group).
 - **Library administration**, **Workspace content** (Prompts and the News editor): the [admin guide](admin-guide.md).
 - **Apps and artifacts administration**: [Artifacts](artifacts.md).
 - **Usage and telemetry** (Telemetry and Adoption): [Usage reporting](usage-reporting.md#who-can-see-usage).
 - **Lake snapshots** and **Maintenance**: [restoring and lake tables](admin-storage-restore.md#who-can-run-this).
 - **Issue reports**: [issue reporting](admin-issue-reporting.md#who-can-work-the-queue).
 - **People** and **Groups and access**: [below](#people-and-groups-and-access-without-the-admin-group).
+- **Integrations** and **Agents administration**: the [admin guide](admin-guide.md#mcp-sources-chat-channels-and-agents-without-the-admin-group).
+- **Other people's private content**: [artifact handover](admin-artifact-handover.md#without-being-an-admin).
 
 The same ability can be read from the resource side: open
 Access by resource and look under
@@ -288,6 +328,11 @@ their members, what each group holds and the share requests; at Manage it also
 creates, renames and deletes groups, adds and removes members, gives and
 revokes data packages, apps and other resources, gives abilities, and answers
 access requests.
+A holder's ability works wherever an admin's rights do: in the web app, with their own personal token
+(the CLI and MCP clients), through the Claude connector and in their own web chat, where a change
+waits on a card for them to approve, as it does for an admin. A custom agent or an agent run never uses
+it. Holders of Groups and access get the group MCP tools (`admin_group_list` and `admin_group_members` at
+View, `admin_group_create` and `admin_group_member_add` at Manage).
 
 A holder can give a group a data package, app or other resource even when they cannot read it themselves; only abilities are limited to the levels the holder holds. A holder never gets more abilities than they hold. They cannot:
 
@@ -709,7 +754,7 @@ This is a safety net, not a guarantee. A trusted source can still hold text an o
 
 ## Doing it from the CLI (technical)
 
-The same group steps are MCP tools for your own Claude connector (`admin_group_list`, `admin_group_members`, `admin_group_create`, `admin_group_member_add`). Creating a group and adding a member are yours to do: an agent run is refused, and a chat's change waits for you to approve its card. Adding a member works in the web or with your own token, not through the connector.
+The same group steps are MCP tools for your own Claude connector (`admin_group_list`, `admin_group_members`, `admin_group_create`, `admin_group_member_add`). Creating a group and adding a member are yours to do: an agent run is refused, and a chat's change waits for you to approve its card. Adding a member works in the web or with your own token; the connector does not list `admin_group_member_add`, since the route refuses it there.
 
 *(Technical example omitted from the public copy.)*
 

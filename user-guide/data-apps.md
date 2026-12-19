@@ -673,6 +673,16 @@ longer has shows as **Remove old pin "<tab name>"** in the same menu. If you los
 goes to trash, its entry disappears from your menu, and it is back once you can
 open the app again.
 
+## Building an app from a git repository
+
+Where your admin has turned on **Apps from external git repositories** (Admin › Server configuration › Features), an app can take its code from a repository you already have on GitHub, GitLab or any https git host, instead of from Agnes's own repository.
+
+- **Create it.** On the Apps page choose **New › New app from a git repository**, then give the repository address (https only), the branch and, for a private repository, an access token. The token is saved in the vault, is never shown again and never appears in logs.
+- **How it deploys.** Agnes fetches the branch into the app's own copy and deploys from there. The Code section, Changes, deploy check, deployment history and rollback work as for any other app. A fetch that runs longer than five minutes stops, and a repository whose kept copy is bigger than 512 MiB is refused; both say so in the error.
+- **Redeploy.** A new commit on the branch goes live on the next **Deploy**. A failed fetch or build leaves the running version untouched.
+- **A specific commit.** In the Deploy dialog, enter a commit (7 to 40 hex characters) to deploy exactly that commit instead of the branch head.
+- **Change the repository.** In the Code section, **Change repository** edits the address, branch or token, and takes effect on the next deploy. Changing the address removes the saved token, so enter it again for the new address. The Code section shows the repository, branch and deployed commit, with no push address.
+
 ## Reading and changing an app's code
 
 The **Code** and **Changes** tabs on an app's page, and in the app pane next to

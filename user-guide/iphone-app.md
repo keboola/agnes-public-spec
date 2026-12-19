@@ -404,11 +404,11 @@ answers an approval or a question card.
 On iOS 26.4 or later, Agnes appears on a CarPlay screen. Tap it and
 choose an agent; the car screen shows only the agents' names. Then just speak.
 
-When your admin has turned on voice mode, it is a natural conversation: the
+When your admin has turned on voice control, it is a natural conversation: the
 agent speaks with a natural voice, answers briefly, says what it is doing while
 it works, and you can interrupt it by speaking. Where the car's sound does not
 allow that, use the microphone button instead. See
-[Calling an agent](voice-calls.md). Otherwise, or when your voice
+Talking to Agnes by voice. Otherwise, or when your voice
 minutes are used up, Agnes listens, repeats your question so you know what
 it heard, tells you where it is looking, then reads the answer with your
 iPhone's voice and listens again. It says so when the natural voice is not
@@ -425,23 +425,23 @@ iPhone. Until you allow it, the car uses your iPhone's voice.
   whether Agnes is listening, thinking or answering.
 - **Ending.** Tap the cross or the back button. Agnes also ends the
   conversation when you stay silent. The microphone button silences
-  the agent while it speaks, so you can ask again. Without voice mode it also
+  the agent while it speaks, so you can ask again. Without voice control it also
   stops the agent's work on your question.
-- **Approvals.** Nothing you say in voice mode counts as a yes while you drive.
+- **Approvals.** Nothing you say in voice control counts as a yes while you drive.
   A change that needs your approval is not made during the call. Agnes
   tells you whether the approval waits in your Inbox, where you decide on your
   iPhone later, or whether you need to ask again when you have stopped. While an
   approval waits, the agent gets no further request, but Agnes can still
-  look things up. Without voice mode
+  look things up. Without voice control
   Agnes tells you that the agent needs your confirmation and ends the
   conversation.
   If you have not allowed sharing with AI yet, Agnes says so,
   and the question waits for you when you open the app on your iPhone.
-- **Where your voice goes.** In voice mode your voice goes through your
+- **Where your voice goes.** In voice control your voice goes through your
   Agnes server to the speech model your instance uses, and the minutes
   count toward your voice limits. Agnes does not keep the audio. Without
-  voice mode your iPhone turns your words into text, as in dictation.
-- **Language and audio.** In voice mode Agnes speaks the language set for
+  voice control your iPhone turns your words into text, as in dictation.
+- **Language and audio.** In voice control Agnes speaks the language set for
   the agent or for you, otherwise your dictation language, and keeps the car's
   audio, so the radio is silent until you end the conversation. Without voice
   mode it uses your dictation language and the best voice for that language installed

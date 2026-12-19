@@ -880,6 +880,58 @@ the same person again.
 `agnes admin directory departed` lists them: those still inside the grace
 period and those past it.
 
+### Deactivating leavers automatically
+
+A departure on its own ends no access: the person's account stays active until
+you deactivate it. Turn on **Deactivate leavers automatically** (Server config,
+or the keys below) and Agnes deactivates the account itself, the same way
+**Deactivate** on the Users page does: open sessions, personal access tokens,
+scheduled agent runs and data app credentials stop at once.
+
+*(Technical example omitted from the public copy.)*
+
+Agnes acts when:
+
+- the directory marks the person as departed, from any source (a provider
+  sweep, a SCIM source or an import), after `delay_days`; it checks every five
+  minutes;
+- a SCIM source sets the person `active: false` or deletes them, at once while
+  `delay_days` is `0`, and the directory decides as above (with a main source,
+  only the source that decides counts);
+- the Okta, Entra or Google group source reports the account gone when it
+  refreshes the person's groups (in the background or on **Refresh groups**),
+  at once. Okta and Entra count only for a person that source has already
+  matched to the account, or who signs in through that Entra tenant: an
+  address the source never knew is not a departure.
+
+Every deactivation writes a an instance setting event to the audit log with its
+source (`directory`, `scim`, `okta`, `entra` or `google`), the directory person
+and when they departed: that is the evidence an auditor asks for.
+
+Agnes never deactivates:
+
+- service accounts;
+- a protected account (one only a super admin may change) or the last active
+  admin. Only people count as other admins, not the scheduler or other system
+  accounts, and an admin whose Admin group came from the provider that reports
+  them gone still counts as one. They stay active, the audit log gets an instance setting, and
+  admins get an Inbox notice to deactivate the account themselves once access
+  is handed over.
+
+A batch that would deactivate more than max per day accounts in 24 hours
+deactivates nobody: a wrong import or a provider outage should not lock out
+the company. The audit log gets an instance setting and admins get an
+Inbox notice. Agnes never deactivates part of a batch, so a backlog
+larger than the limit, such as the people who left before you turned this on,
+waits until you raise the limit or deactivate the accounts yourself. Check
+the directory first; the five-minute run retries the held leavers, those a
+group source reported included, and the notice closes on the next run that
+fits.
+
+A person who comes back is not reactivated: an admin reactivates the account
+on the Users page. If you reactivate a leaver while the directory still says
+they left, Agnes leaves the account alone.
+
 ### People the sweep cannot pair
 
 The sweep pairs each person the provider lists with one person in the

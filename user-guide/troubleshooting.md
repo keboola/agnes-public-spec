@@ -171,6 +171,11 @@ update stops before it changes anything and says which tool it could not find.
 - "uv was not found": install uv from [docs.astral.sh/uv](https://docs.astral.sh/uv/)
   or put it on your `PATH`, then run `agnes self-upgrade`.
 - "has no pip": reinstall the CLI once, as in the section above.
+- "SHA-256 ... but the server published ...": the downloaded file is not the
+  one Agnes published, for example because a proxy changed or cut it
+  short. Nothing was installed. Run `agnes self-upgrade` again; if it keeps
+  failing, tell your admin, since something between you and the server alters
+  the download.
 
 ## An update failed and agnes is gone
 
@@ -266,6 +271,27 @@ Your files follow your groups within a minute. You can refresh once a minute.
 The section is there only when you sign in with your Microsoft account. If the
 files are still missing after a refresh, check in SharePoint that the group
 really gives access to them, then tell an admin.
+
+## A page says Agnes is restarting or can't be reached
+
+Agnes is restarting, usually for an upgrade, or your browser cannot reach
+it. A list or section that could not load says "Agnes is restarting or
+can't be reached right now." and that it will load as soon as Agnes is
+back; a conversation says the same and that it will open then. Leave the page
+open: it loads on its own once Agnes answers again, usually within a
+minute or two. **Try again** loads it at once. The next page of a long list
+says "Try again in a minute." instead and waits for you to click **Try again**.
+If it stays like this for longer, check your connection, then tell an admin.
+
+## The CLI reports a certificate error
+
+The CLI checks the server's certificate against your computer's own list of
+trusted certificates: the Keychain on macOS, the certificate store on Windows
+and the system bundle on Linux. A network that inspects encrypted traffic, such
+as Cloudflare WARP or a company proxy, works without extra setup once your IT
+has installed its certificate on your computer. If you set a certificate file in
+`SSL_CERT_FILE`, the CLI keeps using only that file, as before. If the error persists, ask
+your IT whether their certificate is installed on your computer.
 
 ## The CLI says the server is upgrading
 

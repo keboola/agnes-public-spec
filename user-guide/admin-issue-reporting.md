@@ -114,7 +114,7 @@ are set beside it.
 summary, so others say "affects me too" instead of filing again. A resolved one
 stays listed for the days set in
 Integrations › Advanced › Support
-(7 by default).
+(3 by default).
 
 **Failure reports** come with session analysis: wherever it is on,
 Agnes files a report from `system:session-analysis` when the same one of

@@ -105,6 +105,24 @@ Each artifact result carries these as `warnings`, so you can read what changed.
 The change is recorded in the audit log, one entry per moved artifact plus one
 summary; the log is written on a best-effort basis.
 
+## Without being an admin
+
+An admin can give the **Other people's private content** ability to a group
+on the Access page. A member finds **Artifact handover**
+under **Admin** at the foot of their menu. At **View** they see who left
+artifacts behind and what one person owns; at **Manage** they also move
+them. **Find a person** also finds people who were deactivated and own no
+artifacts any more, so their personal memory can still be reviewed. When they open a person, the dialog also shows how many personal
+memory notes that person keeps (never their text), with **Erase personal
+memory…** at Manage. The CLI does the same with `agnes admin user memory
+summary` and `agnes admin user memory erase`.
+
+A holder never hands artifacts to themselves, and never acts on the
+artifacts or memory of an admin, a super admin or anyone whose groups hold
+more than theirs: those come back with "outside your reach" and stay with
+an admin. Every read and every move is in the audit log under the holder's
+own name, marked with the ability they used.
+
 ## Tips
 
 - A request moves up to 100 artifacts and stops starting new ones after

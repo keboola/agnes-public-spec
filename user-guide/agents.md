@@ -46,7 +46,9 @@ belongs to an agent, and a new conversation starts as a
 
 With no agents yet, Agents explains what they are. Describe a job
 in a sentence and Agnes opens with your sentence ready to send, or choose
-**New agent** to create an agent at once.
+**New agent** to create an agent at once. The list still shows the **Custom agents**
+heading with **+ New agent** beside it, and one short line under it says your agents
+will show up there. If you cannot make agents, the line says an admin can give you access.
 
 ## Creating an agent in conversation
 
@@ -665,8 +667,8 @@ small cards. A card shows only once it has something in it:
   who the agent answers to, its backup and what it answers for. The agent's owner
   changes them here. What the agent answers for sits in **About** as
   **Responsible for**.
-- **Admin tools**: for an admin, on their own agent. Turn it on and the agent
-  can read and change what needs admin rights, with your admin rights, in your
+- **Admin tools**: for an admin or a holder of an ability, on their own agent. Turn it on and the agent
+  can read and change what needs admin rights, with your admin rights or abilities, in your
   own conversations with it; some changes ask you on a card first. Nobody else
   who talks to the agent gets them. Your default agent starts with admin tools
   on, every other agent with them off. Only an agent with access to all your
