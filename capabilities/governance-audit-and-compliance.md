@@ -22,6 +22,7 @@ Agnes records who did what, through which surface and when, in a single classifi
 - Audit coverage is part of how each feature is built and is checked automatically; reads left out are limited to things like health checks, a person reading their own records and static assets.
 - Rows record the channel: a request an agent's sandbox made on a person's behalf is marked as such with its session; a chat's admin changes are marked with the chat as channel.
 - Read-only **view as** sessions record each record the admin opened while viewing as the person.
+- When Agnes writes an audit entry for a change or read that a person who is not an admin made through an **ability**, the entry names that ability.
 - Reads that bypassed a row policy are marked with the tables involved.
 - Row and column policies are versioned through the audit log.
 - Queries on Agnes's internal usage tables record the session, agent, owner and caller, or the data-app viewer.

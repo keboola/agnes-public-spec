@@ -2,7 +2,7 @@
 
 ## Summary
 
-Agnes authorizes every request on the server, on every surface, from the caller's identity and group memberships. The model has deliberately few moving parts: an **Admin** group for instance administration, and flat **resource grants** of the form "this group may use this resource" for everything else (data packages, Collections, memory domains, plugins, agents, data apps, artifacts and other resource types). On top of table grants, admins can attach **row and column access policies** that filter what each caller sees. People sign in through the organization's identity provider; groups can be synced from it. Agents act with a strictly narrower authority than the people they work for, recomputed on every request.
+Agnes authorizes every request on the server, on every surface, from the caller's identity and group memberships. The model has deliberately few moving parts: an **Admin** group for instance administration, flat **resource grants** of the form "this group may use this resource" for everything else (data packages, Collections, memory domains, plugins, agents, data apps, artifacts and other resource types), and **abilities**, grants that hand one part of the admin work to a group that is not an admin group. On top of table grants, admins can attach **row and column access policies** that filter what each caller sees. People sign in through the organization's identity provider; groups can be synced from it. Agents act with a strictly narrower authority than the people they work for, recomputed on every request.
 
 ## Who uses it
 
@@ -10,6 +10,7 @@ Agnes authorizes every request on the server, on every surface, from the caller'
 |---|---|
 | Administrator | Creates groups, grants resources, configures sign-in and group sync, attaches row and column policies, offboards people, revokes tokens. |
 | Super admin (optional mode) | Decides who is an admin and holds the rights to read transcripts, read everyone's audit log and bypass row policies. |
+| Ability holder | Does one part of the admin work, such as feature switches, the data catalog, people or groups, at View or Manage, without being an admin and without a way to raise their own access. |
 | Resource owner | Shares their own Collections, artifacts, agents and apps within the limits the instance allows. |
 | Any signed-in person | Sees only what their groups grant; can check their own effective access and see why a table shows no rows. |
 | Identity / IT admin | Registers Agnes in the identity provider and assigns who may sign in. |
@@ -18,11 +19,12 @@ Agnes authorizes every request on the server, on every surface, from the caller'
 
 ### Groups and grants
 
-- Two system groups: **Admin** and **Everyone** (every account joins at creation).
+- Two system groups: **Admin** and **Everyone** (every account joins at creation); with super admin mode on, a third, **Super admin**.
 - Grants are `(group, resource type, resource)`; a person's access is the union over their groups. There is no hierarchy, inheritance or negative grant, so access is deterministic and easy to explain. To express "everything except one table", split the package.
 - A grant can be scoped to **everyone on the instance**, including accounts in no group; this is withheld for resource types where it is not a coherent audience.
 - Data packages and memory domains can be granted as **Automatic** (always in the person's stack) or **Optional** (the person adds it).
 - Collections are granted at **Reader** or **Editor** level; owners keep rename, delete and re-share.
+- **Abilities** give a group one part of the admin work at View or Manage (see [Administration](administration.md) for which parts). The admin work can be given to any group except Everyone and the group that already holds it, a directory-synced group included, and never as a grant to everyone; the Admin group (the Super admin group when super admin mode is on) holds every ability that needs no separate grant, and the Access picker shows those as already held; the everyday abilities (default agent, Custom agents, Build apps) can be given to Everyone. A holder uses an ability on the web, the CLI and API, the Claude connector and in their own web chat, exactly where an admin is let in, and never through an agent's sandbox or while an admin has paused their admin rights. A holder can never give an ability or level they do not hold, give anything to a group they are in, change their own memberships, change the Admin group, or act on an admin's or a protected account.
 - Authoring hosted apps is a capability of its own, separate from reading them; app collaborators and app-owned tables have their own rules, and granting an app never grants its tables.
 - **Access by person** shows exactly what someone reaches, including how many rows each row policy leaves them, before you tell them anything.
 - **View as** lets an admin open Agnes read-only as a person to check their access; entering, leaving and the records opened while viewing are audited.
@@ -74,7 +76,7 @@ Available once an admin turns the option on in instance settings.
 ### Agents and delegation
 
 - An agent's effective authority is its **owner's current grants intersected with the agent's declared scope**, and additionally intersected with the **caller's own grants** when someone else runs a shared agent. It is recomputed on every request, never baked into a token.
-- Agents never inherit their owner's admin rights: agent sessions are refused admin routes by principal type.
+- Agents never inherit their owner's admin rights or abilities: agent sessions are refused admin routes by principal type.
 - Who the agent acts as depends on how it is reached: a scheduled run or webhook trigger runs as the owner; a person chatting with a shared agent, calling it through the agent API, delegating to it, or mentioning it in a bound Slack channel is filtered by their own access. A Slack user without a linked Agnes account is refused before any session starts.
 - The agent builder discloses, before it becomes a surprise, which tables in the agent's scope carry row policies and which SharePoint Collections it reads, with the owner's visible row counts.
 - A scoped or shared agent session records a point-in-time snapshot of the scope it started with (and, for a shared agent, what the caller could reach), for audit; access is still resolved again on every request.
@@ -96,16 +98,16 @@ Available once an admin turns the option on in instance settings.
 - **What Agnes does not govern:** the inside of connected systems. A connection reaches its source as the configured principal, and that principal's permissions are the boundary upstream; Agnes's own audit trail keeps per-person attribution when many people read through one service account.
 - **Existence is not leaked by name.** A refused caller learns only that the id they sent exists, never the object's name; self-service diagnostics answer identically for a missing table and one the caller cannot see.
 - **One organization per instance.** Users are separated by grants, per-user workspaces and per-session sandboxes; separate organizations run separate instances.
-- **Grant changes are audited**, including who granted what to whom.
+- **Grant changes are audited**, including who granted what to whom, and when Agnes writes an audit entry for a request an ability let through, the entry names that ability.
 
 ## Available on
 
 | Surface | Capabilities |
 |---|---|
 | Web app (admin) | Access workspace (groups, grants, access by person), People, Tokens, Instance settings (sign-in, SSO, group sync, policies option), Tables (policy editor and preview), view-as |
-| Web app (everyone) | Profile with effective access and table policy diagnosis, Share dialogs, Request access |
+| Web app (everyone) | Profile with effective access and table policy diagnosis, Share dialogs, Request access; ability holders see the admin pages their abilities open |
 | CLI | `agnes admin` group, grant, user, token, service-account and policy commands; `agnes auth` login, whoami, token list and revoke |
-| MCP | Effective-access tool for every caller; admin access-picture tools |
+| MCP | Effective-access tool for every caller; admin access-picture tools; ability holders see the tools of their abilities where those have tools |
 | REST API | Groups, grants, users, tokens, service accounts, effective access, policy preview |
 
 ## Deployment notes

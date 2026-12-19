@@ -4,6 +4,8 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 ## A
 
+**Ability**: One part of the admin work, such as feature switches, the data catalog or people, that an admin gives to a group that is not an admin group, at View (see it) or Manage (also change it). The abilities to create and use things (the default agent, Custom agents, Build apps) can also be given to Everyone; the admin work never can, but it can go to any group other than Everyone and the one that already holds it (the Admin group, or the Super admin group when super admin mode is on), a directory-synced group included. A holder can never give more than they hold. Admins hold every ability. Reading other people's conversations, the audit log and all data are rights, not abilities, and only a Super admin grants them; and Sessions rated sensitive stays with a super admin.
+
 **Absence**: An approved period a person is away, imported from an HR or leave system. People shows it as an Away mark saying until when, never why.
 
 **Access end date**: The moment one way into an Artifact, such as its public link, the Everyone audience, a group or a person, stops granting access. Other ways in keep working.
