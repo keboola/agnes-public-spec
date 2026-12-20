@@ -541,12 +541,16 @@ by topic, for example “Show me the delayed shipment card from our delivery
 planner so I can try different arrival dates.” Ask for a separate analysis
 if you want an explanation of the figures. You can close the full app.
 The card loads the current record, so it can change when you revisit a chat.
-Only the latest matching answer listens for commands such as showing more
-detail. If the card suggests a question, review it and choose **Send question**
+Only the latest matching answer shows the card and listens for commands such
+as showing more detail; an older answer keeps a line that links to the app.
+The card sits in a framed area that follows the light or dark theme and shows
+a loading placeholder until the app responds. If the card suggests a question, review it and choose **Send question**
 or **Cancel**. The surrounding answer stays available if the card cannot load.
 
-**Settings → Apps** lists the shared settings of every published app you own.
-A choice such as the default month saves automatically and applies to everyone
+**Settings → Apps** shows one headed group for each published app you own that
+offers shared settings, and one collapsed row for the apps that don't, with a
+short reason and a link to each app. A choice such as the default month saves
+automatically and applies to everyone
 who uses the app, including assistants. To undo a change, select the previous
 value.
 
@@ -562,8 +566,12 @@ access. Here is an example for an app that shows orders.
 *(Technical example omitted from the public copy.)*
 
 This version supports up to six settings, each with two to six choices and its
-own key, and one card. A repeated key or one invalid setting turns all of them
-off. Declare an app table named `preferences` with a text column matching each
+own key, and one card. The optional `description` is one sentence of at most 200
+characters that Settings → Apps shows under the label; say what the setting
+changes and who sees it. A repeated key, more than six settings or one invalid
+setting turns all of them off, and the app's Agents section lists what to fix
+as a problem after you sync. These problems do not stop agents from reading the
+app. Declare an app table named `preferences` with a text column matching each
 key. Each save appends a row. The named view must take no arguments and return
 one row with the current value in that column. Use the same view to choose the
 app's default. Settings → Apps lists the settings of every app you own.
@@ -575,6 +583,15 @@ the card receives that parameter in its URL, for example
 viewer's access when loading the record. The card sends `agnes:ready` to
 the parent and can receive the theme and declared non-destructive UI commands
 for that record. Check the parent window and its exact origin on every message.
+
+The parent sends a JSON body after
+`agnes:ready` and again whenever the person changes the theme. Draw your own
+background and text colors from it, so the card stays readable in both themes
+inside the frame Agnes draws around it:
+
+*(Technical example omitted from the public copy.)*
+
+*(Technical example omitted from the public copy.)*
 
 ### Let the assistant work with a live card
 

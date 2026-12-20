@@ -43,6 +43,14 @@ Your admin decides who gets access to what. To ask for more data, see
 | What you did, as metadata only (a chat answered, an artifact published, a tool called), never the content | Only when your operator turns usage reporting on; see [Usage reporting](usage-reporting.md) | Admins, in the server settings |
 | How the instance as a whole runs, as totals per day, the setting of each feature switch, plus a few lists of recent calls and sessions with opaque ids, written once a day to a Storage bucket the operator chose, an account id only beside a person's spend, recent model calls and daily spend cap refusals, never email addresses or message text | Only when the ops export is turned on for this instance; see Ops export | Not shown to people; admins see the setting and its status in Instance settings |
 
+### Search by meaning
+
+On Kubernetes, an admin can approve a service that receives shared Brain page
+text and first chat questions for matching. A separate approval lets it process
+indexed personal and shared notes, company memory, searches of those texts and
+session topic labels and summaries. Both approvals start empty. Ask your admin
+which [search model settings](admin-guide.md#search-model) apply.
+
 ### Claude Code sessions and `agnes push`
 
 If you use Agnes from Claude Code, `agnes push` uploads your session

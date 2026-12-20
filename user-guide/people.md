@@ -594,6 +594,14 @@ title or unit matched. The route describes the organization and grants nothing.
 Your agent also knows whom it works for: your card lists the people who share
 your manager, so it can tell who your colleagues are.
 
+If an admin turns on contact suggestions, ask “Who handles payments?”.
+People and knowledge search can suggest one place to ask. A person's own
+Responsibility takes priority. Otherwise a matching job title or team name,
+including another name from an [ontology you can read](ontology-search-map.md),
+can point to one team. If several teams match equally, there is no suggestion.
+**Not confirmed yet** means you should check with that contact before relying on
+them as the owner. A suggestion never assigns work.
+
 From the command line: `agnes directory route "refunds"` (add `--json` for a
 script).
 

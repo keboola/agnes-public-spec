@@ -163,6 +163,13 @@ never lands in your shell history.
 
 Add `--json` to most commands to get output that scripts and agents can read.
 
+### Pulling during a refresh
+
+While a refresh runs, `agnes pull` uses the last published copy of a table.
+If the server asks you to wait, the CLI skips further attempts for that table
+during this pull. Run `agnes pull` again after the suggested delay to get
+the latest published copy.
+
 ### Reading this documentation from the terminal
 
 The pages you're reading now are also available in the CLI:

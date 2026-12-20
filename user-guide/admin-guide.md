@@ -1326,7 +1326,9 @@ and can't be changed here until whoever runs the server removes the variable.
 **Which pages the left menu shows.** **Left menu** under **Look & feel** in
 Instance settings lists the built-in pages of the menu:
 Home, Inbox and Agnes at the top, then Agents, People, Artifacts, Apps,
-Library and the rest. Turn a page off to take it out of the menu for everyone,
+Library and the rest. While Agents is in the menu, Agents is the way to
+Agnes and the Agnes entry stays out of it; it shows only when Agents
+is turned off or a person may not use Agents. Turn a page off to take it out of the menu for everyone,
 or drag it (or use Alt and the arrow keys) to change the order; the top three
 and the other pages each keep to their own group. A page you turn off still
 opens from a link or search, and the people who could open it still can. A
@@ -1682,6 +1684,25 @@ Instance settings, picks the model that lets search rank
 by meaning. **BGE-small** and **BGE-M3** are built into Agnes and run on your
 server. **Keboola GPU** is a model service run by Keboola.
 
+On Kubernetes, **Allow local embeddings on Kubernetes** is off by default.
+Selecting a built-in model alone does not load it. Turning permission off stops
+new local calculations. Restart pods to reclaim memory already allocated to a model.
+
+Two fields let you approve sending text to a service you trust. Both start
+empty and apply only on Kubernetes. Copy the exact HTTPS embedding address
+for BAAI/bge-m3 with 1024 dimensions. Clear the approval before changing
+services or update both addresses together.
+
+- **Approved embedding address for Brain pages** lets the worker send shared
+  page text in the background. Chat can then send just the first question.
+  Pages without a matching vector can still match by words.
+- **Approved embedding address for notes, company memory and session topics**
+  lets the service receive personal and shared notes, company memory, searches
+  of that material and extracted topic labels and summaries. Select **BGE-M3**
+  as the search model, leave the model revision empty and set the service key.
+  Without approval or local embeddings, notes and memory match by words and
+  topic assignment skips new embeddings.
+
 What is sent to a model server, whether it is Keboola GPU or an address you enter
 yourself:
 
@@ -1711,8 +1732,9 @@ When you choose it and save, Agnes fills in these settings for you:
 - the two waits, **Embedding wait** and **Re-ranking wait**, when the service
   sets them, otherwise the defaults
 
-They replace what you had there. Your built-in model stays as it was, and notes,
-session analysis and company memory search keep using it.
+They replace what you had there. Your built-in model stays as it was. Sending
+notes, company memory and session topics to the service on Kubernetes still
+requires the separate approval above.
 
 The one thing left for you is the access key. This page has no field for it. A
 super admin stores it from the command line:
@@ -2065,6 +2087,24 @@ does not always repeat itself: run the comparison once with the model that gave
 the stored answers to see that ceiling, then read a few of the disagreeing
 conversations before you route the task. Only `session_facets`
 can be compared.
+
+## Check whether tool memory helps (technical)
+
+Each chat gets the tools it will probably need loaded up front, so the
+assistant does not have to look them up first. It learns them from earlier chats: an
+agent's scheduled or API runs get the tools of the same agent and person's
+last three runs, and a person gets the tools they used in two or more chats in
+the last 30 days plus the ten most used on the instance. This is tool memory.
+It never shows anyone a tool they could not use already.
+
+One chat in ten is a holdout that gets nothing, so you can compare.
+`agnes admin telemetry tool-memory` (optionally `--window 7d|30d` and
+`--json`) shows, for agent runs and for person chats, how often each arm
+looked up tools, how long the first answer took, how often the assistant
+claimed it had no tool and how many tool errors there were, and what a chat
+cost. Each figure says whether memory is better, worse or only noise; it needs
+at least 30 chats in each arm before it says anything else. **Tool memory** in
+the feature switches turns it off.
 
 ## Build the knowledge graph from a Collection
 

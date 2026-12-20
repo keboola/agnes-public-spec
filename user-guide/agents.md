@@ -61,6 +61,8 @@ The new agent uses only the resources both you and the agent helping you can alr
 **+ New agent** beside the **Custom agents** heading on Agents creates an agent at once and opens its conversation. It is called
 **New agent** and asks what it should do for you.
 When you answer, it names itself after the job, and the answer shows **Rename** and **Undo**.
+Its first setup (name, role, instructions and the data, plugins and connections you can use yourself) applies at once
+unless you chose **Always ask**; a connection that would run with your own account, or an agent that already has a schedule or trigger, still waits for your OK.
 A New agent you never wrote to is removed after a day, so a stray click leaves nothing behind.
 
 The [agent panel](#the-agent-panel) beside the conversation is where you set the agent up:
