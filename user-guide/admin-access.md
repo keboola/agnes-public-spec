@@ -241,6 +241,20 @@ its own, 2 through Everyone". Where a grant has no level or tier to choose,
 from** filter: **Granted here** (with the admin who gave it, when known),
 **Shared by** the owner, or **Managed elsewhere**.
 
+Members of a group can also hold an ability through another group they are
+in. **Abilities** and **Administration** list each such ability last, with
+**How they get it** saying how many of the group's members hold it and
+through which groups, for example "2 of 2 members, through Keboola", each
+group name linking to its card. A member who holds it through several groups
+is counted once. An ability with levels names the level, for example "Manage ·
+1 of 5 members, through Sales"; a level the group already holds, or a lower
+one, is not listed again, while a higher level its members get elsewhere is. These rows cannot be revoked here: **Revoke** is disabled and
+says where the ability is set, so remove it on that group's card or take the
+person out of that group. The count then reads like "None of its own, 2
+through other groups". The Admin group and Everyone show no such rows: Admin
+holds everything, and every account is in Everyone. For the same reason, what
+a member holds by being in the Admin group is not listed on other cards.
+
 Every section of a card folds under its title: click the title, or press Enter
 or Space on it. A section with more than six entries starts folded; a shorter
 one starts open.
