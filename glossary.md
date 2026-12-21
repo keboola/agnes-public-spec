@@ -4,7 +4,7 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 ## A
 
-**Ability**: One part of the admin work, such as feature switches, the data catalog or people, that an admin gives to a group that is not an admin group, at View (see it) or Manage (also change it). The abilities to create and use things (the default agent, Custom agents, Build apps) can also be given to Everyone; the admin work never can, but it can go to any group other than Everyone and the one that already holds it (the Admin group, or the Super admin group when super admin mode is on), a directory-synced group included. A holder can never give more than they hold. Admins hold every ability. Reading other people's conversations, the audit log and all data are rights, not abilities, and only a Super admin grants them; and Sessions rated sensitive stays with a super admin.
+**Ability**: One part of the admin work, such as feature switches, the data catalog or people, that an admin gives to a group that is not an admin group, at View (see it) or Manage (also change it). The abilities to create and use things (the default agent, Custom agents, Build apps, Create artifacts, Create workflows, Agent computers) can also be given to Everyone, and every instance gives Everyone the last three; the admin work never can, but it can go to any group other than Everyone and the one that already holds it (the Admin group, or the Super admin group when super admin mode is on), a directory-synced group included. A holder can never give more than they hold. Admins hold every ability. Reading other people's conversations, the audit log and all data are rights, not abilities, and only a Super admin grants them; and Sessions rated sensitive stays with a super admin.
 
 **Absence**: An approved period a person is away, imported from an HR or leave system. People shows it as an Away mark saying until when, never why.
 
@@ -29,6 +29,8 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 **Admin elevation**: An admin's ability to override ordinary sharing and grants. A browser session has it unless the admin pauses it; CLI sign-ins, chat sandboxes and connectors do not have it by default.
 
 **Admin Tools**: An admin's per-agent choice to let their own web conversations with one of their agents act with their admin rights. It applies only to that admin, and each admin change is allowed, asked on a card or refused by policy.
+
+**Agent computers**: The ability to create a Computer, and to start or reset an asleep one with Start or Reset. Every instance gives it to Everyone until an admin narrows it; without it nothing a person already has is removed, a Computer they already have still wakes when their agents need it, and an agent that would need a new Computer works in the regular sandbox instead.
 
 **Agent Contact** *(in preview)*: A person an agent's owner allows the agent to ask questions. Adding a contact records the owner's agreement that the agent may share what it worked on with that person.
 
@@ -213,6 +215,10 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 **Correction Report**: A person's report that the directory shows a wrong manager, unit or title for someone, with the proposed value. An admin applies or declines it and the reporter is told.
 
 **Cover image**: The picture that stands for an Artifact on its card, in a Space and in a public link's preview. It is the image an Editor uploaded, else an image taken from the version, else a card Agnes generates from the title and summary.
+
+**Create artifacts**: The ability to create an artifact and to publish a new version of one. Every instance gives it to Everyone until an admin narrows it; without it a person can still open, comment on, share and delete their own artifacts.
+
+**Create workflows**: The ability to write a personal workflow, save a new version, and directly start a run, test run or rerun, resume it and activate it. Every instance gives it to Everyone until an admin narrows it; a workflow already active keeps starting from its schedule, forms and triggers under their own rules, and service workflows stay with admins.
 
 **Current version**: The version of an Artifact its link shows readers: the newest one, unless an Editor made an older one current in the Version history.
 

@@ -11,7 +11,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 - **AI agents**: create, read, comment on and, with permission, edit artifacts through the same tools as people.
 - **Automations**: jobs and CI pipelines publish new versions under a service account.
 - **Guests**: people outside the organization invited to one artifact (in preview).
-- **Admins**: enable the capability, control public links and guests, review the inventory, hand over a leaver's artifacts, approve live-data authors.
+- **Admins**: enable the capability, choose which groups may create artifacts, control public links and guests, review the inventory, hand over a leaver's artifacts, approve live-data authors.
 
 ## What you can do
 
@@ -144,6 +144,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 - **Roles**: only the owner shares, makes a link public, sets a password, rotates the link, restores or permanently deletes.
 - **Admin content boundary**: the admin role does not open, share or take over another active person's artifact; an admin requests access like anyone else. Admins still see the inventory, turn off public links, hand over a deactivated person's artifacts, permanently delete what that person left in the trash, and approve live data. A super admin keeps access to every artifact while super admin mode is on.
+- **Who may create**: creating an artifact and publishing a new version need the Create artifacts ability, which every instance gives to Everyone; an admin can take it off Everyone and give it to chosen groups. Without it a person still opens, comments on, answers forms in, shares and deletes their own artifacts; New and Edit show as disabled with the reason, and any other attempt to publish, such as from a draft saved earlier, is refused with the same reason. The web, the CLI and API, MCP, the Claude connector and web chat give the same refusal, an agent acting for the person is judged by that person, and automations under a service account keep publishing.
 - **Isolated rendering**: author HTML is served from a separate reader host, sandboxed so it cannot reach any network but its own reader host, not indexed by search engines and not cached.
 - **Instance-wide controls**: admins can turn public links off (public artifacts then open only for the people they are shared with and return unchanged when re-enabled); guests have an emergency off that ends every guest session at once.
 - **Live data**: per-reader data always runs with the reader's own access; shared data runs under an account limited to groups it may serve; an author losing approval holds their versions' per-reader data at once.

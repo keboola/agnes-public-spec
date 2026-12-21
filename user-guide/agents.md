@@ -1001,7 +1001,7 @@ never leaves an empty conversation behind.
 Resuming a conversation interactively with `agnes chat --session <id>` prints its web link under the banner.
 
 **When an agent cannot be found.** If `agnes chat <slug>` or `agnes agent ask <slug>`
-answers `agent_not_found`, the agent may not exist, or you may not have access to it.
+answers agent not found, the agent may not exist, or you may not have access to it.
 If it answers `agents_access_denied`, you do not have the Agents - Custom agents
 permission; `agnes_access_denied` means the same for your own Agnes; `agent_unavailable`
 means the agent's owner lost the permission. In each case, if you expected it to work, ask your admin to check

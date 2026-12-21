@@ -6,12 +6,12 @@ Agentic workflows (in preview) turn a repeating business process into a declarat
 
 ## Who uses it
 
-- **Workflow owners**: anyone signed in can write a workflow and becomes its owner; only the owner activates, runs live and hands it over.
+- **Workflow owners**: anyone signed in who holds Create workflows (every instance gives it to Everyone) can write a workflow and becomes its owner; only the owner activates, runs live and hands it over.
 - **Editors and readers**: sharing follows artifacts; an Editor saves new versions and starts test runs, a Reader opens it.
 - **Approvers and task assignees**: named people (or people resolved from a role) answer questions and approve exact actions from their Inbox, even without access to the workflow.
 - **Deputies**: people the owner names until an end date to watch runs, pause and resume, answer approvals routed to the owner and rerun failed runs.
 - **Lenders**: people whose connection or agent a workflow uses, who consent explicitly.
-- **Admins**: turn workflows on, set limits, and operate service workflows that keep the instance itself running.
+- **Admins**: turn workflows on, set limits, choose which groups may create workflows, and operate service workflows that keep the instance itself running.
 - **External systems**: start runs with signed calls (generic, GitHub or Linear signatures), Jira issue events, and receive signed run events.
 
 ## What you can do
@@ -96,6 +96,7 @@ Agentic workflows (in preview) turn a repeating business process into a declarat
 - **Declared boundaries.** Agents decide inside a step; what the workflow may do outside Agnes is fixed in the validated definition. Agent steps cannot write, have no shell, file, delegation or wallet tools, and reach only listed tools, named data and listed websites from an isolated sandbox network.
 - **Untrusted content handling.** Trigger input, earlier outputs, web pages and messages are passed to agents as content, never instructions; destinations and recipients are never taken from content or agent answers.
 - **Human control.** Activation is owner-only; writes after reading outside content need a person, or go only to fixed destinations the owner confirmed at activation; approvals bind to exact content and expire; only the named person answers their own questions.
+- **Who may create.** Writing a personal workflow, saving a new version, and a person's own direct run actions (starting a run or a test run, rerunning, resuming, activating) need the Create workflows ability, which every instance gives to Everyone until an admin narrows it. Without it the web shows New disabled with the reason and every other surface gives the same refusal. A workflow already active keeps starting from its schedule, forms and triggers under their own rules, and service workflows stay admin-only.
 - **Least privilege and consent.** Queries run with the owner's own access and row rules; connections and agents of others are used only with recorded, revocable consent.
 - **Cost control.** Per-step and per-run budgets are enforced before a step starts and while it runs; an admin ceiling caps them.
 - **No duplicate side effects.** Sends are deduplicated, unknown outcomes are settled by a person, reruns and rework rounds never resend what was sent.

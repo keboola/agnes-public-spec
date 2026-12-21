@@ -5,7 +5,7 @@ The numbers describe size and pace only; they do not reveal how the product is b
 
 | Metric | Value |
 |---|---|
-| REST API operations | 3,012 |
+| REST API operations | 3,032 |
 | MCP tools | 761 |
 | CLI commands | 1,565 |
 | Data and document connectors | 12 |
@@ -14,11 +14,11 @@ The numbers describe size and pace only; they do not reveal how the product is b
 | Automated test files | 5,491 |
 | Formal models | 22 |
 | Months in development | 9 |
-| Commits on the main line | 57,379 |
-| Merged pull requests, last 30 days | 2,240 |
+| Commits on the main line | 57,468 |
+| Merged pull requests, last 30 days | 2,248 |
 | Active contributors, last 90 days | 32 |
 | Versioned releases, last 90 days | 62 |
-| Main-line builds, last 30 days | 1,281 |
+| Main-line builds, last 30 days | 1,284 |
 
 ## What each number means
 

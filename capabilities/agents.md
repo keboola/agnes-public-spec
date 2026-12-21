@@ -65,6 +65,7 @@ Where an admin enables Computers, each person gets a persistent machine of their
 - When the agent reaches a step only a human can do (a captcha, a one-time code, card details) it asks for your hands through the Inbox, the iPhone app and a card in the conversation; it never asks for passwords in chat.
 - Limit which sites the browser may open; agents cannot change that list themselves.
 - Snapshots, Reset (fresh system, files kept) and Remove; computers sleep when idle.
+- Creating a computer, and starting or resetting an asleep one with Start or Reset, need the Agent computers ability, which every instance gives to Everyone until an admin narrows it. Without it nothing a person already has is removed: a computer they already have still wakes when their agents need it, and an agent of theirs that would need a new computer works in the regular sandbox instead.
 
 ### Run history and outcomes
 

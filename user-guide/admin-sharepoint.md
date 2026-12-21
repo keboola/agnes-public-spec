@@ -110,7 +110,7 @@ answers worse, and the crawl takes longer.
   readable by every reader of the collection. The connect flow marks such
   folders *Unique permissions*. If such files matter, leave those folders out or use the *Document*
   read model.
-- **Old files.** *Crawl files modified since* on each scope leaves out
+- **Old files.** *Files modified since* on each scope leaves out
   documents not changed since a date.
 - **Names.** **Anonymize** on a scope replaces e-mail addresses, links and
   recognized names before Agnes stores anything, for everyone. The
@@ -234,7 +234,7 @@ change travels, and what hides a document, is in
    collection. An admin can also put several scopes into one collection
    through the API, or merge them later. Set **Anonymize**
    where you need it. Choose **Continue to share**.
-4. **Share.** Pick the groups for each scope, and set **Crawl files
+4. **Share.** Pick the groups for each scope, and set **Files
    modified since** if you want to leave out old files. A scope with no group
    is indexed, but nobody except admins sees it. Choose **Share & finish**.
 5. **Run the first crawl.** Finishing the flow does not start a crawl. On
@@ -243,7 +243,14 @@ change travels, and what hides a document, is in
    connections (empty by default, which means no scheduled crawl), or **Crawl
    schedule** in the connection's settings. A first crawl of a large library
    can take hours; it stops after a time limit and continues with the next
-   run.
+   run. Once the content sync keeps a connection current, changes sync by
+   themselves, and a library you add loads without a crawl once you share it with a
+   group. **Run now**
+   becomes **Run by hand**, which asks what to run, for example list every
+   folder or re-process documents. **List every folder again** and
+   **Re-process every document** go over every document again, so use them
+   only when you mean that. A connection with a whole-site scope keeps
+   **Run now**.
 6. **Check the result.** The source card shows the run and its errors.
    `agnes admin sharepoint completeness <connection-id>` compares the number of
    documents in SharePoint with the number indexed, and `agnes admin
@@ -702,7 +709,9 @@ libraries that are already in sync.
 `agnes admin sharepoint scope load <connection-id> <scope-id>` loads it without a crawl: it walks only that scope's
 library, then the content delta lists the library once and ingests what the connection's scopes on it cover. The
 listing keeps its place, so an interrupted load continues where it stopped, and the other libraries keep syncing
-meanwhile. Run it again to see the job that is already queued. It applies to folder and library scopes (not to a
+meanwhile. On a connection the content sync keeps current, saving a scope with a group starts this load by itself, so
+redaction and the date filter are set before anything is read; adding the scope alone, or several folders at once,
+loads nothing. Run it again to see the job that is already queued. It applies to folder and library scopes (not to a
 scope on a whole site), and `drive_already_managed` means the library was already walked, so nothing starts. A
 scope added later on an already walked library needs no command: the next content delta of that library, at most a
 few minutes later, lists the scope's folder once and ingests its files. The other scopes are not listed again.
