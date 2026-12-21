@@ -22,7 +22,9 @@ to set it up in a note under the message box. Press **Enter** to send and
 each step it takes; press **Stop** to end a turn early. When a step takes a
 while to start, the waiting dots carry a short word saying what Agnes is
 doing: **Getting the agent ready…** while the agent starts up, **Thinking…**,
-or the kind of step it is preparing.
+or the kind of step it is preparing. A step in a connected service names what it
+does and where, such as **Listing issues in Linear** or **Searching threads in
+Gmail**.
 
 When enabled, opening a conversation starts preparing it while you write. A subtle
 pulse around the message field shows preparation in progress. You can keep typing
@@ -666,6 +668,8 @@ Slack and Microsoft Teams show the same answer as headings, tables and charts, w
 ### What the answer rests on
 
 When an answer used data, a **Sources** row under it lists what it rested on: a chip for every table it queried, every metric definition it read and every document its searches found, together with the sources the answer names itself. A chip that nothing in the turn actually touched is marked unverified. Select a chip to read what it is beside the conversation.
+
+When an answer rests on a document that [Document review](document-review.md) has since marked superseded, the Sources of that answer say that the document **is superseded by** the newer one, with a link to it. If you cannot open the replacement, it says only that the document **is superseded**. The replacement opens beside the conversation, and the source is marked **superseded** in the Sources list. An artifact the answer read in an older version says it has a newer version and links to it. The document's panel says it was superseded too. The notice appears under older answers, once the decision is made.
 
 With the new look, what opens beside the conversation takes the room it needs: a preview of an artifact, a deck or an app gets half the chat area, a source's detail or the agent panel a narrower column. Drag the divider to change the width; it is kept for each kind until you reload the page. On a screen narrower than 1280 pixels a preview folds the navigation to icons while it is open and brings it back when you close it; if you open the navigation yourself in the meantime, it stays as you left it.
 

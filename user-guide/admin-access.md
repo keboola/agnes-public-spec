@@ -226,13 +226,21 @@ abilities" when the group holds any, and "holds everything" for the Admin
 group. The card's sections follow the Grant access
 dialog: **Access**, **Abilities**, **Administration**, then **Members**, **Set
 elsewhere** and **Points at nothing**. **Abilities** lists what the group can create and use: **Build
-apps**, **Agents - Custom agents** (make agents and use them) and **Agnes
-- default agent** (each person's Default agent). **Administration** lists the
+apps**, **Agents - Custom agents** (make agents and use them), **Agnes
+- default agent** (each person's Default agent), **Create artifacts** (create
+artifacts and publish new versions of them), **Create workflows** (create and
+run personal workflows) and **Agent computers** (create and start computers for
+agents). They are listed in two groups: **Agents** (Agnes - default
+agent, Custom agents, Agent computers and Create workflows) and **Apps and
+artifacts** (Create artifacts and Build apps), the way **Administration** lists
+its abilities by area. **Administration** lists the
 parts of running Agnes the group holds, each at **View** (see that part)
 or **Manage** (also change it). A section the group holds nothing in says so.
 
 Every person also gets what **Everyone** holds. A new instance gives Everyone
-**Agents - Custom agents** and **Agnes - default agent**, so every other
+**Agents - Custom agents** and **Agnes - default agent**, and every
+instance gives Everyone **Create artifacts**, **Create workflows** and **Agent
+computers**, so every other
 card lists them under **Abilities** too, below the group's own, with **Through
 Everyone** in **How they get it**, linking to the Everyone card where they are
 changed; they have no actions on the group's card. The count reads like "1 of
@@ -259,13 +267,16 @@ Every section of a card folds under its title: click the title, or press Enter
 or Space on it. A section with more than six entries starts folded; a shorter
 one starts open.
 
-You give an ability with **Grant access**, next to resources: **Build apps**,
-**Agents - Custom agents**, **Agnes - default agent**, and the
-Administration abilities, each listed once under its area (People and
-access, Instance, Data, Content and Activity). The dialog opens with the
-**Access** list folded to its heading and a count, so the **Abilities** and
-**Administration** sections show at once; click **Access** to open the kinds of
-access. An ability is given at **View**
+You give an ability with **Grant access**, next to resources. Under
+**Abilities** the dialog lists two entries, **Agents** (Agnes - default
+agent, Custom agents, Agent computers and Create workflows) and **Apps and
+artifacts** (Create artifacts and Build apps); under **Administration**, one
+per area (People and access, Instance, Data, Content and Activity). Pick an
+entry to see its abilities with what each one does, and tick the ones to give;
+each ability is given on its own. The search finds an ability by its own name.
+The dialog opens with the **Access** list folded to its heading and a count,
+and **Abilities** and **Administration** open; click a section's heading to
+fold or open it. An ability is given at **View**
 (or at its only level) to everyone in the group for the whole instance and
 takes effect at once. Giving one marked **Sensitive** asks you to confirm
 first. On the card, set the level afterwards in the ability's **How they get
@@ -852,3 +863,24 @@ channel, narrowed agents, and Slack or Teams conversations keep working without 
   use a connection. The connection's own account decides what it can see in
   the source system. To limit a group to one project or folder upstream,
   use a narrower connection.
+
+## Narrow who creates artifacts, workflows or computers
+
+Creating something new is an ability, so you decide which groups may do it.
+Every instance starts with all three given to **Everyone**, so nothing changes
+until you narrow one:
+
+| Ability | What it lets members do | What stays open without it |
+| --- | --- | --- |
+| **Create artifacts** | create artifacts, sheets and reports, and publish new versions of them | reading, commenting, answering forms, deleting their own artifacts and changing who may open them |
+| **Create workflows** | create personal workflows, save new versions, run them, run a failed run again, turn them on and resume a paused one | reading workflows, answering their tasks and approvals; service workflows stay with admins |
+| **Agent computers** | create a computer, start one for an agent and reset a sleeping one | hibernating, stopping or opening a computer they already have, resetting one that runs; chat with their agents goes on in the regular sandbox |
+
+To narrow one, open the **Everyone** card, remove the ability there, then give
+it with **Grant access** to the groups that should keep it. Admins always keep
+all three. An agent working for a person, in chat or anywhere else, can do only
+what that person can. A person without the ability sees the **New** button
+disabled with the reason, and every other way in (the CLI, the API, an MCP tool
+or the agent in chat) answers that creating isn't on for them and that an admin
+can give one of their groups the ability. A service account is not judged by
+these three: what it may do stays decided by its token's scopes and its groups.

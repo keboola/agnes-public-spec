@@ -82,7 +82,7 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 ### Pages and Spaces
 
 - **Pages**: extra Markdown or HTML pages inside one artifact, each with its own versions; they share the artifact's access. A page tree, with pages under one another, is in preview. Page links survive link rotation; backlinks and a page map show how pages connect. Agents can read and replace one section of a page.
-- **Spaces**: an artifact acts as a homepage for several artifacts, and Spaces can nest. A document can live in one Space: everyone who can open the Space can read it, and its owner sees who gains access before moving it in. Every other listing is a shortcut that gives nobody access.
+- **Spaces**: an artifact acts as a homepage for several artifacts, and Spaces can nest. A document can live in one Space: everyone who can open the Space can read it, and its owner sees who gains access before moving it in. Every other listing is a shortcut that gives nobody access, and adding one warns when the Space reaches more people than the artifact.
 - A Space can show an authored homepage or an automatic overview, breadcrumbs that follow the reader's route, and a map showing the reader's role on each item. For people who are signed in, the map also lists the titles of documents placed directly in the Space that they cannot open, never their content. Visitors without sign-in see only what they can open. An admin can turn the map off.
 
 ### Covers and link previews
@@ -100,8 +100,8 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 
 - Search covers the current text, summary, keywords, decisions, owner and personal labels, with highlighted excerpts; people only find artifacts they can open. Views, filters, saved views and personal labels organize the list.
 - A **knowledge map** per artifact shows related links, references detected on publish, and artifacts that link here, with its decisions.
-- In preview, readers can star artifacts and organize links across Spaces in private folders with a reading order and notes. They can save directly from an artifact or select several from search results and recently opened artifacts. Saving preserves source permissions.
-- In preview: meaning-based search including pages, **Nearby artifacts** with matching sections, **Content review** for bulk clean-up, and a private **Recently opened** history.
+- In preview, readers can save artifacts to Favorites and to private lists with a reading order and notes, from one Save button. They can save directly from an artifact or select several from search results and recently opened artifacts. Saving preserves source permissions.
+- In preview: meaning-based search including pages, **Nearby artifacts** with matching sections, **Content review** for bulk clean-up, and a private **Recent** list of what you opened.
 
 ### Asking Agnes
 
@@ -171,4 +171,4 @@ Artifacts are self-contained HTML or Markdown documents (reports, one-pagers, da
 - It needs the Postgres app-state backend, an object store for documents (S3-compatible bucket, Google Cloud Storage, or local disk on a single host) and a separate host name with TLS for the reader host. A store failure stays inside Artifacts.
 - The same code runs on the managed cloud and on a customer's own infrastructure.
 - Public links, guests, live cursors, open counts, the Space map, Draft/Final, live-data limits and refresh floors are instance settings changed at runtime without a restart.
-- In preview (off until an admin turns them on): the page tree, the browser editor, Edit with Agnes, Sheets, guests, verified numbers, Artifact updates, comment reply emails, meaning-based search, Nearby artifacts, Content review, Recently opened, offline copies on iPhone, embeds, per-person data approvals, prepared numbers, and fallback to the last approved version.
+- In preview (off until an admin turns them on): the page tree, the browser editor, Edit with Agnes, Sheets, guests, verified numbers, Artifact updates, comment reply emails, meaning-based search, Nearby artifacts, Content review, Recent, offline copies on iPhone, embeds, per-person data approvals, prepared numbers, and fallback to the last approved version.

@@ -10,6 +10,11 @@ Open Computers to see yours. You find it in your **Settings**, under **Computers
 
 ## Your first computer
 
+Creating and starting a computer needs the **Agent computers** ability. Every
+instance gives it to everyone; when your admin has narrowed it and none of your
+groups holds it, **New computer** and **Start** show disabled with the reason.
+You can still hibernate and open a computer you already have.
+
 The first time you open Computers, Agnes creates **My computer** for you. It starts out **Asleep**, which means it costs nothing and holds only your files. Choose **Start**: the first start takes up to a minute or two, the page shows **Starting**, then **Running**. When the computer does not come up the page shows **Failed** with a **Start** button to try again; if the host that runs computers cannot be reached, it says so and offers **Try again**.
 
 Where an admin has limited how many computers can run at once, **Start** says so when every slot is taken; try again later or ask the person who runs your instance.

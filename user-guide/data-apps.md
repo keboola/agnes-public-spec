@@ -629,7 +629,8 @@ convention for authors. The app supplies their behavior.
 An app's owner, a collaborator or an admin can put the app's pages in
 everyone's left menu. Open the app's settings and choose **Left menu**, then
 switch on **Show in the left menu**. While it is on, the app hides its own
-list of pages inside Agnes.
+list of pages inside Agnes. An app built from an external git repository
+has no **Left menu** section, because its pages are not read from Agnes.
 
 - **Pages** is one list of every page the app declares. The switch at the start
   of a row puts the page in the menu; a page left off is still reachable from
@@ -1763,3 +1764,15 @@ For an already deployed hosted app with an internal Git repository, open the app
 Changing the approver group or turning off an active rule requires a second administrator to approve the request in the same section. The existing rule stays in effect while the request is pending. The rule history records the reason and the reviewer’s decision. You can withdraw your own pending request to keep the current rule.
 
 Automatic resizing pauses while approval is required. An editor can stop the app and start its last published revision.
+
+### Apps that rely on Ontology
+
+When your instance uses Ontology, you can declare the rules and bindings a release needs in a server file beside `tables.json`. Set `version` to 1. In `requires`, list one to sixteen addresses returned by the ontology. In `records`, list each local table once, or use an empty list if there are none.
+
+Before a new live revision is installed, the server checks the exact commit. The deployer must be able to read each current confirmed entry. Ask the steward to review any changed evidence first. The declaration grants no access. A private draft can still preview a proposal.
+
+Use local tables for transactions. The check flags explicit table or column names such as `people`, `team_owner` and `approval_threshold`. It cannot detect arbitrary synonyms or lists hidden in source code. Review those before release. Apps without a declaration skip this check.
+
+Use a regular UTF-8 file of up to 16 KiB for the declaration and 256 KiB for the table schema. The check matches whole words separated by underscores or camel case. The reserved words are people, person, persons, employee, employees, staff, approver, approvers, owner, owners, threshold and thresholds. For example, replace a copied owner column with the key of the business record and resolve its owner when needed. If the field means something else, use a specific term such as the account reference.
+
+The check covers new releases from the built-in repository, including mirrored external revisions, approved releases and rollbacks. It checks dependencies at release time. Restarting a stopped app at its last successful revision skips revalidation if the last 20 deployments still show that success. A failed first release must pass the check again. Always consult the current rule before acting.
