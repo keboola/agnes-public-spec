@@ -50,7 +50,7 @@ Agentic workflows (in preview) turn a repeating business process into a declarat
 ### Approvals and tasks
 
 - Every step that writes outside Agnes declares its approval: none, a named approving agent, or a person (with "agent, or a person when the agent is unsure" also possible).
-- Once a workflow reads content that anyone outside can write (web pages, Slack, Linear, email replies, connection tools, call transcripts, webhook or Jira input), every write requires a person's approval; validation enforces it.
+- Once a workflow reads content that anyone outside can write (web pages, Slack, Linear, email replies, connection tools, call transcripts, webhook or Jira input), every write requires a person's approval, or the owner's confirmation at activation that a fixed destination may receive writes without approval; validation enforces it, and each write checks the confirmation before it is sent.
 - A person approves the exact content shown, in a signed-in web session; if the content changes, the approval no longer applies. Unanswered approvals and questions expire and never approve.
 - Waiting items appear in the person's Inbox and on the run; tokens, agents and the CLI can list them but not answer for a person.
 - If an approving agent cannot answer (an error, a pause, its cost limit), nothing is sent and the owner or a deputy chooses to try again or hand it to a person.
@@ -95,7 +95,7 @@ Agentic workflows (in preview) turn a repeating business process into a declarat
 
 - **Declared boundaries.** Agents decide inside a step; what the workflow may do outside Agnes is fixed in the validated definition. Agent steps cannot write, have no shell, file, delegation or wallet tools, and reach only listed tools, named data and listed websites from an isolated sandbox network.
 - **Untrusted content handling.** Trigger input, earlier outputs, web pages and messages are passed to agents as content, never instructions; destinations and recipients are never taken from content or agent answers.
-- **Human control.** Activation is owner-only; writes after reading outside content need a person; approvals bind to exact content and expire; only the named person answers their own questions.
+- **Human control.** Activation is owner-only; writes after reading outside content need a person, or go only to fixed destinations the owner confirmed at activation; approvals bind to exact content and expire; only the named person answers their own questions.
 - **Least privilege and consent.** Queries run with the owner's own access and row rules; connections and agents of others are used only with recorded, revocable consent.
 - **Cost control.** Per-step and per-run budgets are enforced before a step starts and while it runs; an admin ceiling caps them.
 - **No duplicate side effects.** Sends are deduplicated, unknown outcomes are settled by a person, reruns and rework rounds never resend what was sent.

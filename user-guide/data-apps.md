@@ -607,15 +607,18 @@ convention for authors. The app supplies their behavior.
 
 1. Declare `read_widget` as a click with the required record key. Return a
    small JSON object in `agnes:command-result.result` with `inputs`, a
-   calculated `summary` and a unique `revision`. Only expose fields meant
+   calculated `summary` and a `revision` derived from the record key and the
+   current inputs, so two open copies in the same state agree. Only expose fields meant
    for the assistant. For large datasets, return a reference and provide a
    permission-checked read action for details.
 2. Declare `update_widget` as a fill with the same record key, a required
    string `revision` and optional typed parameters for the editable inputs.
    Reject a different record, a stale revision or invalid values before
    changing anything. Apply just the supplied fields to the live preview,
-   recalculate, then return the new state. Change the revision on every
-   manual or assistant edit and on each new card instance.
+   recalculate, then return the new state. Because the revision comes from the
+   state, it changes with every manual or assistant edit that changes the inputs.
+   Do not create it at random on each page load, or every copy refuses the
+   edit as stale.
 3. For an open card the assistant uses `data_app_ui_step` to read before
    changing it. Keep the existing card. Check the returned status before
    reporting success. On timeout check the current state before retrying.
@@ -1364,7 +1367,10 @@ without its parameters.
 The command reaches the app only while the person has it open in Agnes (**Open in
 Agnes**). The agent waits about 15 seconds for the answer, which is `done`, `failed`,
 `declined`, `timeout` or `no_viewer`; with no open view the agent gets a link to the app
-to hand to the person. Commands wait at most a minute and only the person they are for
+to hand to the person. From a chat that has just shown the app card, Agnes first waits up
+to 8 seconds for the card to load before answering `no_viewer`. A `timeout` means the app did not
+confirm in time, not that nothing changed: the agent reads the object again before it reports.
+Commands wait at most a minute and only the person they are for
 receives them.
 
 Targets that are not destructive (navigate, open, fill and an ordinary click) run in the
