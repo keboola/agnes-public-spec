@@ -15,6 +15,9 @@ Agnes. Each one has:
 - **Versions.** Every publish is a new numbered version; older versions stay
   available. If someone published a newer version since you started your
   edit, your publish is refused instead of overwriting their change.
+  While you read an older version, a page you open from **Contents** shows
+  as it was while that version was current, and going back to the main
+  document keeps that version. **Open current version** leaves the older version.
 - **Sharing.** Groups and individual people get a role; the link can be
   limited to them, open to everyone signed in, or public.
 - **Comments.** Readers can comment on a passage or on the whole document.
@@ -25,6 +28,13 @@ All your artifacts, and the ones shared with you, are listed at
 Artifacts.
 
 ## Creating one
+
+Creating an artifact and publishing a new version of one needs the **Create
+artifacts** ability. Every instance gives it to everyone; when your admin has
+narrowed it and none of your groups holds it, **New** shows disabled with the
+reason, and Agnes in chat, the CLI and the API answer that creating
+artifacts isn't on for you. You can still open, comment on and answer
+artifacts, and delete your own.
 
 There are four ways in (five where your administrator has turned on the browser editor, see
 [Writing and editing in the browser](#writing-and-editing-in-the-browser)):
@@ -277,7 +287,7 @@ the document is published anyway and the dialog lists those pages with the reaso
 way to try again. Discarding the document also discards its draft pages.
 Links between the pages of one artifact keep working when the share link changes. A link to
 a page that was deleted or is not published yet shows as plain text.
-Which pages link to a page is described in Page links and backlinks.
+Which pages link to a page is described in [Page links and backlinks](artifact-page-links.md).
 While Agnes is updating or restarting, the editor does not give up. Your text stays
 in the editor, the header says Agnes is updating (or that it cannot be reached), and
 the editor tries again by itself, waiting as long as the server asks. Your changes are saved
@@ -317,8 +327,7 @@ goes away when you publish or discard the working copy.
   checklist or quote. An image is stored inside the document and shrunk if it is
   large; pictures from other websites are not shown. Click an image and drag the
   round handle at its corner to resize it; the size is kept as a share of the
-  page width, so it scales down on a phone. In a saved artifact on an instance with knowledge
-  spaces and the Space reader on, the Insert menu item and its dialog also take MP4 or WebM
+  page width, so it scales down on a phone. In a saved artifact, the Insert menu item and its dialog also take MP4 or WebM
   video and MP3 or OGG audio (**Image, video or audio**); they are uploaded with the artifact,
   show as a link while you edit and as a player after you publish. In a document that is not saved yet only images can be added.
 - **Slides.** Switch **Document** to **Slides** to turn the document into a deck.
@@ -512,7 +521,7 @@ that cannot be typeset is shown as its source. Three limits to know:
 
 ### Editing the pages of an artifact
 
-Where Artifact Pages are enabled, the editor edits one page of an artifact at a time:
+The editor edits one page of an artifact at a time:
 the homepage, or one of its Markdown pages. Open the **Pages** tab of the side panel to see
 them. A page where you already have a draft says **Draft**. Choosing another page saves your
 current text first and only then opens the other page; if the save does not go through, you stay
@@ -542,18 +551,18 @@ document discards the pages that were not published; pages already published sta
 
 Publishing a page publishes a new version of that page only, with its own summary and
 keywords; there is no cover or presentation setting, and the comments button is not shown. When it is done, **Open
-the page** takes you to the page itself. If Pages are switched off, the page is in the bin or
+the page** takes you to the page itself. If the page is in the bin or
 you lose access, the draft stays in the editor, read-only, with the reason in a note and nothing is
 saved; you can still read, download or delete it. When the cause is gone (**Check again**
 refreshes it), the kept changes are saved again and you carry on. **Open in the
 editor, not published** lists a page draft with the page title and the artifact it belongs to.
 
 When the artifact is a Space, the **Space** tab lists the members you can
-open. **Open** goes to the member (its reader link where the reader is on). **Edit** is offered
+open. **Open** goes to the member's reader link. **Edit** is offered
 only where you may edit the member, and opens its homepage in the editor. *Some members are
 hidden from you* means other members exist that you cannot see. An artifact that belongs to
 spaces lists them under **Part of**. The editor does not change who is in a space. If
-the space shows a generated index as its homepage and the space reader is on, a note
+the space shows a generated index as its homepage, a note
 says readers see that index instead of the text you are editing.
 
 Some documents cannot be edited here without risking changes you did not make:
@@ -573,8 +582,7 @@ approval card nobody answers. It publishes with the `artifact_create_from_file` 
 sandbox and passes the path, so a large report never has to fit in a tool argument; the file is
 read inside the sandbox. The tools call the same routes as the command line, so the same rules hold: an
 agent can only add versions to artifacts it can edit, an artifact starts private unless the agent
-asks for wider reach (your own **Everyone** default is not used here), and making it visible to everyone still waits for a person. List the tools
-when you ask for the schedule and they are approved for its unattended runs when it is saved.
+asks for wider reach (your own **Everyone** default is not used here), and making it visible to everyone still waits for a person.
 
 ## Let an agent edit content
 
@@ -605,7 +613,7 @@ keywords out keeps the previous version's; an empty list clears them.
 
 Publishing checks that your edit starts from the current page version, so it
 cannot overwrite someone else's newer edit. Moving a page to the bin keeps
-its history. With the published space reader enabled, open a page at its
+its history. Open a page at its
 own reader link instead of reading it in a management dialog. The reader menu
 lists the artifact's pages and offers the selected page's versions and
 Markdown export. A numbered page link keeps that page version; it does not
@@ -618,29 +626,92 @@ styles, scripts, SVG and images. Supply the HTML together with its Markdown
 companion. Pages use the same sandbox as an artifact's authored content.
 They do not inherit the homepage's live-query or form-response helper.
 
-To link one page to another, in Markdown or in HTML, see Page links and backlinks.
+To link one page to another, in Markdown or in HTML, see [Page links and backlinks](artifact-page-links.md#writing-a-link-to-another-page).
 
 ## Spaces
 
 When your instance enables Spaces, an artifact can serve as a
 homepage linking several other artifacts. It keeps its own introduction,
-versions and comments. The same artifact can belong to more than one Space. A Library Collection, which contains Documents, is a separate
+versions and comments. A Library Collection, which contains Documents, is a separate
 concept.
 
-You need access to each linked artifact separately. Opening a space does
-not grant access to its members' contents, and an ordinary membership list can say that some parts
-are unavailable without revealing them. Links open the source artifacts;
-their live content is not embedded in the homepage.
+A document can **live** in one Space. Then everyone who can open the Space can
+read the document, including people who join later. All other places where the
+document is listed are **shortcuts**. A shortcut only points to the document and
+gives nobody access.
 
-An Editor of the homepage can organize members they can read. To give someone
-missing source access, open that source's sharing controls or request access
-from its owner. Only the source owner can grant it. Removing a
-member from a space does not delete it or change anyone's access.
+| You want to | What happens |
+|---|---|
+| Write a new document in a Space | The Space's readers can read it at once. You must be an Editor of the Space. |
+| Move your document into a Space | You first see who gains access. Nothing changes until you confirm. |
+| Add someone else's document | It becomes a shortcut. Who can open it stays the same. Its owner is asked to move it in. |
+| Move a document to another Space | It lives in the new Space. A shortcut stays in the old one. |
+| Take your document out | The Space's readers lose the access the Space gave them. People you shared it with keep theirs. |
+
+The Space gives reading only. Who can edit or comment is still set on the
+document. Once a document lives in a Space, the Space's owner decides who can
+open the Space, and so who can read the document. When somebody else opens the
+Space to more people, you get a notice in your Inbox.
+
+A Space often lists documents of several people, and only the owner of a
+document can move it in. As the owner or an Editor of the Space, open its
+**Settings**, **Space and pages**, and choose **Ask the owners**. Each owner gets
+one notice, however many documents they have there. You see how many people you
+wait for, but not the titles of documents you cannot open. Owners whose account
+is off cannot be asked; the page says how many.
+
+If somebody asks you, open the notice in your Inbox. You see your documents and
+who could read them, also when you cannot open the Space yourself. Untick what
+you want to keep out, then choose **Move**, or choose **Not now**. Documents you
+do not move stay shortcuts, and the Space can ask you about them again after 7
+days.
+
+Sometimes a document cannot move in, or a Space cannot be opened to more people.
+This happens when a document's live data or its publication approval does not
+allow those readers. You see which document it is, and nothing changes.
+
+On the web:
+
+- **Add to Space…** in a document's menu in the list: tick one Space, then choose
+  **Move into** it or **Add a shortcut**. You can move in only your own documents.
+- **Settings**, **Space and pages** of a Space: each document says **Lives here**
+  or **Shortcut**. **New document** always takes a file or pasted Markdown.
+  Where your administrator has turned on the browser editor, you can also write it
+  yourself or create it with Agnes. What you write or bring lives there from its
+  first published version; a draft stays yours alone. Agnes finishes a report
+  outside the Space first and asks you before it goes in. If you can no longer edit
+  the Space when you publish, you can publish outside it; only you can open it until
+  you share it. In a row's menu, an Editor can make a
+  document a shortcut or remove it.
+- **Move my documents here**, in the same place and in the menu of the Space:
+  moves all your documents that are only shortcuts there. You confirm once.
+- **Settings**, **Space and pages** of a document: shows where it lives.
+  **Take it out of the Space** is for its owner and the Space's Editors.
+- **Share** on a document: **From the Space** lists the people who read it because
+  it lives there. Only the Space's owner can change them, in the Space's sharing.
+
+In a terminal:
+
+*(Technical example omitted from the public copy.)*
+
+Without `--home`, `add` makes a shortcut. `move-mine` takes all your documents
+that are listed in the Space and live in no Space yet. In chat, ask Agnes to put
+a document into a Space; it asks for your approval first.
+
+Links open the source artifacts; their live content is not embedded in the
+homepage. The list of a Space can say that some documents are unavailable to
+you. Ask their owner for access. Removing a document from a Space does not
+delete it.
+
+A space can also hold [apps](data-apps.md#putting-an-app-in-a-space).
+They are organised from the Apps page, where the space shows as a
+folder, and they do not appear in the space's index, map or navigation.
 
 ### Finding your way with the space map
 
-When Space map is enabled on your instance, open it while reading to see
-the space's structure and where you are. Expand the tree to find nested
+Open the Space map while reading to see
+the space's structure and where you are (unless your administrator has turned the
+map off). Expand the tree to find nested
 spaces, their Artifacts and the Pages inside each Artifact. You can also
 open the full-screen visual map. Small maps open with an overview on a wide
 screen. Large maps and narrow screens start at your current document or Page.
@@ -652,10 +723,11 @@ Artifact directly and it belongs to several spaces you can open, choose
 which space to explore. This does not change the document's sharing.
 
 A locked item shows its title and the appropriate next step, such as signing
-in, unlocking it or requesting access. Its children stay hidden. Everyone who
-can open a space's map can see its direct member titles, even when they
-cannot read those documents. This also applies to a public space's
-audience; adding a document to that space makes its title discoverable.
+in, unlocking it or requesting access. Its children stay hidden. Everyone
+signed in to Agnes who can open a space's map can see its direct member titles,
+even when they cannot read those documents. People who are not signed in, such
+as readers of a public link, see only the documents they can open and are not
+told that the space holds others.
 Authored HTML scripts can also read the navigation names, roles and structure,
 even if their author cannot open the space. The map does not give those
 scripts document contents or additional access to live data.
@@ -672,26 +744,63 @@ reference index; it does not claim to include links written inside Pages.
 
 ### Spaces in the Artifacts list
 
-Spaces appear first in the default Artifacts list. A
-space's cover shows a small stack of the first artifacts in it, each with its
+Spaces appear first in the default Artifacts list. A document that
+lives in a Space is found inside that Space, so a list that shows the Space does
+not list the document a second time. A short line says how many documents that
+is: in **Mine** those that live in your Spaces, in **All** those that live in
+Spaces you can open. Choose **Show them here** to list them too.
+
+- You always find every document. It stays in a list that does not show its
+  Space. For example, your document lives in a colleague's Space: **Mine** shows
+  the document, because the Space is not yours, and **All** shows the Space.
+- **Shared with me** always keeps a document that was shared with you or your
+  group. It leaves out only documents you can read just because their Space was
+  shared with you or your group, and that Space is in the same tab.
+- If you cannot open the Space a document lives in, the document stays in your
+  list.
+- Shortcuts change nothing: a document that only has a shortcut in a Space stays
+  in the list.
+- Search and every filter look through all documents, also those that live in
+  Spaces.
+- To see them all in **All** or **Mine**, open **Display** and turn on **Show
+  documents that live in Spaces**. Each tab and each saved view remembers its own
+  choice.
+
+After you move a document with **Add to Space…**, the message offers **Open
+Space**.
+
+A space's cover shows a small stack of the first artifacts in it, each with its
 own cover when it has one you may see, and its row says how many of its
 artifacts you can open. An artifact's row names the
 spaces it sits in.
 
-Pick **Kind: Space** in the filter to see only spaces, or **In space** to see
+Pick **Kind: Space** in the filter to see only spaces, or **In Space** to see
 what one space holds. To change which spaces an artifact is in, choose
-**Add to space…** from its row's menu, or tick several rows and use the
-selection bar. The dialog lists the spaces you can edit. The ones it is already
-in come first, ticked: tick a space to add it, untick one to remove it. When
-several artifacts are selected, a space that holds only some of them shows a
+**Add to Space…** from its row's menu, or tick several rows and use the
+selection bar. The dialog lists the Spaces you can edit. The ones it is already
+in come first, ticked: tick a Space to add it, untick one to remove it. The Space
+where a document lives stays ticked; take it out in the document's settings.
+When several documents are selected, a Space that holds only some of them shows a
 dash; click it to put all of them in, again to take them all out. Each row
 says what saving will do, the button names the change, and the confirmation
-offers **Undo**. **New space** at the bottom names a new space; it is made
-when you save. Adding or removing never changes who can open an artifact.
+offers **Undo**, except after a move.
+**New Space** at the bottom names a new Space; it is made when you save.
+You can move documents in when they are all yours and the only change is one newly
+ticked Space. If the document lives in another Space, the dialog first says who
+loses access. Anything else adds shortcuts, and a shortcut never changes who can
+open the document.
+
+Each space in the dialog says who can open it: only its owner, people and
+groups, everyone signed in, or anyone with the link. Everyone who can open a
+space sees the titles of the artifacts in it, even ones they can't open. When a
+space reaches more people than the artifact does, its row warns you before you
+add it, so a private title doesn't end up in front of a wider audience by
+accident. A space has its own icon, a homepage above tiles, so it isn't mistaken
+for a folder: it holds no files and grants no access.
 
 ### Publishing a space homepage
 
-Where the Space reader is enabled, choose an authored homepage
+Choose an authored homepage
 or an automatic overview. The overview presents the current documents as
 cards, compact cards or a list, with groups and order you control. Readers see only the
 documents they can open. An authored homepage keeps your document, design
@@ -755,8 +864,7 @@ missing access is resolved; it cannot silently remove hidden members.
 
 ### The Share dialog
 
-Where your administrator has turned on the Share dialog, **Share** at the top of
-an artifact you own opens one dialog, the way a shared document does elsewhere.
+**Share** at the top of an artifact you own opens one dialog, the way a shared document does elsewhere.
 **Share…** in an artifact's ⋯ menu on the Artifacts list opens the
 same dialog:
 
@@ -797,7 +905,8 @@ and the inline **Sharing** section also say who will get the numbers:
   same name changes later. **Allow data** saves it, with an end date if
   you set one. Beside the person it then says who allowed the data and until
   when, and an admin can revoke it on Data approvals.
-- An approved person sees the numbers only in their own browser. Their agents,
+- An approved person sees the numbers only in their own browser or in the
+  iPhone or Android app. Their agents,
   the CLI and other tools do not get them. The approval lasts as long as the
   share. It stops when the artifact reads another table, its service account or
   its owner changes, or it goes to the bin; undoing that does not bring it back,
@@ -1034,13 +1143,12 @@ anyone else, when it is theirs, shared with them or public, and otherwise asks
 with **Request access**. The role alone does not let them share it, restore it
 from the bin or take it over while its owner is active either. They still find
 it, with its title, owner and sharing, in the **Inventory** under
-Artifacts, turn off its public link and hand over the
+Artifacts overview, turn off its public link and hand over the
 artifacts of a person who left. An artifact owned by a service account stays
 open to admins. While super admin mode is on, a super admin keeps access to
 every artifact.
 
-When your administrator has turned on the Request access context, the page also
-shows who owns the artifact, who your request goes to and when the artifact was
+The page also shows who owns the artifact, who your request goes to and when the artifact was
 last updated. If the owner cannot take requests, the request goes to the
 instance administrators, who see it in Agnes but are not notified
 automatically. The owner's email is never shown.
@@ -1049,11 +1157,8 @@ automatically. The owner's email is never shown.
 
 As the owner you see pending requests in the **Access requests** section of the
 artifact's page, which opens directly from the notification. Each row shows who
-asked, their message and when. **Approve as Reader** gives them Reader access;
-**Decline** closes the request.
-
-Where the Share dialog is turned on, you choose the role instead: Reader,
-Commenter or Editor, then **Share**. You can also answer straight from the
+asked, their message and when. Choose the role to give (Reader unless you pick
+Commenter or Editor) and **Approve**, or **Decline** to close the request. You can also answer straight from the
 request email: **Share as Reader**, **Decline**, and the **Commenter** and
 **Editor** links under them each open the request in Agnes with that choice
 made, and one more click shares or declines. Nothing changes until you click, so a link
@@ -1063,8 +1168,8 @@ and removes the decision buttons. If the live-data account may not serve the req
 person can already open it, the request closes by itself. Opening the artifact
 to everyone or making it public counts too: a request email you received
 earlier then opens a page saying the person already had access. When the
-owner has been deactivated, admins see and answer the requests instead: they
-can share as Reader only, and never answer their own.
+owner has been deactivated, admins see and answer the requests instead, as
+Reader only unless they may share that artifact anyway, and never answer their own.
 To check or share from a terminal, use `agnes artifact share ARTIFACT --user EMAIL --check` (nothing is saved) and `--skip-uncovered` (save everyone the live data may serve and list the others).
 From a terminal, use `agnes artifact access-requests` (`approve --role commenter` gives a role other than Reader).
 
@@ -1080,7 +1185,7 @@ sees only their own.
 The idea is simple: **the author publishes versions, everyone else
 comments.**
 
-- **Passage comment** — select text on the document and comment on it. Where your administrator has turned on Spaces, selecting text in the document you are reading shows a small **Comment** button next to the selection; it opens the review page of the version you are reading with the composer already holding that passage. The button does not appear when the document menu is hidden or switched off, or when you may not comment. If the passage is not in that version, Agnes says so instead of guessing. Nothing is sent until you press **Comment** in the composer.
+- **Passage comment** — select text on the document and comment on it. Selecting text in the document you are reading shows a small **Comment** button next to the selection; it opens the review page of the version you are reading with the composer already holding that passage. The button does not appear when the document menu is hidden or switched off, or when you may not comment. If the passage is not in that version, Agnes says so instead of guessing. Nothing is sent until you press **Comment** in the composer.
 - **Copy text** — select text in an artifact opened in Agnes and choose **Copy text** next to the selection to put it on your clipboard. Use it while **Comments** is open: there the selection goes straight into a new comment, so the keyboard shortcut does not copy it, and the **Comment** button is not shown because you are already commenting.
 - **Passage link** — select text in the document you are reading and choose **Copy link** next to the selection. The link opens the version you were reading scrolled to that passage, highlighted for a few seconds, so it keeps pointing at the same text after the author publishes a new version. A link to a document that keeps its own place in the address (a tab, a view) keeps that place too. The link gives nobody access: whoever opens it still needs to be able to read the document. If the passage is not in that version, or appears there more than once, the document says so and stays where it is. Every reader gets the button, except while presenting or viewing as another person; in the classic reader it needs the document menu, and it is not offered when the author hides **Copy link** under *Menu shortcuts*. If your browser blocks the clipboard, the link is shown for you to copy. A passage link you already have still works with the menu off, and still lands on the passage when you first have to sign in or enter the document's password.
 - **Document comment** — a longer note about the whole version, for example
@@ -1097,7 +1202,7 @@ export and import.
 Comments and replies are written in Markdown — headings, lists, bold,
 `code`, quotes and links show formatted on the review page.
 
-**Images in a comment.** Where your administrator has turned on Spaces, you can
+**Images in a comment.** You can
 add a picture to a comment or a reply: paste a screenshot into the comment box,
 drop an image file onto it, or use **Add image** to pick one. PNG, JPEG, GIF and
 WebP images up to 10 MB work (your administrator can change the limit). While
@@ -1171,7 +1276,7 @@ writes one on that passage instead. Tapping a comment that quotes a passage take
 back to the document at that passage, and **Back to comment** returns you to the
 comment. A comment you have not sent yet is kept when you close the dialog.
 
-When the comment flow is on, **Cmd/Ctrl+C** copies the selected passage while
+**Cmd/Ctrl+C** copies the selected passage while
 your cursor stays in the comment field, and a copy button sits next to the
 quoted passage. Selecting other text while a comment is half written keeps that
 comment on its passage and offers to move it. **Cmd/Ctrl+Enter** sends the
@@ -1256,7 +1361,7 @@ emails; mentions still reach you in Agnes.
 Every comment and every reply has **Copy link**. The link opens the review
 page on that comment; it does not give anyone access they do not already have.
 
-**Commenting on a Page.** When Spaces are on, a Page of a Space has its own
+**Commenting on a Page.** A Page of a Space has its own
 review page, reached from **Comment** in the Page's menu. It looks and works
 like the artifact's review page: select a passage to comment on it, reply, and
 change a comment's status. Comments you make there belong to that Page and to
@@ -1291,7 +1396,7 @@ read it. Sharing, comments and live-data permissions are separate.
 Where redesigned artifact settings are enabled, the management page has three views:
 
 - **Overview**: public summary and tags, comments, versions, decisions and readership analytics.
-- **Connections**: knowledge links, Pages and Spaces. Space membership does not grant access to independent members; Pages inherit the parent artifact's access.
+- **Connections**: knowledge links, Pages and Spaces. a document that lives in a Space is open to everyone who can open the Space, and a shortcut gives nobody access; Pages inherit the parent artifact's access.
 - **Settings**: sharing and comment permissions, reader experience, publication and validity, live data, Ask Agnes, webhooks and ownership.
 
 The right column shows saved access, named recipients where you may see them, owner, your role, live data and the content and design systems of the published version. Your private labels and watching options stay under **For you**. Switching views or collapsing sections keeps unfinished settings; leaving the artifact asks before discarding them.
@@ -1336,7 +1441,7 @@ publication to the Library or an external catalog.
 ### When your instance does not use Draft/Final
 
 An administrator can turn off **Draft/Final status and valid-until dates**
-for the whole instance (Instance settings, Integrations, Artifacts). While it is off:
+for the whole instance (Instance settings, Artifacts, Editing & publishing). While it is off:
 
 - Readers see no Draft badge or bar, no expiry notice and no status or
   **Valid until** line in the reader menu or on guest pages.
@@ -1402,13 +1507,9 @@ Before you edit, ask how the document is made. If its owner generates it from
 their own files, the next generated version replaces your edit, so a comment is
 the better way to reach them.
 
-`--html` needs the Space reader, which your administrator turns on. Without it
-the command answers `404`.
-
 ### Changing only the text of an HTML artifact
 
-When your administrator has turned on artifact edits, an Editor, or an agent the owner allowed to edit the
-artifact's content, can change chosen text in a version of an HTML artifact without republishing the page.
+An Editor, or an agent the owner allowed to edit the artifact's content, can change chosen text in a version of an HTML artifact without republishing the page.
 Only the text you name changes; markup, styles and scripts stay as they are. How the page looks is not
 checked, so look at the new version, for example with `agnes render <id> --version 13`: longer words can
 wrap or overflow, and a script that reads the text can behave differently. The answer ends with a summary
@@ -1425,8 +1526,8 @@ To see what can be changed, list the text of a version with `agnes artifact outl
 (without `--version` it lists the version readers see). Each line starts with a span id you can pass
 instead of the text: `--span <id> --span-new "Q4 revenue"`. Under it you see where the text sits: the
 enclosing elements, the nearest heading and, when the same words appear more than once, which occurrence
-it is and the text just before and after it. Anyone who can read the artifact can list it. Where knowledge
-spaces are turned on and you may read the source (Editors, and assistants with a content grant), each text
+it is and the text just before and after it. Anyone who can read the artifact can list it. Where
+you may read the source (Editors, and assistants with a content grant), each text
 also names the section of the page it belongs to, which you can read on its own with
 `agnes artifact page section <id> home <section>`. It is left out when the page's headings do not match its
 Markdown companion exactly.
@@ -1476,7 +1577,7 @@ back, and `discard` drops the copy. A working copy needs manage access to the ar
 
 ### Composed artifacts: words, numbers and look kept apart
 
-With the same switch on, an HTML artifact can also be published as a **composed artifact**: instead of one
+An HTML artifact can also be published as a **composed artifact**: instead of one
 page, you or your assistant send its parts, and Agnes builds the page from them for each new version.
 
 - **Content** is the text with simple tags: sections, headings, paragraphs, lists, tables, images, links and
@@ -1509,7 +1610,9 @@ does not freeze how the page looks: longer text or new numbers can still change 
 
 ## Seeing a page in a browser
 
-This is available when your administrator has turned on content and design separation for artifacts.
+This works when a renderer runs on your Agnes server, which your administrator sets up. Without one,
+asking for a render answers `render_unavailable` and nothing is queued; publishing and editing artifacts work
+the same.
 
 ### What a render is
 
@@ -1569,6 +1672,10 @@ example `timeout` or `runner_unavailable`, and `agnes render` exits with code 1;
 a request while too many renders wait is refused with `render_queue_full`. That says nothing about the page
 itself. A failed render is not retried by itself; ask again.
 
+When no renderer answers at all, the request is refused right away with `render_unavailable` and no render is
+queued. The page was not checked in a browser; ask your administrator to start the renderer. Results of earlier
+renders stay readable until they expire.
+
 ## Decisions
 
 Comments say what people think; **decisions** record what was decided. Open
@@ -1616,11 +1723,11 @@ Confluence Cloud, shows what it holds and imports one Space, in four steps: **Co
 
 - **Connect with Atlassian.** You are sent to Atlassian to approve read-only access, then
   returned to the page. The panel shows who is connected and to which site. It needs the
-  Confluence OAuth client id in Instance settings under Integrations, the client secret (saved from the panel) and
+  Confluence OAuth client id in Instance settings under Artifacts, the client secret (saved from the panel) and
   the public URL; the panel names whichever is missing.
 - **API token.** The fallback, under **Use an API token instead**: the site, the email of the Atlassian account
   and an API token. It is checked with one read before it is stored.
-- **One site only.** An instance connects only to the site named in Instance settings under Integrations, as
+- **One site only.** An instance connects only to the site named in Instance settings under Artifacts, as
   **Allowed Confluence site**; with it empty every connection is refused.
 - **Inventory.** **Start the inventory** reads the structure of Confluence and counts it:
   spaces (also archived ones), pages, folders, whiteboards and databases that have pages under them, and attachments. Page
@@ -1669,8 +1776,7 @@ Confluence Cloud, shows what it holds and imports one Space, in four steps: **Co
   pages open that page. A Confluence link inside a cell becomes a link to the imported page in Agnes. Files and
   links to other entries in a cell cannot be kept and are shown as their id. A database with more cells than a Sheet
   can hold, one Confluence will not list, or one imported with Sheets turned off stays a page that only links to
-  Confluence, and the import reports it. Personal Spaces are not imported. It needs knowledge spaces and the Space
-  reader turned on.
+  Confluence, and the import reports it. Personal Spaces are not imported.
 - **Verify.** Once a Space has been imported, **Verify** checks that nothing was lost before you switch
   Confluence off. It reads the Space in Confluence again, independently of the import, and compares it with what
   Agnes stored: every page, every version (title, date, author and version message), the visible text, numbers,
@@ -1712,8 +1818,7 @@ Agnes instance can import it. Run `agnes artifact export <id>`; the file
 is named `<id>.zip` unless you pass `-o`, and the command prints its size and
 how many versions, Pages, comments and decisions it holds. `--scope current`
 exports only what each Page displays now, without the older versions and the
-trash; the default `--scope history` keeps everything. This is available when
-your instance has knowledge spaces turned on.
+trash; the default `--scope history` keeps everything.
 
 The reading files are copies: the import restores from the hidden `.agnes`
 folder, never from them. If you edit, delete, rename or add a file next to
@@ -1737,6 +1842,10 @@ The archive is built from one consistent read and checked before you get it;
 if a stored file is missing the export stops with an error instead of handing
 you an incomplete ZIP. One export counts as one of your hourly ZIP exports, across all
 artifacts.
+
+An admin can turn this export off with **Allow exporting a whole artifact as a ZIP** on
+Instance settings. The command then says that it is turned off on this instance.
+Importing a ZIP and exporting one version as Markdown keep working.
 
 ## Importing an artifact
 
@@ -1781,8 +1890,6 @@ What comes across, and what does not:
   version published before 17 Nov 2026 whose design listed its tokens out of order, or an
   instance that does not store parts), the version is imported as a plain page with the
   same look, and the report lists it under "kept as a page without their composed parts".
-
-This is available when your instance has knowledge spaces turned on.
 
 ## Live data
 
@@ -2031,8 +2138,9 @@ what changed and which of your reports use it. You do not have to do anything.
 A date parameter can move with the day instead of staying on the publish day.
 Write it as `"today"`, `{"days_ago": N}`, `{"months_ago": N}` (the first day of
 the month N months ago, `0` is this month), `{"month_end_ago": N}` (the last day
-of that month, `1` is the end of last month) or `{"year_start": N}` (1 January N
-years ago). A negative N looks forward: `{"months_ago": -1}` is the first day of
+of that month, `1` is the end of last month), `{"week_end_ago": N}` (the Sunday
+that ends a Monday to Sunday week, `0` is this week's Sunday and `1` the Sunday
+of the last full week) or `{"year_start": N}` (1 January N years ago). A negative N looks forward: `{"months_ago": -1}` is the first day of
 next month. Dates are counted in UTC and worked out again at every refresh, so a
 "current pipeline" with `"as_of": "today"` or "the last 12 closed months" with
 `"date_from": {"months_ago": 12}, "date_to": {"months_ago": 0}` stays current
@@ -2166,7 +2274,7 @@ a render that asks for a trace.
 
 ### Numbers from your connected tools
 
-When your admin has turned this on, a report can also take its numbers from
+A report can also take its numbers from
 a tool you are signed in to, such as Linear or GitHub: open issues by
 status, pull requests merged this month. The report asks the tool as you,
 with your own sign-in, so you see only what that tool lets you see, and
@@ -2333,8 +2441,10 @@ with me** and **Recent**. A link that names a view, such as
 browser only.
 
 The list shows an admin what it shows anyone else. To find any artifact on the
-instance, an admin opens the **Inventory** under Artifacts or runs
-`agnes admin artifacts inventory`. A
+instance, an admin, or a member of a group that holds the Apps and artifacts
+administration ability, opens the **Inventory** under Artifacts overview or runs
+`agnes admin artifacts inventory`. The Inventory shows titles and owners, never
+the content. A
 chat cannot be opened about an artifact that is not shared with you, even from
 the browser, because its agent could not read it.
 
@@ -2397,7 +2507,7 @@ document, the matching passage is shown under the title.
 lists the things you can filter by: **My labels** (your own, private; they
 can be put on apps too, see [data apps](data-apps.md)),
 **Kind** (artifact, space, report or app; space only when your instance has
-Spaces on, report only when it has metric governance on), **In space** (the
+Spaces on, report only when it has metric governance on), **In Space** (the
 spaces an artifact sits in), **Status** (draft or final), **Data** (live or static), **Owner**, **Agent**,
 **Tags** (the public tags an artifact carries, the same for everyone, unlike
 your labels; where the web editor is on, clicking a tag on an artifact's page
@@ -2432,14 +2542,23 @@ list says how many of how many are loaded. A search, a single tag and a label
 look through everything; the other filters look at the loaded artifacts, and a
 count with a + means more may match further down.
 
-**Display** first chooses the **Layout**: **Grid**, the default, where each
+**Display** first chooses the **Layout**: **Grid**, where each
 artifact is a card that shows its cover image, or a sheet with its title and
-summary when it has none, or **List** (a table). The layout you pick applies on
-every tab and is remembered in this browser. An admin can turn off the
-`artifact_static_previews` switch to show a live, read-only preview of each
-artifact instead; a live preview loads once its card comes on screen and is let
-go when it scrolls away, and live data and the reader menu load only when you
-open the artifact itself. Select a card or a row, anywhere outside its checkbox and buttons,
+summary when it has none, or **List** (a table). Grid is the default until you
+can see 50 or more artifacts; from then on the List is, unless you have picked a
+layout yourself. The layout you pick applies on every tab and is remembered in
+this browser. The List gives each artifact one line: its full title (a long one
+is shortened in the middle, so its end stays readable; rest on it to read it
+all), the Space it is in, who made it, its status when it is final, and when it
+was last edited. Spaces have a folder tile. A column that would say the same
+for every row is left out (Made by on Mine, Space inside a Space, where the
+client name in front of a title is left out too). Quick look, Favorite and Watch
+show on hover or keyboard focus over the end of the row, and a watched artifact
+has a small eye after its title; the **…** menu is always there. When the
+columns you tick in Display are wider than the window, the checkbox and the
+name stay in place and the other columns scroll sideways; none is dropped. Who can open
+an artifact and its summary are off in the List until you tick them in Display.
+Select a card or a row, anywhere outside its checkbox and buttons,
 to open the artifact in a new tab; its **…** menu has **Open settings** for its page.
 A trashed artifact cannot be opened, so its card or row opens its details
 page instead. Each card has a checkbox
@@ -2447,8 +2566,8 @@ in the corner of its preview, shown on hover and on every card once you have
 ticked one, for the same actions on several artifacts as in the list. Once
 you have ticked one, selecting another card or row ticks or unticks it
 instead of opening it. When an artifact has an uploaded or extracted
-[cover image](#cover-image-and-link-previews), the card shows it instead of the live preview. A card shows a plain
-placeholder when there is nothing to preview, for example in the trash.
+[cover image](#cover-image-and-link-previews), the card shows it. A card shows a plain
+placeholder when there is no cover, for example in the trash.
 With the web editor on, a card also shows the artifact's tags by default; untick **Tags** in Display to hide them. Summary, my labels and marks stay off cards until you tick them.
 
 Display then sets the order under **Ordering**: last edited, created, title or
@@ -2527,7 +2646,7 @@ replace or remove it later, use the command line (`agnes artifact channel add`
 and `agnes artifact channel update`, with `--header-stdin` so the value stays
 out of your shell history) or ask your agent.
 
-When your admin has turned on channel editing, **Edit** in a channel's ⋯ menu
+**Edit** in a channel's ⋯ menu
 on the watches page changes its name, how often it sends, its auth header and, for a
 URL channel, the receiver URL; for an agent channel, what the agent does and
 where its answer goes. Every artifact that uses the channel follows the change,
@@ -2561,7 +2680,7 @@ select **Use a saved watch channel** in the same section instead of pasting the 
 again. The dialog starts on a channel this artifact doesn't use yet; channels
 already on it are marked and can't be picked twice.
 
-When your admin has turned it on, a watch on an artifact you own or edit can
+A watch on an artifact you own or edit can
 also tell you about **Read** and **Expiry** through one of your saved channels,
 so you don't paste the same URL into every artifact's webhooks. The watch
 dialog offers the two only on artifacts you can manage. If someone removes
@@ -2571,7 +2690,7 @@ and stops telling you about reads and expiry.
 ### Time and scroll
 
 With **Access analytics** on, Agnes also measures how people open the artifact:
-readers of a public link anonymously, signed-in readers by name. For each load of the document you see
+readers of a public link anonymously, signed-in readers and invited guests by name. For each load of the document you see
 when it started, its label, the Page, the **active time** and the **scroll
 depth**. Readers see the notice "Reads, time and scroll depth are recorded".
 
@@ -2596,8 +2715,10 @@ depth**. Readers see the notice "Reads, time and scroll depth are recorded".
   public link; your own opens while signed in are recorded under your name.
 - Everyone who opens the artifact is measured while Access analytics is on, not
   only readers of a public link. A signed-in reader is recorded by name and shows
-  in the **Reader** column; a public-link reader shows as Anonymous. An admin's
-  view-as open is not recorded. Readers see "recorded under your name" in the
+  in the **Reader** column, an invited guest as "Name (guest)"; a public-link
+  reader shows as Anonymous. An admin's
+  view-as open is not recorded. Opening it in the iPhone or Android app counts as
+  your read too. Readers see "recorded under your name" in the
   notice and the reader menu. A webhook delivery says only whether the reader was
   signed in, never who.
 
@@ -2609,15 +2730,15 @@ Select **Open settings** (or **Open details**, if you cannot edit the
 artifact) in a row's or card's **…** menu to open the artifact's own
 page, in the same tab. There you share it, set it as draft or final, watch it,
 read and answer comments, see its versions and, if you can edit it, change its
-settings. The page's **⋯** menu has **Rename…** (if you can edit it), and the
+settings. Its **General** section has **Rename…** (if you can edit it), and the
 **My labels** section lists the private labels you put on it. Add a label by
 typing it and pressing Enter, and remove one with its ×. A label is at most
 40 characters. Only you see your labels, and selecting one opens the list
 filtered by it.
 
-The **Summary and tags** section shows the artifact's **tags**: public words
+The **Summary** section shows the artifact's **tags**: public words
 that everyone who can open it sees in the page header and can filter the list
-by. If you can edit the artifact, **Edit tags** changes them at once, as a
+by. If you can edit the artifact, **Edit summary** changes them at once, as a
 comma-separated list of at most 20 tags of at most 40 characters, without
 publishing a new version. A new version keeps the current tags unless you send
 its own; send an empty list to remove them all. The **Artifacts** link at the top of the page brings you back
@@ -2630,9 +2751,13 @@ Systems. When the system no longer exists or you
 cannot see it, the row shows its reference without a link; a version written
 without one has no row.
 
-The **⋯** menu on a row also has **Edit my labels…**, which opens the page at **My
-labels**, and **Share…**, which opens it at **People & access**. **Add my label…** on
-the bar for ticked rows adds a label to all of them. While you filter by labels,
+The **⋯** menu on a row holds only what has no other place on the card: open
+it in a new tab, **Edit**, **Settings…**, **Copy link**, then **Share…** (which
+opens the page at **People & access**), **Add to Space…** and **Mark as final**,
+and **Move to trash** last. Saving is the bookmark on the card, and **Tags** and
+**My labels** are in **Settings…**. The bar for ticked rows has a **Private**
+part with **Add to Favorites**, **Add my label…**, which adds a label to all of
+them, and **Watch**. While you filter by labels,
 those labels are shown first on every row.
 
 ### The artifact viewer
@@ -2642,9 +2767,13 @@ data and forms working as on its own link. A slim bar on top has Back, the
 title (click it for the artifact's menu), its status, the version picker (pick an older version to read it in
 place), the **Comments** button with the number of open comments, which opens
 the panel, **Ask Agnes** and, for the owner, **Share**. The title's menu
-has **Present** (full screen, Escape to leave), **All versions…**, the links to
-copy, **Watch…**, **Settings…** (**Details…** if you can't manage the
-artifact), **Rename…**, the link and password actions and the trash. Where the web editor is on, an Editor also sees a
+holds only what has no other place on the page: **Present** (full screen,
+Escape to leave), **Show my cursor**, **Print…**, **Download**, **Copy link**,
+**More links** and **Copy for an AI assistant**, **Version history…**,
+**Settings…** (**Details…** if you can't manage the artifact) and **Move to
+trash**. Renaming, watching, the link and password, making it a Space and
+handing it to a new owner are sections of **Settings…**. On a phone the menu
+also has **Save…** and the status, since the bar has no room for them. Where the web editor is on, an Editor also sees a
 pencil: it opens the editor, or editing with Agnes when the page has
 content the editor can't keep, and on a Final artifact it opens Settings so
 you can reopen it as a draft first. One notice under the bar tells you what changed
@@ -2673,7 +2802,7 @@ on resolved and dismissed comments too. **Settings…** opens one
 sheet grouped as General (name, lifecycle, summary, related, nearby
 artifacts, about and your labels), Access (sharing, link, comments and who opened it), Publication
 approval, Versions, Reader view (how it opens, presentation, the document menu
-and Ask Agnes), Space and pages, Data, Notifications and Ownership; a
+and Ask Agnes), Space, Pages, Data, Notifications and Ownership; a
 group you have nothing in is left out, and someone who only reads it sees
 **Details…** with the groups they can see. Each change applies as soon as you
 make it, with no Save button.
@@ -2693,8 +2822,7 @@ You can always take back a Reaction you gave, even after comments close. Only
 you can react, in your own browser or in the iPhone or Android app: the command
 line, another token or an assistant acting for you cannot. If the app says
 **Sign in again to react**, press **Sign in again** there. If the Android app says you cannot react from it yet,
-react in the browser: the app needs Chrome 137 or newer on Android 12 or newer, and an admin has to set the app up
-on this server.
+update the app first. Do not sign out instead: that deletes unsent comments and saved artifacts.
 
 A reader opens the version readers see; an Editor reads the current version,
 and the version picker says which version readers see when it is another one.
@@ -2736,8 +2864,8 @@ artifact's settings picks how members open it: **Agnes** (the default) in the
 normal viewer, or **Full page**, the standalone viewer that gives the artifact
 the whole window. Use Full page for HTML app prototypes
 and mockups; a change applies the next time someone opens it. `agnes artifact settings <id> --open-as viewer|full-page` and the
-`artifact_settings` tool's `open_as` (`viewer` or `full_page`) set it. When live cursors
-are on, the bar shows who is reading now, and the first time you are asked
+`artifact_settings` tool's `open_as` (`viewer` or `full_page`) set it. Unless your administrator has turned live cursors
+off, the bar shows who is reading now, and the first time you are asked
 whether to show your cursor and name to others; you can change it from the
 same menu at any time. A link inside the document to another page or version
 of an artifact opens it in the viewer when you click it; where the browser
@@ -2802,14 +2930,14 @@ ordering still lets you pick another) and shows a short excerpt, centred on your
 words and highlighted, in place of the summary. A match inside a decision shows that decision's text. You only ever find artifacts you
 can open.
 
-Where better search is on (your admin can change it), a search with several words finds
+A search with several words finds
 artifacts that contain any of them, not only those with every word, so a
 question in your own words still finds the document; the best match comes
 first. Put words in quotes to search for an exact phrase, and put a minus in
 front of a word (`-draft`) to leave out artifacts that contain it; a search with
 a minus still needs every other word.
 
-When better search is on, search understands what you
+Search also understands what you
 mean (with the model built into the image, or the one your admin connected), not only the words you typed: an artifact that answers your question in
 other words still comes up, and the part of it that matched best is named under
 the result (in `agnes artifact list`, as `section:`). The artifact's Pages are
@@ -2823,12 +2951,14 @@ listed. An artifact edited or added moments ago can for a while be found by its
 words only. If the search model is not reachable, the search
 falls back to matching words and still answers. `agnes artifact list` says which
 way the search ran in a `search:` line above `source: server`, and `--json --envelope`
-carries it as `search_mode`, `reranked` and `partial`.
+carries it as `search_mode`, `reranked` and `partial`. A search with a phrase in
+quotes or a word excluded with a minus matches words only. A search ranked by meaning leaves out artifacts in the
+trash; filtering by status Trashed matches words.
 
 For the first five results a second AI model, where your admin has connected one,
 re-reads up to eight matching passages of each artifact and names the one that
-answers best; the order of the artifacts stays the same. Where Pages are turned on,
-the matched section also carries its section address: `agnes artifact list` prints
+answers best; the order of the artifacts stays the same.
+The matched section also carries its section address: `agnes artifact list` prints
 it on the `section:` line as `[sec_… @ revision N]`, and you or your assistant can
 open exactly that section of that revision with
 `agnes artifact page section <artifact> <page> <section-id> --version N` (page
@@ -2838,7 +2968,7 @@ or, for an agent, an explicit content grant from the owner. Otherwise the line s
 (no Markdown source), `too_many_sections`, `not_a_section` (the match is in the
 decision log or a Page description), `no_source_access`, `stale` (the search
 index is behind the document; it is reindexed and the address comes back on a later
-search; a match from an older version of the document is not shown at all) or `unavailable` (Pages are turned off, the search ran out of time,
+search; a match from an older version of the document is not shown at all) or `unavailable` (the search ran out of time,
 or the section cannot be addressed for now). The address points to
 that revision; it does not give access, and a replacement still checks the
 section's hash against the newest revision.
@@ -3085,7 +3215,7 @@ read (or paste its link) and it goes with your next message, as a chip. See
 
 ### Everything about an artifact in one read
 
-Where your admin has turned it on, an assistant can read the whole picture of
+An assistant can read the whole picture of
 one artifact in a single step instead of collecting it piece by piece: its
 details, the outline of the current version, the decisions in force, open
 and recent comments, linked artifacts, the latest versions and the names of
@@ -3106,24 +3236,23 @@ agnes artifact knowledge <id> --max-chars 60000
 
 ## Suggested questions
 
-When readers open an artifact in a chat, an Editor can give them a head
-start: up to **five suggested questions** — short, concrete questions a
-reader would ask about this document. Readers see them as **one-click
-chips** right under the message box of the artifact's conversation in its
-Agnes panel while the conversation is
-still empty. Clicking a chip **fills the question into the message box** — nothing
-is sent until the reader presses Send, so they can edit it first. The chips
-disappear once the conversation has its first message. With no questions
-set, nothing changes for readers.
+An Editor can give readers a head start: up to **five suggested
+questions** — short, concrete questions a reader would ask about this
+document. When a reader opens Agnes beside the artifact and the
+conversation is still empty, these questions are offered as its starting
+questions instead of the general ones (such as *Summarise this for me*).
+Clicking one asks it. With no questions set, readers get the general
+starting questions.
 
-To set them, open the artifact from Artifacts and use the
-**Suggested questions** field in its **Ask Agnes** section — one
-question per line. Each question is one line of at most **200 characters**;
-blank lines and duplicates are dropped. Editors and the owner can change the
-list at any time; it is not tied to a version. If your admins have turned the
-artifact chat off for the whole instance, readers are offered no questions
-anywhere and new ones cannot be set until it is on again; the list you wrote
-is kept, and you can still clear it.
+To set them, open the artifact from Artifacts, click its
+title, choose **Settings…** in the title's menu and use the **Suggested questions** field
+under **Ask Agnes** in the **Reader view** section — one question per
+line. The list saves when you leave the field. Each question is one line of
+at most **200 characters**; blank lines and duplicates are dropped. Editors
+and the owner can change the list at any time; it is not tied to a version.
+If your admins have turned the artifact chat off for the whole instance, the
+field is hidden, readers are offered no questions anywhere and new ones
+cannot be set until it is on again; the list you wrote is kept.
 
 ## Best practices
 
