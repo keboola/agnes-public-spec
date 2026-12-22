@@ -85,18 +85,22 @@ With no such history it says there is no estimate.
 
 ## What each type would add
 
-Before accepting or dropping a type, an admin can ask what it is worth. From the
-CLI or an agent, start the estimate: a background job reads up to 300 documents
-of the draft's sampled collections with the draft's types and pending
-suggestions, one model call each. Then read the draft: for every type it shows
-the share of documents that mention it and the estimated number of entities or
-relationships across all documents in scope. That number is what you gain by
-keeping the type and lose by dropping it.
+Before accepting or dropping a type, an admin can ask what it is worth. In step
+3 choose **Estimate type sizes**; the CLI and agents can start the same job. A
+background job reads up to 300 documents of the draft's sampled collections with
+the draft's types and pending suggestions, one model call each, and the page
+shows its price and progress. When it finishes, every type in step 3 and in the
+review queue shows the share of sampled documents that mention it and the
+estimated number of entities or relationships across all documents in scope,
+biggest first.
+That number is what you gain by keeping the type and lose by dropping it.
 
 These are estimates from a sample. At 300 documents a share near 3% is right to
 about 2 points, only the first 60,000 characters of a document are read, and
-types under 3% are not listed. The run costs far more than a proposal and counts
-toward the daily extraction spend cap. The page does not show the estimate yet.
+types under 3% are not listed: suggested ones are left out of the review queue
+and named under its tabs (add one by hand if you want it), and types already in
+the draft carry an "Under 3%" mark. The run
+costs far more than a proposal and counts toward the daily extraction spend cap.
 
 ## What publishing changes
 

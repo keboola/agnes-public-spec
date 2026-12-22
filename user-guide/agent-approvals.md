@@ -77,7 +77,9 @@ needs you waits in the agent's conversation, on the run's card, with its exact c
 - **Edit** opens a message to the agent about the run, so you can ask for a change first.
 - **Dismiss** drops it.
 
-You get a notification when a run finishes with something waiting. At **Always ask**, an action
+You get a notification when a run finishes with something waiting. In the iPhone and Android
+apps the action is under **Agents** in **Needs you**, with the same choices except **Edit** (see
+[the iPhone app guide](iphone-app.md)). At **Always ask**, an action
 from a scheduled run also offers **Always allow and send** (or **Always allow and do it**): it does the
 action now, and later runs of that schedule do it without a card. A message to people (an email, for example) always asks, at any level, so its card offers the same at every level, bound to its recipients and settings: the card lists the recipients, later runs send to exactly those people without a card as long as only the subject, text or attachments change, and a message to anyone else, a reply into another thread or any other changed setting waits again. A connection that confirms every message itself (a personal Google or Slack sign-in, for example) never offers it: each of its messages waits for your tap, except a message to a Google Chat space, whose card offers **Always allow for this Google Chat space** for every chat and schedule of yours (see [Approval cards](approval-cards.md)). Other actions that always ask never offer it either. The schedule's row under **When it runs** in the
 agent panel lists what it always allows as **Always allowed**; the × beside an item takes it

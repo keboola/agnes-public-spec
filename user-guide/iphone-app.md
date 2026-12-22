@@ -289,6 +289,11 @@ listed under **Agents** at the top, with the schedule and the plain reason.
 Tap it to open that agent's conversation, where you can fix it (see
 [When an agent's run failed](#when-an-agents-run-failed)).
 
+When a run nobody watched reached something the agent may not do alone, that
+action is listed in the same **Agents** part, with the agent and what it wants
+to do, and it counts in the number beside **Needs you** on **Home**. See
+[When an agent waits for your OK](#when-an-agent-waits-for-your-ok).
+
 If your server has the Brain, what waits on you there is listed under **Brain: waiting on you**,
 below your other items. Tap an item to see what it would change and to **Approve**, **Reject** or
 **Dismiss** it, with a note if you like when you reject or dismiss; items that
@@ -538,6 +543,40 @@ opens the full list, so the conversation stays in view.
 
 The Android app works the same way, with your fingerprint, face or screen lock
 in place of Face ID.
+
+### When an agent waits for your OK
+
+Tap the action under **Agents** in the full **Needs you** list. A sheet shows
+exactly what will be done, such as who gets the message and its text, and why
+it waited:
+
+- **Send** or **Do it** carries it out once.
+- **Always allow and send** or **Always allow and do it** also covers later
+  runs of that schedule, after Face ID or your passcode. For a message it holds
+  for the same recipients. For anything else later runs may use the same tool
+  without asking, also with different content. It shows only where the web
+  offers it and nothing in the content is cut or hidden, and you take it back
+  on the web.
+- **Dismiss** drops it after you confirm. You can still ask the agent for it.
+
+Before it sends anything, the app checks that the action still waits. When
+someone already handled it on the web, or the check fails, nothing is sent and
+the app says so.
+
+While it is being done, the action reads *Running*, and the sheet and the list
+follow it for about ten minutes; after that, pull the list down to check again.
+If it reported a problem, you see the reason, with **Try again** and
+**Dismiss**; it may still have been done, so **Try again** on a message asks
+you first. If it may not have gone through, there is no **Try again**:
+**Open on the web** shows the run so you can find out, then **Mark as
+checked**. When not all of the content is shown, the sheet says so at the top,
+with **Open on the web**. Something that looks like a password shows as dots,
+and the sheet says that it is hidden.
+
+After the app restarts, an action that is running, reported a problem or may
+not have gone through, and that no longer has a notification in your Inbox,
+shows only on the web. The Android app works the same way, with your
+fingerprint, face or screen lock in place of Face ID.
 
 ### An agent's schedules
 

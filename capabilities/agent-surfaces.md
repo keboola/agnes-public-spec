@@ -80,6 +80,7 @@ Agnes is one harness reached from many places. The same person, with the same ac
 - Talk to agents in their main conversation or topics, dictate messages, follow answers as they are written, answer approval and question cards with a tap, stop an answer.
 - Push notifications when an answer is ready or an approval or question waits (enabled per instance by an admin).
 - List, read and comment on artifacts; save artifacts for offline reading where an admin allows it (in preview).
+- Decide what an agent's unattended run left waiting: see the exact action with its recipients and content, carry it out, dismiss it, or allow it for later runs of that schedule after Face ID or the passcode.
 - Open data apps in Safari; several servers; adaptive layouts on large and foldable iPhones.
 
 ### Parity matrix

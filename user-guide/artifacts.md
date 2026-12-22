@@ -21,6 +21,9 @@ Agnes. Each one has:
 - **Sharing.** Groups and individual people get a role; the link can be
   limited to them, open to everyone signed in, or public.
 - **Comments.** Readers can comment on a passage or on the whole document.
+  A comment on a live number is attached to the text beside it, such as the row's name.
+  When the numbers come from live data, the comment does not keep the number itself, because
+  other readers may not be allowed to see it.
 - **Optional live data.** An artifact can carry queries that refresh, so a
   dashboard shows current numbers rather than a pasted snapshot.
 
@@ -2195,7 +2198,10 @@ last update failed.** when it did, and name the numbers that are not shown or
 not computed yet. On a report that opens all its numbers in one request, the
 artifact viewer also says why the numbers you just opened were not shown, for
 example that you have no access to the data behind them or that a usage limit
-was reached. Numbers from an earlier day keep the period they were
+was reached. When a refresh fails because a query reads a data package you can use
+but have not added to your stack, the artifact viewer says so: open
+Data packages, click **Add to my agents** on the package, then
+refresh the artifact's data. Numbers from an earlier day keep the period they were
 computed for: a report set to *today* shows yesterday's figures for yesterday
 until the new ones arrive, and their verification says the dates moved. If
 fetching newer numbers fails for a passing reason (the tool timed out, was

@@ -20,6 +20,8 @@ Tabs you have nothing in are hidden. **Semantic layer**, beside the tabs, opens 
 
 When People and Ontology are enabled, `agnes search` and your agent’s `knowledge_search` can show an Ontology result first for questions up to 300 characters. Each statement links to its source and says whether it was learned or confirmed. A document match is a lead. Open it to check the relevant passage. With multilingual search configured, a question can find a document in another language. A learned match cannot establish who owns a task or approves a request.
 
+With both features enabled, a rule’s review link opens the entry in Ontology. After a team interview, the review link opens the proposed responsibilities for you to check before publishing. Opening either link leaves the records unchanged.
+
 Search queries for document content and unified knowledge search can contain up to 2,000 characters. If a query is longer, shorten it before retrying; the API rejects it with a validation error.
 
 Some instances give data packages and memory their own pages. Data packages and Memory always take you to the right place, whichever way your instance is set up.

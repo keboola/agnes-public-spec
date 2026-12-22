@@ -43,12 +43,12 @@ Agnes measures what AI costs instead of estimating it: every LLM call, from chat
 
 ### Session telemetry and its health
 
-- `agnes telemetry enable` makes Claude Code and Codex send their sessions to Agnes as they happen, from any folder, with a token only the telemetry endpoint accepts. Admins can require it for groups; onboarding and updates then keep it on.
+- `agnes telemetry enable` makes Claude Code and Codex send their sessions to Agnes as they happen, from any folder, with a token only the telemetry endpoint accepts. Admins can require it for groups; onboarding and updates then keep it on. Google's Antigravity CLI sends its sessions the same way once set up by hand; it sends no prompt or answer text, so its sessions show turns, tools with their outcome, the model and token counts.
 - What is sent: prompts, answers, tool calls with content, token counts and the client's operating system. A person can mark a session private, which erases its content on the server and keeps only counts, models, timing and which tools and skills were used; a workspace policy can mark sessions there private from the start.
 - Claude Cowork conversations arriving the same way, when the Claude organization enables monitoring and the Agnes admin accepts it, are in preview.
 - Sessions are readable by the person in their Activity center and by instance admins; the person can download their own session.
 - Quiet sessions are analysed for task and outcome (an admin can turn this analysis off).
-- **Telemetry health** (on by default) answers for any period whether the receiver refused anything, whether the server is keeping up, and who is covered: senders, people required to send who never did, sessions arriving through shared tokens, and unauthorized requests with the client and reason. It also states plainly what no count can see.
+- **Telemetry health** (on by default) answers for any period whether the receiver refused anything, whether the server is keeping up, and who is covered: senders, people required to send who never did, sessions arriving through shared tokens, and unauthorized requests with the client and reason. It also states plainly what no count can see. Telemetry from a tool Agnes does not recognize is never dropped: its batches are kept for seven days within a size cap the admin sets, health lists the tool by name, and its sessions appear once Agnes recognizes that tool.
 - Assigning sessions from shared tokens to accounts, identity hints and paging, and choosing where telemetry is sent per person are in preview.
 
 ### Monitored indicators (in preview)
@@ -118,7 +118,7 @@ Agnes measures what AI costs instead of estimating it: every LLM call, from chat
 | Slack / Telegram / email | Notification delivery where configured |
 | Google Chat | Notification direct messages (in preview) |
 | iPhone app | Push notifications with actions for low-risk approvals, Inbox badge count |
-| Claude Code / Codex | Session telemetry into the Activity center (Claude Cowork in preview) |
+| Claude Code / Codex / Antigravity | Session telemetry into the Activity center (Claude Cowork in preview) |
 | Operator tooling | Prometheus metrics, health endpoints, JSON logs, OTLP traces, daily ops export |
 
 ## Deployment notes
