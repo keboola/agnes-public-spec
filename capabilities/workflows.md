@@ -85,7 +85,7 @@ Agentic workflows (in preview) turn a repeating business process into a declarat
 
 - The designer is a chat attached to each workflow, available on every tab. It sees unsaved changes and the open step or run, changes the unsaved copy (shown in the diagram with Undo), and explains runs: which step stopped it, why, and what to do. It only reads runs; it never stops, reruns or settles one.
 - Before the designer saves a version from chat, the approval card lists what changes against the base version, computed from the two definitions rather than from the agent's account of them. The designer never activates.
-- The **Workflows** page lists workflows with last and next run, search, filters and grouping into Spaces.
+- The **Workflows** page lists workflows with last and next run, search, filters (including public Tags and each person's private labels) and grouping into Spaces.
 
 ### Service workflows
 

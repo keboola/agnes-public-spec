@@ -448,8 +448,10 @@ retries for up to two minutes before it asks you to reload.
 
 A message that had not started yet, for example because its computer was still starting, is not lost:
 Agnes starts it as soon as it is back, and it gets a fresh two minutes to start from then, as long as
-Agnes is back within fifteen minutes of the restart. A message that could not start in time is marked
-"Not answered", also after you reload the page, with Send again to send it once more.
+Agnes is back within fifteen minutes of the restart. While the chat engine keeps failing to start, the
+conversation says it has not started yet and that your message is saved. A message that could not start in
+time is marked "Not answered" with the reason, for example that the chat engine did not start in time, also
+after you reload the page, with Send again to send it once more.
 
 ### If the server running your conversation is lost, or your files cannot be saved
 

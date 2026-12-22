@@ -32,7 +32,7 @@ Your admin decides who gets access to what. To ask for more data, see
 |---|---|---|
 | Web chat conversations | Every chat you have in Agnes | Agents, under each agent |
 | Claude Code and Codex session transcripts | Uploaded by `agnes push` from your workspace | Activity center, Sessions view |
-| Claude Code and Codex sessions as they happen | Sent live by the client once you run `agnes telemetry enable` or an administrator sets it up on your machine | Activity center, Sessions view; admins in Sessions, or only people with Transcript access (see below) |
+| Claude Code, Codex and Antigravity sessions as they happen | Sent live by the client once you run `agnes telemetry enable` (for Antigravity, [set it up by hand](session-telemetry.md#antigravity)) or an administrator sets it up on your machine | Activity center, Sessions view; admins in Sessions, or only people with Transcript access (see below) |
 | Your personal notes file (`CLAUDE.local.md`) | Uploaded by `agnes push` | Your own workspace |
 | Usage: sessions, tokens, cost, tools used | Your chats and uploaded sessions | Activity center |
 | Your usage on a Claude Enterprise seat: counts per day and product, never the text | Anthropic's reports, only on instances that connect Claude Enterprise | Activity center, when the data package is shared with you; admins, and anyone the table's row rule lets read your rows, who also see your name and your seat tokens on the leaderboard when the leaderboard is on |

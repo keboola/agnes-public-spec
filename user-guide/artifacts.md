@@ -298,7 +298,8 @@ update brought a new version of the page, a quiet note offers **Reload**; it sav
 text first and never reloads with unsaved changes.
 
 Where your administrator has turned on editing on the page, a Markdown document you can
-edit by hand is edited right on its page. Click into the text and start typing: the page
+edit by hand is edited right on its page. Click into the text and start typing: what you type
+while the page opens for editing is kept, or the page tells you it was not added. The page
 becomes your private copy, and the bar says **Unpublished changes** with where your typing
 stands (*Saving*, *Saved privately*), **Discard** and **Publish vN**. Undo, redo, rename,
 **Preview** and download move to the **...** menu. Select text to ask Agnes to rewrite,

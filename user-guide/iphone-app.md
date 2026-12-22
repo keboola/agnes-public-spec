@@ -284,6 +284,11 @@ opening its full **Needs you** list there clears its part of the number on the i
   over an artifact, workflow approvals and tasks - opens in Safari, where the
   controls to answer it are.
 
+When a scheduled run of one of your agents failed or needs you, the agent is
+listed under **Agents** at the top, with the schedule and the plain reason.
+Tap it to open that agent's conversation, where you can fix it (see
+[When an agent's run failed](#when-an-agents-run-failed)).
+
 If your server has the Brain, what waits on you there is listed under **Brain: waiting on you**,
 below your other items. Tap an item to see what it would change and to **Approve**, **Reject** or
 **Dismiss** it, with a note if you like when you reject or dismiss; items that
@@ -346,6 +351,17 @@ list down to refresh it.
 - **What the agent is doing.** While you wait, the line under the
   conversation says what the agent is busy with, for example *Looking up
   data…*, or *Thinking…*.
+- **Reacting and replying.** Press and hold a message bubble. On the agent's
+  bubble you can react with ❤️ 👍 👎 😂 🎉, reply to it or copy it; on your own
+  bubble you can reply or copy. Your reaction sits under the agent's bubble: tap
+  it to take it back, or pick another one to change it. A 👍 on a message that
+  offered or asked something is your yes, and the line under the conversation
+  shows *Considering your 👍…* while the agent reads it. **Reply** puts a
+  **Replying to** box above your message; tap its cross to send an ordinary
+  message instead. Your message then shows the bubble you answered above your
+  words. When the agent answers you with a single emoji, it sits on the corner of
+  your bubble, and the agents list reads **Reacted 👍**. The Android app works the
+  same way. See [Reacting to a message and replying to it](chats.md) for what the agent does with them.
 
 Opening a conversation marks what you have read, the same way as on the web.
 
@@ -496,6 +512,68 @@ Some parts of an answer still appear only on the web: generated views, answer
 summary cards, tables and key numbers inside the steps, and the cards for
 schedules, settings changes, secrets, connections, workflows, created agents
 and hand-offs.
+
+### When an agent's run failed
+
+When a scheduled run of an agent you own failed or stopped to ask you, its
+conversation shows a note at the top, for example *Last run failed: A service
+it uses refused access*, with the same fix the web offers:
+
+- **Run again** starts the schedule once more.
+- **Allow** lets the agent use the tool it needed in the runs nobody watches,
+  after Face ID or your passcode, the same as an approval. The runs that
+  stopped on that tool are marked as handled.
+- **Sign in to … again** or **Connect …** opens the connection in Safari.
+  Come back to the app when you are signed in, and the note updates.
+- **Mark as handled** takes the run off the note and off **Needs you** until
+  it fails again.
+- A run that has been going for over an hour reads *may be stuck*; **Mark as
+  handled** stops it asking, and how it ends still reaches you.
+- Anything else, such as a question the run asked, a budget to raise or a
+  setting only an admin can change, has **Open on the web**, **Answer on the
+  web** or the step's own name, such as **Raise budget on the web**.
+
+With several runs to fix, the note shows the first one and **N more**, which
+opens the full list, so the conversation stays in view.
+
+The Android app works the same way, with your fingerprint, face or screen lock
+in place of Face ID.
+
+### An agent's schedules
+
+Tap the agent's name at the top of its conversation and choose **Schedules**
+to see what an agent you own does on a schedule. Each schedule shows its
+name, what it does, when it runs in plain words with its time zone (or
+*Custom schedule* when the timing has no plain form), whether it is paused,
+and how its last run went and when.
+
+Tap **…** beside a schedule, touch and hold it, or swipe it to the left:
+
+- **Run now** starts it once without changing when it next runs.
+- **Pause** stops its runs until you choose **Resume**.
+- **Delete** removes it after you confirm. Its past runs stay.
+
+To add a schedule or change when one runs, ask the agent in the chat. The
+Android app works the same way, with **…** or a long press in place of the
+swipe.
+
+### An agent's approval level
+
+Tap the agent's name at the top of its conversation and choose **Approval
+level** to see how much the agent may do for you without an approval card.
+The menu item shows the level in force. The levels are the same as on the
+web:
+
+- **Always ask**: every change waits for your OK.
+- **Auto mode**: ordinary actions run without a card, schedules too.
+- **YOLO mode**: also changes to an agent's own settings.
+
+Critical actions always ask, whichever level you choose. A level above the
+highest one your admin allows is greyed out with the reason. Switching to a
+less safe level asks you to confirm what it means and then asks for Face ID or
+your passcode; going back to a safer level needs no check. The level applies
+to you only. The Android app works the same way, with your fingerprint, face or
+screen lock in place of Face ID.
 
 ### When an agent asks for a login or a code
 

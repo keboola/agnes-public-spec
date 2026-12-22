@@ -45,10 +45,22 @@ not happen, and the agent's next try asks for your OK on a card. When Google ask
 such as opening one spreadsheet, only that same read asks on a card from then on, not every read of
 the tool.
 
+A card for a message to a Google Chat space also offers **Always allow for this Google Chat space**. It sends
+this message, and from then on Agnes answers Google itself for your messages to that same
+space, in a chat, a schedule or a routine, at any approval level: no card waits, also in a thread of
+that space. A message to any other space still asks, and so does one the agent writes after reading
+someone else's message or for another person. It covers only messages sent with your own Google
+sign-in: an agent that signs in to Google Chat with its own account does not offer it and always
+asks. **Settings › Access** lists the
+spaces under **Google Chat spaces that never ask**, with how many there are and, past six, a search
+across all of them; the remove button (×) beside a space, shown when you point at it, makes the
+messages to that space ask first again.
+
 The same Google question reaches you outside Agnes too, when Claude Code or another MCP app
 calls Google through Agnes's MCP server. An app that can ask you shows Google's question with
 **Allow once** and **Don't allow**: **Allow once** lets only that one call through, and **Don't
-allow** keeps Google from running it. Through `agnes mcp`, and in an app that cannot ask you, you get a
+allow** keeps Google from running it. On the Agnes page, a message to a Google Chat space also
+offers **Always allow for this Google Chat space**, the same as on a card. Through `agnes mcp`, and in an app that cannot ask you, you get a
 link to a Agnes page that shows the question, the exact call and the app that asked, with the
 same two buttons. An app that can open links for Agnes, such as Claude Code, shows that link as a
 button that opens the page; continue in the app after **Allow once** there, and the call runs. If you

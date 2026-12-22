@@ -2304,7 +2304,7 @@ document permissions are kept current are in
 
 ## Coding-agent session telemetry
 
-Agnes can receive coding-agent sessions (Claude Code, Codex) over
+Agnes can receive coding-agent sessions (Claude Code, Codex, Antigravity) over
 OpenTelemetry, so they are recorded without anyone uploading a
 transcript. It needs the Postgres app-state backend.
 
@@ -2446,7 +2446,11 @@ With the `telemetry_health` switch on (the default), the menu of the
 Telemetry page opens **Telemetry health**: whether the
 receiver refused requests, how close it is to its limit, how far the usage
 reports are behind, and who is covered, for the last hour, 24 hours, 7 or 30
-days. It says what it cannot see and never claims that nothing was lost. See
+days. It says what it cannot see and never claims that nothing was lost.
+**Unrecognized clients** lists the tools whose telemetry Agnes has no
+mapping for yet, by an instance setting; their batches are kept raw for seven days
+within the an instance setting cap (512 MiB) instead of
+being thrown away. See
 [Sending your Claude Code and Codex sessions](session-telemetry.md).
 
 With the `telemetry_identity_assign` switch on, each identity under

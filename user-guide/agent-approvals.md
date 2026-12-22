@@ -79,7 +79,7 @@ needs you waits in the agent's conversation, on the run's card, with its exact c
 
 You get a notification when a run finishes with something waiting. At **Always ask**, an action
 from a scheduled run also offers **Always allow and send** (or **Always allow and do it**): it does the
-action now, and later runs of that schedule do it without a card. A message to people (an email, for example) always asks, at any level, so its card offers the same at every level, bound to its recipients and settings: the card lists the recipients, later runs send to exactly those people without a card as long as only the subject, text or attachments change, and a message to anyone else, a reply into another thread or any other changed setting waits again. A connection that confirms every message itself (a personal Google or Slack sign-in, for example) never offers it: each of its messages waits for your tap. Other actions that always ask never offer it either. The schedule's row under **When it runs** in the
+action now, and later runs of that schedule do it without a card. A message to people (an email, for example) always asks, at any level, so its card offers the same at every level, bound to its recipients and settings: the card lists the recipients, later runs send to exactly those people without a card as long as only the subject, text or attachments change, and a message to anyone else, a reply into another thread or any other changed setting waits again. A connection that confirms every message itself (a personal Google or Slack sign-in, for example) never offers it: each of its messages waits for your tap, except a message to a Google Chat space, whose card offers **Always allow for this Google Chat space** for every chat and schedule of yours (see [Approval cards](approval-cards.md)). Other actions that always ask never offer it either. The schedule's row under **When it runs** in the
 agent panel lists what it always allows as **Always allowed**; the × beside an item takes it
 back, and the next run asks again.
 
@@ -130,9 +130,10 @@ advance (see [Creating agents from chat](creating-agents-from-chat.md)).
 
 ## Only you can change it
 
-Your choice can be changed only by you: signed in to Agnes, or, where your admin allows it, with
-your own full-surface personal token (below). An agent cannot raise it, and neither can Claude or
-the token `agnes auth login` stores.
+Your choice can be changed only by you: signed in to Agnes, in the Agnes iPhone or Android
+app (after Face ID, a fingerprint or the screen lock when you raise it), or, where your admin allows
+it, with your own full-surface personal token (below). An agent cannot raise it, and neither can
+Claude or the token `agnes auth login` stores.
 
 Where your admin turned it on, you can also see your choice from a terminal with
 `agnes agent approval-level show` (`--agent <name>` for one agent), and change it with

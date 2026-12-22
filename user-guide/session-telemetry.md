@@ -243,6 +243,36 @@ and tool inputs are included is set on your device by your organization, not
 by you. Cowork has no `/agnes-private` command, so a Cowork session cannot be
 marked private from inside it.
 
+### Antigravity
+
+Google's Antigravity CLI (`agy`) has no `agnes telemetry enable` yet: it is set
+up only through environment variables, which it reads once when it starts. Run
+`agnes telemetry enable` first, so `telemetry.json` in your Agnes
+configuration folder (`~/.config/agnes`, or `$AGNES_CONFIG_DIR` when you set
+it) holds your telemetry token and the server it belongs to, then add this to
+your shell profile and start a new terminal:
+
+*(Technical example omitted from the public copy.)*
+
+The file is read once each time a terminal starts and both the token and the
+server address come from that one read, so the token only ever goes to the
+server that issued it (`agnes` replaces the file in one step, never half-written):
+after `agnes telemetry enable --replace` or `agnes telemetry disable`, a new
+terminal follows, and while no token is stored Antigravity sends nothing. A
+running Antigravity keeps what it started with until you restart it. The
+snippet reads the default profile's file; another `agnes` profile keeps its
+own in `profiles/<name>/telemetry.json` inside the same folder.
+
+Antigravity adds `/v1/logs` itself, so the endpoint ends in the REST API. The
+protocol must be `http/protobuf`: Agnes accepts nothing else. Only the
+logs carry the session; traces are accepted when they arrive and ignored, so
+turning them on changes nothing. Like Codex, Antigravity has no per-folder
+switch: every session it runs is sent. Antigravity sends no prompt or answer
+text, so its sessions show the turns, the tools it ran with their outcome, the
+model and the token counts. It sends no cost either: the cost is computed from
+the token counts, and a model missing from the price table is priced like any
+other client's unknown model, at the default rate.
+
 ### Agents on your Mac
 
 When the server takes them, the macOS app itself sends the conversations with your agents
@@ -324,6 +354,25 @@ days), and every section covers the same minutes:
   process are named; the rest are counted as `(other)`. A token used from
   several clients is listed once, with the client that sent it most. Refusals recorded before this version
   show the older reason "No usable token was sent" and no client.
+
+**Unrecognized clients** lists the tools that sent telemetry Agnes has
+no mapping for yet, by their an instance setting (`(no service.name)` when a tool
+sends none): batches, people and when the last one arrived. Agnes never
+throws such a batch away: it keeps it raw for seven days, so support added
+later can read the last week, but makes no session from it. Only the
+unrecognized part of a batch is held. When Agnes learns to read a tool,
+its batches still held are turned into sessions: up to 500 shortly after each
+start, and all of them at the daily retention run before any old batch is
+removed. The tool then leaves the list.
+When the same batch also carried a
+session Agnes knows, the whole batch is kept with that session as before.
+The held parts together stay under a size cap
+(an instance setting, 512 MiB by default), shown as
+**Held now**; past it the oldest go first. The list is information, not a
+failure: it never changes the verdict. A person whose account is deleted takes
+their held batches with them, including ones a shared token sent whose sender
+e-mail (an instance setting or an instance setting) is exactly theirs, and batches of theirs
+still waiting in the telemetry inbox.
 
 The last section, **What this page cannot see**, lists what no count can show:
 batches a client never sent, the last batch of a session, Codex events, and

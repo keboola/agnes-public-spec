@@ -624,6 +624,56 @@ convention for authors. The app supplies their behavior.
    reporting success. On timeout check the current state before retrying.
    Use separate, authorized actions for saving or approving changes.
 
+## Match the look of Agnes
+
+An app and an app card can use Agnes's colors, corners and font, so they
+look at home in the page and in chat, in the light and the dark theme, and follow
+the instance's own look. After the app sends `agnes:ready`, Agnes posts
+`agnes:theme` to it, and posts it again when the person changes theme. The
+message carries `scheme` (`light` or `dark`) and `tokens`, a set of CSS
+variables with ready-made values. Check the parent window and its exact origin,
+then set each token on the page's root element:
+
+*(Technical example omitted from the public copy.)*
+
+Set a server setting to the address of your Agnes instance, for example
+`https://your-agnes.example.com`. Style with the variables and give each a fallback,
+so the app still looks right when it runs outside Agnes:
+
+*(Technical example omitted from the public copy.)*
+
+| Token | Use |
+|---|---|
+| `--agnes-background`, `--agnes-foreground` | The page behind the content, and text |
+| `--agnes-card`, `--agnes-border` | The surface an app sits on and cards inside it, and their outline |
+| `--agnes-muted-foreground` | Secondary text |
+| `--agnes-primary`, `--agnes-primary-foreground` | The main action and the text on it |
+| `--agnes-accent`, `--agnes-accent-foreground` | A soft highlight and its text |
+| `--agnes-destructive`, `--agnes-success`, `--agnes-warning`, `--agnes-info` | Status colors |
+| `--agnes-chart-1` to `--agnes-chart-5` | Chart series, when the instance defines them |
+| `--agnes-radius-sm`, `--agnes-radius-md`, `--agnes-radius-lg` | Corner radius |
+| `--agnes-font-sans` | The text font |
+
+A token the instance does not define is left out of the message, so keep the
+fallback. Use the tokens for color and shape only, and keep the app's own
+layout. Tokens are not a security signal: an app that asks for them cannot read
+anything else about the page.
+
+## Choose a design system for new apps
+
+Under **Settings › Apps**, **Design system** is your own default for the apps
+your assistant builds for you. Choose one of your organization's design systems,
+**None**, or **Ask me** to be asked each time. It applies to new apps only;
+existing apps keep what they have, and what you say about one app wins. It is
+separate from the design system you choose for artifacts under **Settings ›
+Artifacts**. `agnes artifact defaults --app-design-system <id|none|ask>` shows
+and changes it.
+
+An admin can add the starter design systems, **Hosted app** among them, with
+**Add starter design systems** on this page or `agnes design-system import-examples`. **Hosted app** gives an app the same
+neutral look as the instance, in light and dark. You can also make your own with
+`agnes design-system fork` and change it.
+
 ## Put an app's pages in the left menu
 
 An app's owner, a collaborator or an admin can put the app's pages in

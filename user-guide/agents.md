@@ -619,6 +619,7 @@ Changing an agent's settings doesn't move it. **Display** (the sliders above
 the list) orders the list by **Name** instead, hides the preview line (the rows then shrink to one line) and chooses
 whether topics and done topics show under each agent; the list remembers your choice in this browser.
 Every agent's open topics show under it; the arrow on its row hides them, and the list remembers that too.
+Clicking the **Custom agents** heading folds the group so only Agnes shows, and clicking it again unfolds it; while it is folded, a dot on the heading's arrow means one of those agents has something new (red for a failed run, amber when one needs you, blue for unread messages), and pointing at the heading says how many. A search still shows every match, and the collapsed strip of pictures folds the same way. This browser remembers the fold.
 **+** on an agent's row, beside the arrow, starts a new [topic](agent-topics.md) with that agent. Each row shows the agent's
 picture, name and a one-line preview of its last message. A dot and a bold
 name mean it posted something you haven't read yet, including the greeting of
