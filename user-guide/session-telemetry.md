@@ -44,7 +44,8 @@ configures each client it finds:
 
 Settings you made yourself are not overwritten; `agnes telemetry enable
 --force` replaces them. Use `--client claude-code` or `--client codex` for just
-one. `agnes update` keeps the settings in place afterwards. If one client
+one; `--client antigravity` sets up [Antigravity](#antigravity), which is not
+included by default. `agnes update` keeps the settings in place afterwards. If one client
 cannot be set up, the other still is, and `agnes telemetry status` shows which
 are on.
 
@@ -245,12 +246,21 @@ marked private from inside it.
 
 ### Antigravity
 
-Google's Antigravity CLI (`agy`) has no `agnes telemetry enable` yet: it is set
-up only through environment variables, which it reads once when it starts. Run
-`agnes telemetry enable` first, so `telemetry.json` in your Agnes
-configuration folder (`~/.config/agnes`, or `$AGNES_CONFIG_DIR` when you set
-it) holds your telemetry token and the server it belongs to, then add this to
-your shell profile and start a new terminal:
+Google's Antigravity CLI (`agy`) is set up only through environment variables,
+which it reads once when it starts, so Agnes cannot write its settings
+for you. Run:
+
+```bash
+agnes telemetry enable --client antigravity
+```
+
+It creates your telemetry token when you have none yet, stores it with the
+server it belongs to in `telemetry.json` in your Agnes configuration
+folder (`~/.config/agnes`, or `$AGNES_CONFIG_DIR` when you set it), and prints
+the lines to add to your shell profile. The token is not in those lines: they
+read it from that file. Add them, start a new terminal and restart Antigravity.
+For the default profile the lines are these; on Windows the command prints none,
+so set the same variables yourself:
 
 *(Technical example omitted from the public copy.)*
 
@@ -259,9 +269,11 @@ server address come from that one read, so the token only ever goes to the
 server that issued it (`agnes` replaces the file in one step, never half-written):
 after `agnes telemetry enable --replace` or `agnes telemetry disable`, a new
 terminal follows, and while no token is stored Antigravity sends nothing. A
-running Antigravity keeps what it started with until you restart it. The
-snippet reads the default profile's file; another `agnes` profile keeps its
-own in `profiles/<name>/telemetry.json` inside the same folder.
+running Antigravity keeps what it started with until you restart it. Another
+`agnes` profile keeps its own file in `profiles/<name>/telemetry.json` inside
+the same folder, and `agnes --profile <name> telemetry enable --client
+antigravity` prints lines that read that one. `agnes telemetry disable --client
+antigravity` changes nothing in your shell profile: delete the lines yourself.
 
 Antigravity adds `/v1/logs` itself, so the endpoint ends in the REST API. The
 protocol must be `http/protobuf`: Agnes accepts nothing else. Only the
@@ -272,6 +284,27 @@ text, so its sessions show the turns, the tools it ran with their outcome, the
 model and the token counts. It sends no cost either: the cost is computed from
 the token counts, and a model missing from the price table is priced like any
 other client's unknown model, at the default rate.
+
+### Other tools
+
+A tool Agnes has no support for yet can still send to the REST API with
+your telemetry token as a `Bearer` header. When it follows the OpenTelemetry
+GenAI conventions (`gen_ai.*` attributes), its sessions appear right away,
+labelled **Unrecognized: `<its service.name>`**, with the turns, prompts and
+answers, tools, models and token counts it sends; the cost is computed from the
+token counts, with cached input counted once, and an agent's summary of its
+model calls is not counted again. A session's ID is the tool's name, an
+underscore and the tool's own conversation ID (an instance setting, else
+an instance setting, else the trace). Data sent through a shared collector's token
+also adds an underscore and a short code for the person it names (an instance setting
+or an instance setting), so two people behind one collector never share a session;
+with your own token the ID stays the same whether or not a record names you,
+so one conversation stays one session. `agnes mark-private
+--session <that ID>` marks it private; the raw data it came from is erased with
+it, and later data of a private session is not kept raw. When Agnes later
+learns to read the tool, what it can now read of the last seven days moves into
+full sessions built from the same data; the rest stays in the Unrecognized
+session. A tool that sends no `gen_ai.*` data shows no session until then.
 
 ### Agents on your Mac
 
@@ -357,18 +390,28 @@ days), and every section covers the same minutes:
 
 **Unrecognized clients** lists the tools that sent telemetry Agnes has
 no mapping for yet, by their an instance setting (`(no service.name)` when a tool
-sends none): batches, people and when the last one arrived. Agnes never
-throws such a batch away: it keeps it raw for seven days, so support added
-later can read the last week, but makes no session from it. Only the
+sends none): batches, people, **Sessions made** and when the last one arrived.
+Agnes never throws such a batch away: it keeps it raw for seven days, so
+support added later can read the last week. A tool that follows the
+OpenTelemetry GenAI conventions (`gen_ai.*` attributes) also gets sessions
+right away, labelled **Unrecognized: `<service.name>`** in Sessions and
+attributed like any other client's (see [Other tools](#other-tools)); **Sessions
+made** counts them. A tool without `gen_ai.*` data gets none. Only the
 unrecognized part of a batch is held. When Agnes learns to read a tool,
 its batches still held are turned into sessions: up to 500 shortly after each
 start, and all of them at the daily retention run before any old batch is
-removed. The tool then leaves the list.
+removed. In the same step, what became part of a full session leaves the
+Unrecognized session, so the tool's work is not counted twice; an
+Unrecognized session left empty is deleted with its analysis, and its review
+note moves to the full session that took most of its work (merged with an
+uploaded transcript of that session first) unless that one has its own. The tool then
+leaves the list.
 When the same batch also carried a
 session Agnes knows, the whole batch is kept with that session as before.
-The held parts together stay under a size cap
+The held parts that made no session together stay under a size cap
 (an instance setting, 512 MiB by default), shown as
-**Held now**; past it the oldest go first. The list is information, not a
+**Held now**; past it the oldest go first. Parts that made Unrecognized
+sessions are not trimmed by the cap and go after the seven days. The list is information, not a
 failure: it never changes the verdict. A person whose account is deleted takes
 their held batches with them, including ones a shared token sent whose sender
 e-mail (an instance setting or an instance setting) is exactly theirs, and batches of theirs

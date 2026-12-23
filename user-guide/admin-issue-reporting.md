@@ -83,6 +83,10 @@ Connectors don't get a reply author's email this way.
 
 ## Reports the support team holds
 
+People the support team adds to its ticket join the report here when they have
+an account. If the ticket is deleted, its tracker can take that access back:
+those people leave the report, and everyone added in Agnes stays.
+
 Coordinators see the reports the support team holds under
 **Assigned to my teams**, and can reply to them.
 

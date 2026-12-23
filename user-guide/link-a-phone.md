@@ -42,6 +42,9 @@ The code changes every half a minute and works once. If it expired, if you typed
 three times or if you stopped the linking on the computer, the app says so: scan the
 code again.
 
+If the app opens but does not ask whether to link the phone, it is too old: update it, then scan
+the code again.
+
 If the app cannot use the camera, allow it in the phone's settings, or type the
 address.
 

@@ -627,15 +627,17 @@ not restart on their own, so ask again for any you still need.
 
 ### If you hit your conversation limit
 
-Each instance limits how many conversations you can have running at the same
-time. Only conversations that are genuinely doing something count against
-it — one that has finished, or is waiting on your answer to a question,
-does not hold a slot even if you leave it open in a tab. If you reach the
-limit, Agnes tells you and lets you either wait for one of your running
-conversations to finish or delete one to free a slot. If the limit is reached
-just as you send a message, the message stays in the conversation and
-Agnes says it was not sent; once one of your other conversations finishes,
-or you stop it, **Ask again** sends it again.
+Each instance limits how many conversations you can have working at the same
+time. A conversation holds a slot only while it is doing something: a turn is
+running or queued in it, or it waits on an approval. One that is merely open
+holds none, whether it has finished, waits on your answer to a question, has
+never been asked anything, or was just opened in a tab. If you reach the
+limit, Agnes says how many of your conversations are working, that this
+is the most you can run, and, when it knows their titles, which ones; wait for
+one to finish or stop it, then send again. A message the limit refuses is put
+back in the box. If the limit is reached just as a message is saved, the message
+stays in the conversation and Agnes says it was not sent; once one of
+your other conversations finishes, or you stop it, **Ask again** sends it again.
 
 The limit is yours, not the conversation's: web chat, Slack, `agnes chat`,
 `agnes agent ask` and the agent API all count against the same number, so a
@@ -758,7 +760,7 @@ message; the bottom group sets something up:
 | Upload files | Data exports (CSV, Parquet, Excel), screenshots, PDFs, Word, PowerPoint, text and Markdown files. Pick several at once; each lands in the conversation the same way as dropping it on the message box. Rename a CSV saved as `.txt` to `.csv` first; save old `.xls` files as `.xlsx` or CSV. | 20 MB each |
 | From another conversation | Reuse a file you already uploaded in another conversation. | — |
 | Artifact | A published document you can read — a report, a dashboard, a write-up — for Agnes to read with your next message. Only where your instance has Artifacts turned on; see [Artifacts](artifacts.md). | 5 per message |
-| Spreadsheet to query | A CSV, Parquet or `.xlsx` file Agnes should query like a table. **Query it like a table** is ticked; untick it to just attach the file, and optionally name the table. Whole numbers in a CSV too large for a 64-bit integer keep their exact value. The upload confirmation names any Excel columns loaded as text because they contain mixed types. | 20 MB |
+| Spreadsheet to query | A CSV, Parquet or `.xlsx` file Agnes should query like a table. **Query it like a table** is ticked; untick it to just attach the file, and optionally name the table. Whole numbers in a CSV too large for a 64-bit integer keep their exact value. Excel columns with data but no heading get a generated name. The upload confirmation names any Excel columns loaded as text because they contain mixed types. | 20 MB |
 | Skill, agent or plugin | A packaged skill, agent or plugin (ZIP or `.skill`). It goes to Plugins, private to you unless you choose to share it. | 50 MB |
 | Connections | See which services Agnes can use for you, and connect more. In an agent's conversation it reads **Connect a service** and connects one to that agent. Only where connections are turned on. | — |
 

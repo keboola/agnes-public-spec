@@ -26,6 +26,7 @@ Agnes is one harness reached from many places. The same person, with the same ac
 ### Slack
 
 - Link a Slack account once through a short-lived link; afterwards direct messages are answered with the same access as on the web.
+- The app is a Slack agent: Slack lists it under Direct messages beside other AI assistants, shows that Agnes is working while it answers, and its Stop control ends the running answer.
 - Optional slash commands: ask a question, start a fresh conversation, show active sessions.
 - Mention the app in enabled channels to get an answer in the thread; a channel can be bound to an agent, and each person who mentions it gets their own conversation with it.
 - Answers arrive as cards that fill in while written: formatted text, labelled fields, searchable Slack data tables, chart images, a single-number answer with its sources, and follow-up buttons usable only by the asker.

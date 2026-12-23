@@ -243,7 +243,11 @@ Things to know when you use several instances:
   `agnes_server` and always reach your `default` instance. Each extra instance
   with `agnes global enable` has its own `agnes-<name>` tools, plus
   `agnes_server-<name>` where that instance offers them, and those always
-  reach that instance.
+  reach that instance. While `agnes_server` reaches the same instance as
+  `agnes`, `agnes` lists only the tools that need your computer: queries over
+  the data you pulled, snapshots, `pull`, uploading a file from your disk and
+  artifacts from local files. Catalog, schema and every other tool come from
+  `agnes_server`.
 - **Codex** gets plugins for every instance, but its Agnes setup in
   every folder (`agnes global enable --client codex`) works for the `default`
   instance only.

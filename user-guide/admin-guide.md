@@ -1520,6 +1520,18 @@ turns Socket Mode off; the signing secret only verifies requests Slack sends
 to the HTTP endpoints. How often the server rechecks the saved tokens is
 an instance setting (default 15 seconds).
 
+The manifest marks the Slack app as an agent. For people, the bot then sits
+with Direct messages, next to other AI assistants, instead of under Apps, and
+while it works on a direct message it shows a status such as "is thinking…";
+the Stop button in that conversation stops the running answer. A Slack app
+created from an older manifest keeps working as before. To update it, copy the
+manifest from the **Slack bot** card (HTTP or Socket Mode), paste it under
+**App Manifest** in the Slack app's settings at api.slack.com/apps, save, and
+reinstall the app. The new `assistant:write` scope makes Slack ask for the
+install again, which may need a workspace admin's approval. After the switch
+people may need to reload Slack to see the bot under Direct messages. Slack
+does not let an app switch back from the agent experience.
+
 If Slack has not yet confirmed the bot's identity, channel mentions ask the
 sender to resend in a few seconds instead of starting a chat. The server
 retries the identity lookup automatically; no restart is needed. Replacing
@@ -2500,7 +2512,11 @@ days. It says what it cannot see and never claims that nothing was lost.
 **Unrecognized clients** lists the tools whose telemetry Agnes has no
 mapping for yet, by an instance setting; their batches are kept raw for seven days
 within the an instance setting cap (512 MiB) instead of
-being thrown away. See
+being thrown away. A tool that follows the OpenTelemetry GenAI conventions
+(`gen_ai.*` attributes) also gets sessions right away, labelled
+**Unrecognized: `<service.name>`** and counted under **Sessions made**; once
+Agnes learns to read the tool, full sessions rebuilt from the held
+batches take over what they can read, with the review notes. See
 [Sending your Claude Code and Codex sessions](session-telemetry.md).
 
 With the `telemetry_identity_assign` switch on, each identity under
