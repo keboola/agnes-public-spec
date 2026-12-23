@@ -1199,6 +1199,52 @@ The steps for each kind of installation are in a server file,
 a server file and a server file of the
 source repository.
 
+### Copy a company without giving access (technical)
+
+Run `agnes admin setup export ./company --company-package training` into
+a new or empty folder. The name `training` is the new directory source
+on the target. Export includes the visible org chart, responsibilities,
+readable Markdown documents, processes, systems, metric owners, rules,
+policies and personal workflows. Documents and workflow inputs are copied
+as they are, so check the folder for passwords and other sensitive content.
+Check the omissions in `bundle.yaml`. A document with uploaded images is
+left out, with the definitions that cite it. Responsibilities nobody has
+confirmed yet cannot be read with a personal access token, so the export
+lists them there instead of copying them.
+
+Process definitions carry their questions, choices, the answers that select each exit and the order of
+questions for each situation. The package contains no answers from people. Import checks that each
+question is used by an exit and that the choices it names exist.
+
+Both instances need the ontology turned on, with People
+(`operational_ontology` and `people`). On the target, turn on Artifacts
+and workflows too (`artifacts` and `agent_workflows`) when the package has
+documents or workflows. The import checks this first. Then run
+`agnes admin setup import ./company --dry-run`.
+Review the planned objects and refusals, then repeat without `--dry-run`.
+The whole package is checked before anything is written. If the server
+still refuses something later, part of the package can stay imported and
+the report lists it.
+Someone in the package who already has an account or a directory entry on
+the target stops the import. That includes you, the person who runs it.
+The target also needs an unused directory source and no unit groups.
+Company import skips accounts, memberships, groups and every grant.
+Tables, data packages, semantic models and metrics that are already there
+are never changed. The import lists the ones that differ.
+Documents start private, workflows inactive and definitions
+unconfirmed. The target needs its own review and stewards.
+
+To include data, add `--kinds tables,packages,semantic_models,metrics`
+on export and `--snapshot ./rows` on import with an unpacked data folder.
+Give access to the imported data on the instance afterwards.
+If interrupted, repeat the command with the same profile and folder. The
+org chart, responsibilities, documents, definitions and workflows continue
+where they stopped. A table, data package, semantic model or metric that is
+already there is left alone. If a table is half-made, delete it on the target
+and run the import again. Complete a half-made data package on the target.
+A later run adds only what is missing and
+leaves alone what people reviewed, edited or shared in the meantime.
+
 ### Copy the whole setup to another instance (technical)
 
 `agnes admin setup export <folder>` writes this instance's setup into a folder
@@ -1536,6 +1582,10 @@ per request the instance serves (method, page or API route and result —
 never the address's query, the request's content or who sent it). Health
 checks and static files are left out, and **Share of requests traced**
 traces only a share of the requests. A change takes effect within a few seconds.
+To keep these traces apart from the others, enter a **Web request collector URL**
+in the advanced Observability settings: request traces then go only to that
+collector. Its auth headers are set from the command line with
+`agnes admin telemetry otlp-headers set --destination http`.
 
 If Artifacts are on, the **Object store credentials** card on the same page sets
 the access key pair of the Artifacts object store. It shows where the
@@ -2610,9 +2660,21 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   client. People who only use an outside assistant appear in the user table
   with no sessions, marked **Tool calls only**, and count as active users (see
   [Outside assistants on the Adoption page](#outside-assistants-on-the-adoption-page)).
+  **Users** lists everyone who was active in the window, most active first, a page
+  at a time. Its **No activity** view lists the people with an enabled account who
+  were not active in it, and when each one's last recorded session ended. The same
+  lists come from `agnes admin telemetry adoption-top-users`, with `--inactive` for
+  the second one.
+  **Suggested for everyone** lists every request to remember something for the
+  whole company, notes suggested for everyone included, whatever window is chosen, newest first: who asked, when, and
+  what happened to it. Refused requests are listed for as long as the audit log
+  keeps them (an instance setting, 365 days by default). Search it by person,
+  or filter it by what happened, for example to see only the refused ones. What was asked is not shown (see
+  [Outside assistants on the Adoption page](#outside-assistants-on-the-adoption-page)
+  for what each outcome means).
   Activity linked to a removed account appears under **Deleted user**.
   With the telemetry off notice switch on, a person who holds no telemetry
-  token is marked **Uploads only** in Users by activity and on their own
+  token is marked **Uploads only** in the user table and on their own
   Adoption page: their numbers count only sessions uploaded from their
   Agnes workspace, not Codex or other folders (see
   [Session telemetry](session-telemetry.md)).
@@ -2760,7 +2822,11 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   reason (for example a quote that is not the person's own words), the ones
   waiting for a retry or given up after repeated failures, and those captured
   before each one's outcome was recorded, which together add up to the number
-  found. It also lists the open memory proposals whose conversation evidence no stored
+  found. Select a kind under **Signals** to read the signals it counts, newest first, and
+  open the conversation behind each one. Signals are
+  counted but not listed while Agnes is still deciding who may see what was learned in the
+  conversation, or holds it back, and the panel says how many. The
+  tab also lists the open memory proposals whose conversation evidence no stored
   signal backs any more; review them before you set the memory approval policy
   to `auto` (`agnes admin memory pipeline`). Improvement has five tabs: conflicts are a view of Review
   (Filter → Action → Resolve conflict, which adds an Items involved column;
@@ -2808,6 +2874,10 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   metric, glossary entry or organisation memory item from the Brain applied,
   the share where the answer used it without a problem, the task succeeded and
   the person did not react negatively (**Used and accepted**), split by kind.
+  Select **Success rate**, **Technical**, **Behavioral** or **Definition had a
+  problem** to read exactly the conversations that number counts. A
+  conversation's details list each definition that applied, whether the answer
+  used it, and whether it was corrected, wrong or out of date, or incomplete.
   Only conversations analysed with this check count. A failed conversation in
   which the assistant rightly withheld what was asked (someone's private
   information, a credential, or something your rules forbid) is a **Correct
@@ -2959,13 +3029,13 @@ answers and its tokens do not arrive that way, so their sessions, prompts,
 tokens, cost and session tool calls on the Adoption page stay at 0, and their
 conversations do not reach
 Improvement. A person whose window holds tool calls and
-no sessions is marked **Tool calls only** in Users by activity, and their own
+no sessions is marked **Tool calls only** in Users, and their own
 Adoption page says so. `agnes admin telemetry mcp-clients` shows which
 assistants made the calls.
 
-A person's own Adoption page also lists, under **Suggested for everyone**,
-each time they asked an assistant (an outside one or the web chat) to remember
-something for the whole company, and what happened to it: it became a proposal
+A person's own Adoption page also lists, under **Suggested for everyone** and
+for the chosen window, each time they asked an assistant (an outside one or the web chat) to remember
+something for the whole company or suggested one of their notes for everyone, and what happened to it: it became a proposal
 or a source gap (admins open it from the row), it waits for the Brain, it
 changed nothing because the Brain already knew it or does not keep it as
 company knowledge, or the Brain refused it, with the reason. An outside
@@ -3022,8 +3092,9 @@ Taxonomy on Session analysis:
   your name.
 - In that detail, each failure type, memory signal and **Reached by a memory
   item** count opens the conversations behind it.
-- On **Conversations**, filter by Theme, Category or Topic, by memory signal or
-  by whether a memory item reached the conversation, and search the labels and
+- On **Conversations**, filter by Theme, Category or Topic, by memory signal, by
+  whether a memory item reached the conversation or by the problem a Brain
+  definition had (**Definition problem**), and search the labels and
   summaries. Every word you type must appear.
 
 ### Success since launch and snapshots

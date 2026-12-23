@@ -63,7 +63,7 @@ Sign in to this instance in the Agnes Android app and allow notifications when i
 
 ## Your phones
 
-A phone is registered by the Agnes iPhone or Android app when you sign in. Each phone is tied to the sign-in that registered it: if you revoke that sign-in's personal access token, or an admin does, the phone stops receiving push notifications at once. You can have a limited number of phones registered at the same time.
+A phone is registered by the Agnes iPhone or Android app when you sign in. Each phone is tied to the sign-in that registered it: if you revoke that sign-in's personal access token, or an admin does, the phone stops receiving push notifications at once. An app version that signs in the way a browser does has no such token: its notifications stop when you sign out in the app or everywhere. You can have a limited number of phones registered at the same time.
 
 List the phones that receive push notifications, or remove one:
 

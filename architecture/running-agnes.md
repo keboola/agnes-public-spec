@@ -47,6 +47,8 @@ Everything below applies to both ways. Who usually owns it is in the last column
 
 **Time.** Once everything above is ready, bringing up a single-server instance is a matter of hours, not weeks. In a large organization, plan for the hostname, certificate, firewall change, sign-in registration and security review; those usually set the calendar.
 
+With the operational ontology enabled, people can find processes by describing their situation and see where work starts or pauses in another process they can read. Agents can ask people the questions defined by a process to determine which steps apply. An administrator can move a visible org chart, readable Markdown documents, proposed definitions and inactive workflows between instances without creating accounts or granting access.
+
 ## Option A: one server
 
 ### What runs on it

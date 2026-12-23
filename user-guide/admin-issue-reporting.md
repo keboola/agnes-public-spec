@@ -49,7 +49,11 @@ to the coordinators.
 
 A report sent to the support team names the team triage picked and, when one
 of your people reassigned it there, who and when. It never carries the reason
-or an email address.
+or an email address of the person who reassigned it.
+
+The support team's tracker gets the email of whoever filed the report, and of
+whoever wrote each reply, so it can show the reply as that person's. Issue
+Connectors don't get a reply author's email this way.
 
 ## Where you and your teams work
 

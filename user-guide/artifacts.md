@@ -22,8 +22,8 @@ Agnes. Each one has:
   limited to them, open to everyone signed in, or public.
 - **Comments.** Readers can comment on a passage or on the whole document.
   A comment on a live number is attached to the text beside it, such as the row's name.
-  When the numbers come from live data, the comment does not keep the number itself, because
-  other readers may not be allowed to see it.
+  In a document with live data, a number you select is put at the start of your
+  comment. Everyone who can read the comment sees it, so delete it if they should not.
 - **Optional live data.** An artifact can carry queries that refresh, so a
   dashboard shows current numbers rather than a pasted snapshot.
 
@@ -624,6 +624,12 @@ Markdown export. A numbered page link keeps that page version; it does not
 select a version of the artifact's homepage. The Markdown export from the reader
 turns links to other pages into their reader links; the page source and the raw
 view stay exactly as written.
+
+A link to another artifact on the same Agnes can leave out the address: write
+`/p/` and the artifact's id, the last part of its reader link. Such a link keeps working when
+your organization moves Agnes to another address. A link to an artifact on another
+Agnes needs its full address. The Markdown export fills the address in, so the links
+work in the downloaded file; a downloaded HTML file keeps them as written.
 
 Choose Markdown for a text page or HTML for a designed page, including inline
 styles, scripts, SVG and images. Supply the HTML together with its Markdown
@@ -1717,6 +1723,13 @@ archive, not a local account, so Agnes does not link them to anyone here.
 The person named first (the local author or recorder) is whoever imported the
 artifact. While an import is running, or after it failed, the artifact is not
 visible anywhere, not even to its owner.
+
+A link written without an address (`/p/` and the artifact's id) keeps working after the
+import when a signed-in person opens it in Agnes. It leads to the copy here when the same
+person imported the linked artifact too, in any order, and the reader may open that copy.
+A link to a page or a version leads to the same page or version of that copy.
+Otherwise Agnes says that there is no copy here and offers the original address. The
+document itself is not changed.
 
 ## Connecting Confluence for a knowledge import
 

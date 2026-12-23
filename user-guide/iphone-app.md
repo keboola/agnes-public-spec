@@ -59,6 +59,9 @@ Agnes from there. New builds arrive through TestFlight the same way.
 
 ## Signing in
 
+The quickest way is to press **Scan the code on your computer** and scan the code from
+[Link a phone](link-a-phone.md): you type no address and no password. Or type the address:
+
 1. Open the app and type the address of this server, for example
    `https://your-agnes.example.com`. The address must start with `https`; the app adds it
    when you leave it out.
@@ -72,11 +75,19 @@ days, and keeps it in the iPhone's keychain, on this device only. When it
 expires, or when the server no longer accepts it, the app returns to the
 sign-in screen and asks you to sign in again.
 
+An app version that signs in the way a browser does, on a server that offers it,
+creates no token. It stays signed in for 30 days from its last use, and
+**Sign out** in the app ends that sign-in.
+
 The app has the same access as you have in the browser. If it shows you less, for
 example an artifact's table without rows you see in the browser, your sign-in on
 the iPhone may be an older one: open **Account** (the person button) and press
 **Sign in again**. You stay signed in and nothing saved on the iPhone is lost.
 Where admins start with admin mode paused, the app keeps the narrower data access.
+
+When this server offers the sign-in a browser gets and the app still has an older one, **Home**
+offers once to sign in again, and **Account** says so under **Sign in again**. You do not have to:
+press **Not now** and everything keeps working as before.
 
 ## Several servers
 
@@ -85,9 +96,9 @@ example your company's server and a test server. Open **Account** (the person
 button): under **Servers** it lists every server you are signed in to, with the number of new
 items waiting on you there. The one on screen has a check mark. Choose another one to switch to it;
 the app then shows that server only, from its **Home**. **Add
-server** asks for the address of another server and signs you in the same
-way as the first time; signing in again to a server you already use
-replaces that sign-in.
+server** signs you in to another server the same
+way as the first time, by a code or by its address. Signing in again to a server you already use
+keeps what is saved on the phone when it is the same account; for another account the app asks first.
 
 Notifications arrive from every server you are signed in to. Each one shows
 under its title the address of the server it came from, after what it is about;
@@ -391,7 +402,7 @@ at once and wait above the message box; send them with a message or on their own
   files, where the agent can read it.
 - **They stay where you added them.** Leave the conversation and come back: your unsent files are still there,
   until you close the app, change the server or sign out. Files do not move to another conversation.
-- **Camera.** Agnes asks for the camera the first time you take a photo. Your photo library needs no permission.
+- **Camera.** Agnes asks for the camera the first time you take a photo or scan a code to sign in. Your photo library needs no permission.
 
 You cannot send videos, add files in the **Ask** box or in comments, or share to Agnes from another app.
 
@@ -481,6 +492,16 @@ Answers look the way they do on the web:
   and Excel. Pictures and diagrams are drawn on the iPhone, without loading
   anything from the internet. A diagram the app cannot draw shows its code
   instead.
+- **Interactive views.** When the agent answers with a view, the app draws it:
+  key numbers, charts, tables, lists, checklists, timelines, steps, progress,
+  comparisons and day plans. Tap a column to sort a table, type to search it,
+  swipe it sideways when it is wide, and use the filters above it. **Expand**
+  opens a table or a chart larger; the **More** menu copies its rows or shares
+  them as a CSV file. Tap **Choose** on an option, or a button under the view,
+  to send that as your next message; the button shows it was sent. The button
+  at the end of a table row asks about that row. What you ticked or picked
+  goes with your next message; you see it above the message box and can remove
+  it there. Ticks and filters stay on this iPhone and are gone when you sign out.
 - **Images.** An image stored on this instance shows in the answer. An image
   from another site is shown as a link with its description; tap it to open
   it in Safari.
@@ -513,10 +534,9 @@ Your own messages show what came with them as small labels - attached
 artifacts, uploaded files, a quoted passage, the item you asked about - with
 only your words in the bubble.
 
-Some parts of an answer still appear only on the web: generated views, answer
-summary cards, tables and key numbers inside the steps, and the cards for
-schedules, settings changes, secrets, connections, workflows, created agents
-and hand-offs.
+Some parts of an answer still appear only on the web: answer summary cards,
+tables and key numbers inside the steps, and the cards for schedules, settings
+changes, secrets, connections, workflows, created agents and hand-offs.
 
 ### When an agent's run failed
 
@@ -952,6 +972,9 @@ Settings › API & CLI page or remove the phone as described in
 If the server could not confirm the revocation, the app tells you and keeps
 trying; to revoke it at once, do it yourself on Settings › API & CLI, under **Personal
 access tokens**.
+
+A version of the app that signs in the way a browser does has no token there. To end its sign-in from a
+computer, sign out in a browser, which signs you out everywhere.
 
 ## If something does not work
 

@@ -18,7 +18,11 @@ Skills, plugins and connections are in Plugins (see [Skills and plugins](skills-
 
 Tabs you have nothing in are hidden. **Semantic layer**, beside the tabs, opens the organization's metrics and glossary. Use the search box to find something by name or description, and the **Filter** menu to narrow the list. While you search, each tab shows how many matches it has; when the tab you are on has none, the page links to the tabs that do, to Definitions and to Plugins. Click a row to open its details beside the list: what it is, who owns it, who it is shared with, which of your agents use it, and its actions.
 
-When People and Ontology are enabled, `agnes search` and your agent’s `knowledge_search` can show an Ontology result first for questions up to 300 characters. Each statement links to its source and says whether it was learned or confirmed. A document match is a lead. Open it to check the relevant passage. With multilingual search configured, a question can find a document in another language. A learned match cannot establish who owns a task or approves a request.
+When People and Ontology are enabled, `agnes search` and your agent’s `knowledge_search` can show an Ontology result first for questions up to 300 characters. Each statement links to its source and says whether it was learned or confirmed. Check whether a match states the answer. Only a confirmed evaluation with exact facts can identify approvers.
+
+Ontology adds a result without taking any of the usual result slots for documents, memory, tables or metrics. It comes first for operational questions and otherwise follows exact matches and company decisions. Applicable company decisions remain binding. If Ontology has no evidence, search omits the empty result. If Ontology times out or fails, search keeps the usual results and reports the problem.
+
+A document match is a lead. Open it to check the relevant passage. With multilingual search configured, a question can find a document in another language.
 
 With both features enabled, a rule’s review link opens the entry in Ontology. After a team interview, the review link opens the proposed responsibilities for you to check before publishing. Opening either link leaves the records unchanged.
 

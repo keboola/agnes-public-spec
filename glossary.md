@@ -384,7 +384,7 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 **Interrupted Answer**: A chat answer that stopped because the server running it restarted, kept with the part already written and marked as interrupted. It is not resent automatically; the person asks again.
 
-**iPhone app**: The native Agnes app for iPhone for chatting with your agents. It signs in through the same browser approval as the agnes command-line tool.
+**iPhone app**: The native Agnes app for iPhone for chatting with your agents. The person signs in by scanning a code shown on their computer, or by typing the address of their Agnes server and approving the sign-in in a browser; the app can stay signed in to several servers.
 
 **Issue Connector**: A program an admin registers to carry issue reports between Agnes and a chat or ticketing tool, such as a help channel.
 
