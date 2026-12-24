@@ -256,7 +256,8 @@ selections as separate ZIPs.
 - **The description says *when* to use it.** The agent decides whether to
   load a skill by reading its description. "Use when preparing the monthly
   board pack from finance data" works; "Finance helpers" does not. Aim for
-  one or two sentences.
+  one or two sentences. In a chat, a description over 1,024 characters is cut
+  at the last whole word that fits, so put the situation first.
 - **Say what it does for people.** A skill has two optional fields beside
   its description: **What it does**, one sentence about the outcome (up to
   120 characters), and **Try asking**, one example question someone could ask

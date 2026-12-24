@@ -990,10 +990,13 @@ questions there too:
    Agnes and click **Link my Slack**. The link expires after 10
    minutes; message the app again for a new one.
 2. **Ask in a direct message.** After that, just message the app. Your
-   access in Slack is the same as on the web.
+   access in Slack is the same as on the web. Each new message you send at
+   the top level of the direct message gets its answer in its own thread;
+   the direct message is one conversation with Agnes.
 3. **Slash commands.** Where your admin enabled them, `/agnes <question>`
-   asks a question, `/agnes-new` starts a fresh conversation, and
-   `/agnes-status` shows your active sessions with a link to the web chat.
+   asks a question and the answer arrives as a message only you can see,
+   `/agnes-new` starts a fresh conversation, and `/agnes-status` shows your
+   active sessions with a link to the web chat.
 4. **In channels.** In channels your admin has enabled, mention the app in
    a message to get an answer in the thread. Everyone in the channel can read
    the answer, so a channel answer uses only data that you can read and that
@@ -1003,6 +1006,10 @@ questions there too:
    message instead. When a channel is connected to an agent, the agent
    answers with the data it is allowed to use, under the same rule; each
    person who mentions it in a thread gets their own conversation with it.
+   In a channel that is not connected to an agent, a thread belongs to the
+   person who started it: when someone else mentions the app in that thread,
+   it does not answer and tells them, in a note only they can see, whose
+   thread it is. Start your own thread to ask.
 
 ### Answers as cards in Slack
 

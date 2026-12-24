@@ -168,9 +168,9 @@ Agnes), or press **Ctrl+K** (**Cmd+K** on a Mac) on any page, admin pages
 too, to open quick search. Before you type, it offers a few questions to ask
 Agnes about the page you are on, your five most recent conversations and
 **Go to**, the main pages you can open. As you type, it finds pages (including
-the Library's sections), the agents you can use by name or role and your
+the Library's sections), the agents you can use by name or role, your
 conversations with them by the agent (and by their last message where the
-agents list shows it). From two characters it also finds **Artifacts**,
+agents list shows it) and your team channels by name, under **Channels**. From two characters it also finds **Artifacts**,
 **Library** items, and tables, metrics, terms and documents under **Data and
 knowledge**, and
 words from your earlier conversations: your conversations and topics with your

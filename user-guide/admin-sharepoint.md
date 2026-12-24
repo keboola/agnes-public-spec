@@ -720,12 +720,14 @@ few minutes later, lists the scope's folder once and ingests its files. The othe
 **Membership Snapshot** of every person who has signed in with their
 Microsoft account through the SSO sign-in: their Entra groups, the Microsoft
 365 groups they own and whether their account is enabled. It also keeps the
-members of each SharePoint site group. In the `document` read model a new
+members of each SharePoint site group that a stored permission refers to. In the `document` read model a new
 person gets a snapshot seconds after their first sign-in, and a sign-in with
 a snapshot older than an instance setting
 renews it; otherwise a new person gets one within about 15 minutes. Each person's snapshot is renewed
 once it is older than an instance setting,
-and site group members are read again every 15 minutes. A person whose
+and the members of those site groups are read again every 15 minutes. When a site
+no longer has such a group, its former members lose the access it gave them at
+that refresh. A person whose
 Microsoft account was deleted gets an empty snapshot at the next renewal and
 reads nothing. In the `document` read model, a
 library with change notifications also refreshes the site groups of its site
@@ -876,7 +878,7 @@ snapshot by hand. For one person, run `agnes admin sharepoint access
 membership-refresh --user <user-id>`; for everyone the connection reads,
 *Refresh memberships now* in the connection's *Document permissions* panel or
 `agnes admin sharepoint access membership-refresh <connection-id>`, which also
-re-reads all site groups. People refreshed by hand go before everyone whose
+re-reads every site group that a stored permission refers to. People refreshed by hand go before everyone whose
 snapshot is only due on schedule, and the refresh does not wait for a running
 permission walk: in the `document` read model a tenth of
 an instance setting is kept for membership refreshes,

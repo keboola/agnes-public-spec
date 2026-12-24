@@ -1058,7 +1058,8 @@ also needs a full-surface token. Creating or deleting an agent, replacing its
 scope grants with `agnes agent scope set`, approving or archiving memories, and
 issuing tokens need an interactive sign-in: the server refuses those for a
 personal access token. If one of these answers with a 403, that is why; make the change at
-Agents where you can, or ask your admin.
+Agents where you can (for an agent token, ask the agent in its chat),
+or ask your admin.
 
 **Scheduled structured output.** A schedule can be given a JSON Schema to check and store
 each run's answer against (`response_format`, set through the API — there is no UI or CLI
@@ -1071,8 +1072,10 @@ is checked and stored. See API documentation for the schema contract.
 **Calling an agent as an API.** An automation (a cron job, a workflow tool,
 another system) can call an agent with
 `POST https://your-agnes.example.com/api/v1/agents/<slug>/responses` and a Bearer token.
-`agnes agent token <slug> --name <label>` issues an agent token that can act
-only as that agent. The label is plain text of at most 200 characters: line
+To create the token, open Agents, pick the agent and ask it in its
+chat for an agent token: the chat shows a card where you select **Open secure
+form**, name the token and select **Create token**. That token can act only as
+that agent. The name is plain text of at most 200 characters: line
 breaks, tabs and invisible formatting characters are refused. Tokens can be issued only for an agent whose scope is
 fully selected — never for the default agent or one that mirrors your whole
 stack — and the token is shown once. The full reference is at
@@ -1184,7 +1187,8 @@ it in your browser within the validity period, or ask Claude for a fresh one.
 Whoever holds a link can open that file until it expires, so do not paste it
 where others should not read it. A link stops working when the person who made
 it is deactivated, loses access to chat, or has their sessions ended: when they
-choose **Sign out**, change or reset their password, or an admin revokes their
+sign out of the browser the link was made in, choose
+**Sign out everywhere**, change or reset their password, or an admin revokes their
 sessions (the REST API). Ending sessions
 ends links only on an instance that keeps its application state in Postgres.
 A link made with a personal access token also stops working once that token is

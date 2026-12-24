@@ -141,6 +141,8 @@ After Agnes moves to a new computer image, a sleeping computer that still runs t
 
 A conversation that was running when Agnes itself restarted does not keep the computer busy or hold its memory: Agnes ends what it left running on its own, usually within ten to twenty minutes, and the conversation starts again when you send it the next message. On most installations a reset, hibernate or remove ends it at once; where it does not, try again a few minutes later.
 
+When a computer is short of memory for one more agent, Agnes first ends agents there that have finished answering and whose conversation nobody has open. Their files are saved, and the conversation continues with your next message. An agent that is working, or whose conversation is open, is never ended for this.
+
 **Remove** deletes the computer and its files. Nothing brings them back, so the page asks you to confirm. When an agent is working on the computer, the dialog stays open and says so; wait for its turn to finish or stop it, then try again. Deleting an agent ends everything it was running on any computer, including your own, and frees its screen. An agent's computer of its own is removed with it; the delete dialog says so. If you remove your default computer, a new empty **My computer** is created the next time you open Computers.
 
 An admin can set the instance to delete computers that stay asleep for a number of days. Only the machine is deleted then; your files are kept and **Start** builds it again.

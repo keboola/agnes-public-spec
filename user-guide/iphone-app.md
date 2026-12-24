@@ -974,7 +974,8 @@ trying; to revoke it at once, do it yourself on Settings › API & CLI, under **
 access tokens**.
 
 A version of the app that signs in the way a browser does has no token there. To end its sign-in from a
-computer, sign out in a browser, which signs you out everywhere.
+computer, press **Sign out** next to it under **Signed-in devices** in
+Settings › Profile.
 
 ## If something does not work
 

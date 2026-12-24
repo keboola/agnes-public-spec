@@ -166,12 +166,16 @@ Google account, connect yours once. See
   tool signed in through Agnes and revokes its sign-in as it disconnects,
   every credential Agnes gave that tool for your account stops working at
   once. To stop a token-based connection completely, also revoke its token.
-- **Signing out signs out your connectors.** When you sign out of Agnes,
-  change or reset your password, or an admin ends your sessions, every tool
-  that signed in through Agnes stops working and asks you to sign in
-  again; a personal access token keeps working until you revoke it. Ending
-  sessions works only on an instance that keeps its application state in
-  Postgres.
+- **Ending all your sign-ins signs out your connectors.** Every tool that signed
+  in through Agnes stops working and asks you to sign in again when:
+  - you choose **Sign out everywhere** in Settings, Profile;
+  - you sign out in a browser that is not listed there; the page tells you before
+    you confirm;
+  - you change or reset your password;
+  - an admin ends your sessions.
+
+  A personal access token keeps working until you revoke it. All this works only
+  on an instance that keeps its application state in Postgres.
 
 ## Troubleshooting
 

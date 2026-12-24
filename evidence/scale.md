@@ -1,24 +1,24 @@
 # Scale and maturity in numbers
 
-Measured on 2026-12-23 from the product's source tree and version history by an automated script.
+Measured on 2026-12-24 from the product's source tree and version history by an automated script.
 The numbers describe size and pace only; they do not reveal how the product is built.
 
 | Metric | Value |
 |---|---|
-| REST API operations | 3,157 |
-| MCP tools | 761 |
-| CLI commands | 1,565 |
+| REST API operations | 3,607 |
+| MCP tools | 770 |
+| CLI commands | 1,574 |
 | Data and document connectors | 12 |
 | Web application pages | 279 |
 | User documentation pages | 132 |
-| Automated test files | 5,533 |
+| Automated test files | 5,556 |
 | Formal models | 22 |
 | Months in development | 9 |
-| Commits on the main line | 58,569 |
-| Merged pull requests, last 30 days | 2,329 |
+| Commits on the main line | 59,140 |
+| Merged pull requests, last 30 days | 2,321 |
 | Active contributors, last 90 days | 32 |
 | Versioned releases, last 90 days | 60 |
-| Main-line builds, last 30 days | 1,305 |
+| Main-line builds, last 30 days | 1,291 |
 
 ## What each number means
 
@@ -28,7 +28,7 @@ The numbers describe size and pace only; they do not reveal how the product is b
 - **Data and document connectors.** Built-in source connectors for warehouses, lakehouses, issue trackers, document systems and MCP servers. Each one feeds the same governed catalog, so access rules and audit apply to all of them alike.
 - **Web application pages.** Distinct pages of the web application, each built from a shared set of page archetypes so pages of one kind look and behave alike.
 - **User documentation pages.** End-user and admin guide pages shipped inside every instance and kept in step with the product in the same change that alters behaviour.
-- **Automated test files.** Test files across the server (4,262), the web application (1,193) and the native clients (78). Server and web application tests run automatically on proposed changes before they merge; native-client tests run automatically when native-client code changes.
+- **Automated test files.** Test files across the server (4,281), the web application (1,197) and the native clients (78). Server and web application tests run automatically on proposed changes before they merge; native-client tests run automatically when native-client code changes.
 - **Formal models.** Formal specifications of concurrency- and safety-critical protocols (agent runs, sharing, approvals, payments), model-checked in addition to tests.
 - **Months in development.** Time since the first commit (2026-03). The product has been built continuously, not assembled for a launch.
 - **Commits on the main line.** Total commits reachable from the main line. Indicates the volume of reviewed change behind the current product.

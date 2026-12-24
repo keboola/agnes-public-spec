@@ -644,9 +644,9 @@ With it on:
   including themselves, but not those of a person who is still active or of a
   protected account. Things owned by a service account or the platform stay manageable
   by every admin.
-- **Artifacts are this way for every admin**, with super admin mode on or off:
-  the admin role does not open another person's artifact, share it or take it
-  over while its owner is active. Sharing done before stays as it is. Viewing a
+- **Private Artifacts** can be opened by a super admin when super admin mode is on.
+  Otherwise the admin role alone cannot open another person's private Artifact, share it
+  or take it over while its owner is active. Existing shares stay in place. Viewing a
   page as another person still shows what that person sees.
 - **Transcript access** lets someone read other people's conversations and
   what is derived from them: Analyst sessions, session

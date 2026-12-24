@@ -1510,11 +1510,35 @@ long. Change the window in **Retention** → **Keep finished background jobs
 for**; 0 keeps them forever. Queued and running jobs and agent runs are never
 deleted.
 
+To set up the Slack bot:
+
+1. Copy a manifest from the **Slack bot** card in
+   Instance settings (it has this server's address
+   and name filled in). At api.slack.com/apps choose **Create New App** →
+   **From a manifest**, paste it and install the app to your workspace.
+2. Copy the bot token (`xoxb-…`) from **OAuth & Permissions** → **Bot User
+   OAuth Token** and the signing secret from **Basic Information** → **App
+   Credentials**, and paste both on the **Slack bot** card. Socket Mode also
+   needs an app-level token (`xapp-…`, scope `connections:write`) from
+   **Basic Information** → **App-Level Tokens**.
+3. In each channel where people should mention the bot, run
+   `/invite @<bot name>`.
+4. Grant the resource type **Slack channels**, with the channel's ID
+   (`C…`, shown at the bottom of the channel's details in Slack), to the
+   **Everyone** group. The bot answers mentions only in channels granted to
+   Everyone.
+5. Choose how Slack reaches the server: **How Slack reaches this server**
+   under Integrations → Slack (an instance setting). `http` (the default)
+   needs a public address; `socket` uses Socket Mode for a server without
+   one. The **Slack bot** card shows the current value. A change applies
+   within one token check, without a restart; a `SLACK_TRANSPORT`
+   environment variable overrides it and locks it.
+
 The Slack bot's secrets (`SLACK_BOT_TOKEN`, `SLACK_SIGNING_SECRET` and, for
 Socket Mode, `SLACK_APP_TOKEN`) are saved on the **Slack bot** card in
 Instance settings and kept only in the secrets vault;
 those three environment variables are not read (`SLACK_TRANSPORT` still is).
-A saved, replaced or removed secret applies without a restart. With Socket
+A saved, replaced or removed secret, and a changed transport, apply without a restart. With Socket
 Mode, a new app or bot token reconnects within seconds and removing either
 turns Socket Mode off; the signing secret only verifies requests Slack sends
 to the HTTP endpoints. How often the server rechecks the saved tokens is
@@ -1527,8 +1551,10 @@ the Stop button in that conversation stops the running answer. A Slack app
 created from an older manifest keeps working as before. To update it, copy the
 manifest from the **Slack bot** card (HTTP or Socket Mode), paste it under
 **App Manifest** in the Slack app's settings at api.slack.com/apps, save, and
-reinstall the app. The new `assistant:write` scope makes Slack ask for the
-install again, which may need a workspace admin's approval. After the switch
+reinstall the app. The new `assistant:write` and `users:read` scopes make
+Slack ask for the install again, which may need a workspace admin's approval;
+`users:read` lets the link page show which Slack account a person is linking.
+Any later manifest that adds a scope needs the same update and reinstall. After the switch
 people may need to reload Slack to see the bot under Direct messages. Slack
 does not let an app switch back from the agent experience.
 
