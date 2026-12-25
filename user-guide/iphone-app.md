@@ -59,9 +59,6 @@ Agnes from there. New builds arrive through TestFlight the same way.
 
 ## Signing in
 
-The quickest way is to press **Scan the code on your computer** and scan the code from
-[Link a phone](link-a-phone.md): you type no address and no password. Or type the address:
-
 1. Open the app and type the address of this server, for example
    `https://your-agnes.example.com`. The address must start with `https`; the app adds it
    when you leave it out.
@@ -524,6 +521,15 @@ Answers look the way they do on the web:
   version, a card shows its title and version; tap it to read the artifact
   in the app. The artifacts the conversation worked with are also listed
   above the message box.
+- **App cards.** When the agent reads a record from an app you manage and the
+  app offers a card for it, the app's own live card shows under the answer, as
+  on the web and in the Android app. Work with it in place, or expand it to the
+  whole screen. Only the latest answer keeps the card; an older one shows a line
+  with a link to the app. If the app is asleep, Agnes starts it first. When
+  the card suggests a question, you see it and choose **Send question** or
+  **Cancel**. Links in the card open in your browser after you confirm. If you
+  see *Sign in again to see app cards here*, sign in once more in **Account**. The agent cannot operate
+  an open card on the phone, and saved copies do not include cards.
 - **Report.** Under an answer, tap **Report** when it is wrong, offensive or
   harmful. Choose what is wrong if one of the reasons fits, **It is harmful or offensive** among them, add a note if you
   like and tap **Send**. The admins of this server see your report; the same

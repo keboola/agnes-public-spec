@@ -790,7 +790,8 @@ personal access token, a workspace set up with `agnes init --as-admin`, or the
 CLI for an hour after `agnes auth elevate` to manage its grants. From a chat,
 an MCP connector or a default `agnes init` workspace, the lists of
 collections, files, facts, ingest runs and agent reach show only what the
-credential can open.
+credential can open, and setting or removing a fact correction on something the
+credential cannot open answers `404 subject_not_found`.
 
 With super admin mode on, a Content admin needs access through ownership or
 a share. A signed-in super admin can manage grants for another person's

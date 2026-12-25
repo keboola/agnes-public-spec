@@ -63,7 +63,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Using Agnes from Codex](using-agnes-from-codex.md): Set up Agnes for the Codex command-line tool, trust its hooks once, and run agnes commands and upload sessions from a Codex workspace.
 - [Connect Grok Bot with your company sign-in](grok-bot-company-sign-in.md): Add Agnes to Grok Bot through your company's sign-in page, so the Bot works as you with the tools your admin allows and no token to paste.
 - [The Agnes app for iPhone](iphone-app.md): Talk to your agents from your iPhone, see what needs you, get notified, read artifacts and open apps - sign in to this server, open a conversation or a topic, answer approvals and stop an answer.
-- [Link a phone](link-a-phone.md): Sign in to the app on your iPhone or Android phone by scanning a code on your computer, or by typing the address of this server.
+- [Sign in to the phone app](phone-sign-in.md): Sign in to the app on your iPhone or Android phone, see the devices you are signed in on and sign one out.
 - [Sending your Claude Code and Codex sessions](session-telemetry.md): What `agnes telemetry enable` sets up, what is sent to Agnes, who can read it, and how to stop.
 - [Push notifications on your phone](push-notifications.md): Get a push notification on your iPhone or Android phone when an answer is ready, an approval or question is waiting for you or an alert arrives, and manage the phones that receive them.
 

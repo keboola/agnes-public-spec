@@ -534,7 +534,8 @@ Agents; an old link to one opens it on the chat page.
 
 ## See a record in chat and change the app's default
 
-If you own a published hosted app, ask for a particular record in web chat.
+If you own a published hosted app, ask for a particular record in web chat or
+in the iPhone or Android app.
 When the assistant reads that record through the linked action, the app can
 show its own interactive card below a short introduction. Ask for the card
 by topic, for example “Show me the delayed shipment card from our delivery
@@ -546,6 +547,8 @@ as showing more detail; an older answer keeps a line that links to the app.
 The card sits in a framed area that follows the light or dark theme and shows
 a loading placeholder until the app responds. If the card suggests a question, review it and choose **Send question**
 or **Cancel**. The surrounding answer stays available if the card cannot load.
+On a phone you can expand the card to the whole screen; commands from an
+assistant to an open card work only on the web.
 
 **Settings → Apps** shows one headed group for each published app you own that
 offers shared settings, and one collapsed row for the apps that don't, with a

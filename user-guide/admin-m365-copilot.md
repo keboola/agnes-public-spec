@@ -44,7 +44,12 @@ conversation among their own sessions and can mark it private.
   cost.
 - The Agnes tools Copilot called to answer each prompt, inside that
   prompt's turn: each call's name, whether it failed, and how long it took.
-  Agnes keeps no call arguments, so the session shows none. Microsoft
+  Agnes keeps no call arguments, so the session shows none. For a
+  successful lookup of a metric or a business term it keeps the ID of the
+  definition it returned, in the audit log and in the session, so
+  Session analysis counts the definition as used or
+  not. It keeps neither what was typed nor the definition's text. Lookups made
+  before this version have no ID and do not count. Microsoft
   sometimes stamps a prompt only when the answer is ready, so a turn starts at
   its first tool call when that is earlier. Active time (Time spent on
   Adoption) runs from there to the answer, plus the gaps between turns of up
