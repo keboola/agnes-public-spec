@@ -97,6 +97,18 @@ with no value returns it to the default) and the
 the `connection_id` argument of the `admin_register_table`
 MCP tool register a table from a named connection; leave it out for the default.
 
+On BigQuery a table's connection decides only how access is enforced. The
+table is still read from the default connection's project and billed to its
+billing project. So a BigQuery table on a connection of another project
+is refused unless it carries its full path: `--bq-fqn project.dataset.table`
+on `register-table` and `update-table`, or `bq_fqn` in the MCP tools. A table
+copied on a schedule follows the full path too when you give no SQL for it;
+SQL you write yourself is run as written, so name the table by its full path
+there. Changing the path of a copied table later is refused on its own,
+because the copy would keep reading the old table. Pass `--query=` with the
+new path, and no `--query-mode`, to have the SQL written again; or pass
+`--query-mode materialized --query` with your own SQL to keep it.
+
 A failed rebuild of a remote table is shown as an error on Tables and included in the sync run errors and operator alert. This applies to both storage modes. A later successful rebuild clears the table error.
 
 ## 2. Register the tables you want
