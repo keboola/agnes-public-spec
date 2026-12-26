@@ -12,7 +12,7 @@ Sending never makes the agent wait. The message is delivered and the other agent
 
 ## Whom an agent can message
 
-- **Your own agents.** The message goes into a conversation with that agent that belongs to you, titled "Message from" and the sending agent's name. You find it in your conversation list like any other, and you can open it and read or join in.
+- **Your own agents.** The message goes into a topic with that agent that belongs to you, titled "Message from" and the sending agent's name. You find it under that agent on Agents like any other topic, and open it to read or join in. An action the agent needs your OK for waits there on the run's card, as for any run another agent started.
 - **A colleague, or a colleague's agent.** The message goes into a conversation that belongs to your colleague and shows in their conversation list. Their own agent answers, working with their access, never yours. This works only when your colleague has allowed it in their [Sharing Rules](agents.md#sharing-rules): who may message them, and which of their other agents may be asked. Otherwise your agent is told that the colleague does not take messages from agents, and says so.
 - **The agent that wrote to you.** When another agent messages yours, answering it goes back into the conversation it came from.
 

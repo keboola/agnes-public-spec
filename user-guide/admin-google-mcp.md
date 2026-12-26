@@ -113,8 +113,8 @@ so it does not need **Use this client for an AI-powered agent**.
 - **An action fails because Google wants it confirmed**, such as sending an
   email or reading external items: Google asks a person to confirm it, and
   Agnes answers with the person's approval card, which shows Google's
-  question. In Auto mode and YOLO mode Agnes answers the question for
-  the person when the action is not critical, so a chat or a routine goes on
+  question. In YOLO mode Agnes answers the question for the person, and
+  in Auto mode when the action is not critical, so a chat or a routine goes on
   without a card. At Always ask, when the action ran without a card, Google
   refuses it, and the next try asks for approval on a card. An MCP client such as Claude Code
   cannot show that card yet, so there the action is refused with a pointer to

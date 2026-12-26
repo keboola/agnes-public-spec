@@ -51,7 +51,8 @@ Agentic workflows (in preview) turn a repeating business process into a declarat
 
 - Every step that writes outside Agnes declares its approval: none, a named approving agent, or a person (with "agent, or a person when the agent is unsure" also possible).
 - Once a workflow reads content that anyone outside can write (web pages, Slack, Linear, email replies, connection tools, call transcripts, webhook or Jira input), every write requires a person's approval, or the owner's confirmation at activation that a fixed destination may receive writes without approval; validation enforces it, and each write checks the confirmation before it is sent.
-- A person approves the exact content shown, in a signed-in web session; if the content changes, the approval no longer applies. Unanswered approvals and questions expire and never approve.
+- A person approves the exact content shown, in a signed-in web session or with a button in their own Slack direct message; if the content changes, the approval no longer applies and a stale click is refused. An agent, a token or the command line can never approve. Unanswered approvals and questions expire and never approve.
+- Before deciding, the approver sees the action in plain words with labelled facts, a short view written by their own Agnes with read-only tools (labelled as its view, never an answer), and can discuss the approval with Agnes beside the page or in the Slack thread.
 - Waiting items appear in the person's Inbox and on the run; tokens, agents and the CLI can list them but not answer for a person.
 - If an approving agent cannot answer (an error, a pause, its cost limit), nothing is sent and the owner or a deputy chooses to try again or hand it to a person.
 

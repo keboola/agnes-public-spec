@@ -2428,12 +2428,14 @@ republished while the page was open, preparing is refused and you open the
 action again on the current version. Nothing is recomputed between the preview
 and the chat.
 
-**Open in chat** starts an ordinary conversation with the pinned agent and
-puts the task in the message box, under a line saying it is a task proposed by
-the report author. Nothing is sent: you can read and edit it, and it goes only
-when you press Send. After that it behaves like any other chat, with your own
-permissions and the usual approval for anything that changes a connected
-system. Opening is refused when the preview expired or was replaced, the report
+**Open in chat** opens your topic with Agnes about the report (the open
+one, or a new one) and puts a request to the pinned agent with the task in the
+message box, under a line saying it is a task proposed by the report author.
+Nothing is sent: you can read and edit it, and it goes only when you press
+Send. Agnes then passes the task to the pinned agent, which works with
+your own permissions in its own topic under Agents, where it asks your approval
+for anything that changes a connected system, and its answer comes back to
+your topic about the report. Opening is refused when the preview expired or was replaced, the report
 was republished, you no longer have access to the numbers or the agent, or the
 link also names a conversation, comment, question or agent.
 

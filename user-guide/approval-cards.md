@@ -37,7 +37,7 @@ Google asks a person to confirm some actions in Gmail, Calendar and its other Wo
 such as sending an email, moving one to the trash or reading items that came from outside your
 organization. For those the approval card is that confirmation: it shows what Google asks, and when
 you choose **Allow**, Agnes confirms that one call to Google. Such a card always waits for a
-person. In **Auto mode** and **YOLO mode**, Agnes answers Google's question for you when the
+person. In **YOLO mode** Agnes answers Google's question for you. In **Auto mode** it does so when the
 action is not critical, such as reading a Gmail thread that holds a reply from outside your
 organization: the chat, and a schedule or a routine that waits for a reply, go on without a card.
 At **Always ask**, when Google asks to confirm an action that ran without a card, the action does
@@ -45,16 +45,20 @@ not happen, and the agent's next try asks for your OK on a card. When Google ask
 such as opening one spreadsheet, only that same read asks on a card from then on, not every read of
 the tool.
 
-A card for a message to a Google Chat space also offers **Always allow for this Google Chat space**. It sends
-this message, and from then on Agnes answers Google itself for your messages to that same
-space, in a chat, a schedule or a routine, at any approval level: no card waits, also in a thread of
-that space. A message to any other space still asks, and so does one the agent writes after reading
-someone else's message or for another person. It covers only messages sent with your own Google
-sign-in: an agent that signs in to Google Chat with its own account does not offer it and always
-asks. **Settings › Access** lists the
-spaces under **Google Chat spaces that never ask**, with how many there are and, past six, a search
-across all of them; the remove button (×) beside a space, shown when you point at it, makes the
-messages to that space ask first again.
+A card for a Slack message also offers **Always allow for this Slack channel**, or **Always allow for this
+person on Slack** when it is a direct message, and a card for a message to a Google Chat space offers
+**Always allow for this Google Chat space**. It sends this message, and from then on your messages to that
+same place go out without a card, in a chat, a schedule or a routine, at any approval level, also in its
+threads and with a different text. On the card of a run nobody watched the button is **Always allow and
+send**. The command line offers it only for a schedule's other actions, so choose a place in the web app. A message to any other place still asks, and so does one from a run that outside text started, one
+from a suggested step built on something the agent read, and one for another person. The agent can still read
+other content in the same run, such as an email, before it writes: allow only places where a wrong message
+would do little harm, and be careful with channels shared with another company. It covers only messages sent
+with your own sign-in: an agent that signs in to Google Chat with its own account does not offer it and always
+asks. A conversation with an artifact's assistant always asks before a Slack message, and so does the agent
+while you drive. **Settings › Access** lists these places under **Slack and Google Chat destinations that
+never ask**, with how many there are and, past six, a search across all of them; the remove button (×) beside
+one, shown when you point at it, makes your messages there ask first again.
 
 The same Google question reaches you outside Agnes too, when Claude Code or another MCP app
 calls Google through Agnes's MCP server. An app that can ask you shows Google's question with
@@ -85,9 +89,9 @@ Under its sentence the card says in one line why it asks:
   step built on content from outside": see [How much agents may do without asking](agent-approvals.md).
 - "Auto mode would have allowed this, but its OK did not reach the agent in time": Auto mode
   allowed the step, but its answer was late, so the card asks you instead. Choose **Allow** to go on.
-- "Critical actions always need your OK, at any approval level": the action is one of the critical
-  ones, such as sending an email or sharing with everyone.
-- "Google asks a person to confirm this, so it needs your OK at any approval level": the action is
+- "Critical actions need your OK, except in YOLO mode for work you started yourself": the action is
+  one of the critical ones, such as sending an email or sharing with everyone.
+- "Google asks a person to confirm this, so it needs your OK": the action is
   not critical, but Google asked a person to confirm it, for example a Gmail search that reads mail
   from people outside your organization. It shows at **Always ask**; in Auto mode and YOLO mode
   Agnes answers such a question for you. Your Google Workspace admin decides which actions

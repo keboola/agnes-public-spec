@@ -113,6 +113,19 @@ A section is left out while its table has not synced, or when a row rule
 removes a column the section needs, such as `email`. A rule that removes a
 lines of code column keeps the section.
 
+The sections open at once from the figures Agnes kept from the person's
+last visit, for up to 26 hours, and new figures replace them within a few
+seconds; the leaderboard takes its Claude Enterprise figures from a copy kept
+the same way. So a figure can be up to a minute behind. A change to what the
+person may read takes effect at once: when their package grant or the table's
+row rule changes, or their groups change what either gives them, the kept
+figures are not shown and the page reads the table again; under a row rule the
+same happens every time the table syncs. Switching Cowork session telemetry on
+or off takes effect on the leaderboard at once too. When the table cannot be read again,
+the kept figures are dropped, so they are shown at most once more. No figures
+are kept under a row rule with a time limit that is still ahead or one that
+joins a mapping table: the page reads the table on every load.
+
 Claude Code appears for reference and is left out of the section's token total.
 The sections show the last successful sync of each table and which days the data
 covers. A figure the row rule hides or replaces with text shows as

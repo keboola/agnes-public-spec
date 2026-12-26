@@ -103,8 +103,8 @@ A schedule that adds rows to a hosted data app's tables names that app. The app 
 published, agent access to data apps has to be on, and you have to be able to edit the app (owner,
 collaborator or admin), otherwise the agent tells you why and saves nothing. Saving the schedule
 also lets the agent write to that app's tables, a permission that is separate from reading the
-app. A schedule that would add that permission always waits for the button on its card, at any
-level. The card lists it as **Can add rows to the tables of** the app. **Undo** keeps that
+app. A schedule that would add that permission waits for the button on its card, except in
+**YOLO mode**. The card lists it as **Can add rows to the tables of** the app. **Undo** keeps that
 permission; remove it under **Agents that may write to this app's tables** in the app's Agent
 access.
 
@@ -122,13 +122,16 @@ do without asking (see [How much agents may do without asking](agent-approvals.m
 - **Auto mode:** a change is made at once with **Undo**; a change that lets the
   agent do more waits for the card. Adding or changing a routine and changing what the agent
   checks with you before acting count as that.
-- **YOLO mode:** every change is made at once with **Undo**, routines too, except a schedule
-  that needs tools approved or a data app write permission the agent does not have yet: that
-  one always waits for the button on its card.
+- **YOLO mode:** every change is made at once with **Undo**, routines too, also when the agent
+  changes its settings in a scheduled run. Deleting the agent happens at once as well and has no
+  **Undo**. Only a trigger, and pausing the agent you are talking to, wait for the card. A scheduled
+  run still cannot change which tools the agent may use in unattended runs; ask for that in chat.
+  When one agent changes another, a change that needs a card below YOLO mode is made at once only if
+  both are in YOLO mode.
 
-Whatever you choose, deleting the agent, letting it do more without asking you (a looser approval
+Below **YOLO mode**, deleting the agent, letting it do more without asking you (a looser approval
 level or more tools in unattended runs) and removing every limit on its
-allowed actions always wait for the card. A card that changes routines is applied in your browser,
+allowed actions wait for the card. A card that changes routines is applied in your browser,
 not from a terminal.
 
 Everything you can set on an agent you can also ask for in chat: its
@@ -137,7 +140,7 @@ limits and internet access, the runtime and answer review, triggers, the connect
 tools it may call (allowed actions), the tools it may use in unattended runs, its spending budget,
 its monthly token cap, voice calls, how much it may do without asking you, pausing or resuming it,
 and making a copy or deleting it. A spending budget, a trigger, internet access, a higher limit or token cap, a change
-to allowed actions or unattended tools and deleting always wait for **Apply change**. A new trigger's
+to allowed actions or unattended tools and deleting wait for **Apply change**, except in **YOLO mode**. A new trigger's
 address and secret appear once on the card after you apply it.
 
 The agent never asks you to type a password or token in the chat. To give it

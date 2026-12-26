@@ -9,7 +9,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [People](people.md): Find who is who, whom they report to, what they answer for and which agents they run; write your own Job Description; let an agent lead a unit; declare Capabilities and confirm when someone helped you.
 - [Asking good questions](asking-good-questions.md): How to phrase questions so Agnes gets them right, and how to check where an answer came from.
 - [Conversations, files and sharing](chats.md): Start and manage conversations, attach files, get results out of Agnes, and use it from Slack.
-- [Ask Agnes beside the page](agnes-beside-the-page.md): Ask about what you are looking at from any page, without leaving it, in one topic per kind of page.
+- [Ask Agnes beside the page](agnes-beside-the-page.md): Ask about what you are looking at from any page, without leaving it, in one topic per thing you look at.
 - [Approval cards](approval-cards.md): When an agent asks for your OK, the card says in one plain sentence what will happen.
 - [Answer questions and approvals with the keyboard](answering-cards-with-keys.md): Number keys choose, Enter continues and Esc is the safe answer on a question or approval card.
 - [When an approval times out](approval-timeouts.md): A request that expired stays in the conversation, and you can ask the agent to try again.
@@ -49,7 +49,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Sharing an artifact from the chat](artifact-sharing-from-chat.md): Ask the chat to share an artifact with a person or a group, change their role, and undo it.
 - [Handing an artifact to someone else](artifact-ownership-offers.md): Offer an artifact you own to another person; it changes hands only when they accept, and you stay an Editor.
 - [Publishing an artifact on a schedule](artifact-scheduled-publishing.md): Let a nightly job or a CI pipeline publish a new version of the same artifact under a service account, so the link never changes and nothing depends on one person.
-- [Report actions: define your own action](report-actions.md): Let a report open a ready-made chat with one of your agents, with your task and the reader's own numbers already written in.
+- [Report actions: define your own action](report-actions.md): Let a report open a ready-made request to one of your agents, with your task and the reader's own numbers already written in.
 - [Seeing who else is reading an artifact](artifact-live-cursors.md): See the cursors and names of colleagues reading the same document, choose whether yours is shown, and turn it off for an artifact.
 - [Data apps](data-apps.md): Host a small web app — a dashboard, a form, an internal tool — next to your data, built with Agnes's help and shared with the people who need it.
 - [Your computer](computers.md): A persistent machine of your own, with files, a browser and Docker, where your agents do their work and where you can watch them.
@@ -87,6 +87,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Feature switches](admin-feature-switches.md): Turn features on and off for the instance, as an admin or as a member of a group that holds the Feature switches ability.
 - [Admin guide: setting up issue reporting](admin-issue-reporting.md): How issue reporting runs on your instance, how triage sends each report to the right team, and what you agree with your operator.
 - [Data catalog, Semantic layer, Row policies and Data connections abilities](admin-data-abilities.md): What a member of a group that holds the Data catalog, Semantic layer, Row policies or Data connections ability can see and change.
+- [Admin guide: workload identity for a Service app](workload-identity.md): Make this instance an issuer of short-lived identity tokens that name one hosted app, so an outside system can trust that app alone.
 - [Admin guide: the database backend](admin-database-backend.md): Where your instance keeps its application state, how to move it between DuckDB and Postgres from the admin page, and how to cancel or follow a migration.
 - [Admin guide: setting up the Microsoft Teams bot](admin-teams.md): What to create in your Microsoft tenant for the Teams bot, and where to enter its app ID, tenant ID, app type and app password in Agnes.
 - [Admin guide: importing Microsoft 365 Copilot conversations](admin-m365-copilot.md): Let Agnes learn from your people's Microsoft 365 Copilot chats the way it learns from Claude Code and Codex sessions. How to connect your Microsoft tenant with the provided app or your own app registration, how to limit who is imported and how often.

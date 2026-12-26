@@ -1395,11 +1395,11 @@ them after turning it on to make their text searchable. Image transcription
 uses the same provider selection as scanned-PDF OCR.
 
 **Write a card for each document** (an instance setting) in
-Instance settings is off by default. When on, each text
+Instance settings is on by default. While on, each text
 document ingested into a Collection gets a card: a short description and an
 outline by page, slide or heading. It costs one model call per file and sends the
-beginning of the document's text to the model provider, so turn it on knowing how
-many files your Collections hold. The call follows the instance's fact-extraction
+beginning of the document's text to the model provider, so turn it off if your
+documents must not go to the provider selected for fact extraction. The call follows the instance's fact-extraction
 provider, a named gateway included. A source connection's own provider setting does
 not apply to it, because a file does not record which connection it came from. Assistants read the card with a file's first
 page and still search by chunk; a document without a card reads as before. Files

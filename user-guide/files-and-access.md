@@ -189,8 +189,8 @@ instances the section says so and shows no totals.
 **Nothing caps image transcription.** No budget or spend limit stops it, so
 a ZIP file with hundreds of images, or a SharePoint folder full of photos
 and scans, is read image by image. Of the steps above, only facts
-extraction can have a daily spend cap, and only after an admin turns it on
-and sets an amount
+extraction has a daily spend cap, 50 US dollars a day unless an admin sets
+another amount or 0 for no cap
 ([Daily spend cap](admin-sharepoint.md#what-fact-extraction-reads-and-what-limits-it)).
 Before you add many images, add a few, then check the `vision` row.
 

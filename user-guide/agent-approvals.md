@@ -13,9 +13,10 @@ Open **Settings → Access** and find **Agent approvals**. There are three choic
 - **Auto mode.** The agent does ordinary actions without a card, both when you ask for
   something in a chat and in its scheduled, task and delegated runs. This is the default until
   you choose a level.
-- **YOLO mode.** As **Auto mode**, and changes to the agent's own settings that would otherwise
-  ask are made at once too. Saving a schedule that gives the agent a data app write permission it
-  does not hold yet still waits for the button on its card.
+- **YOLO mode.** The agent does everything without a card, the critical actions below included:
+  it sends messages and emails, shares with everyone, deletes, and changes its own settings and
+  schedules at once, both in a chat and in the runs nobody is watching. Choose it only for an agent
+  whose work you do not need to check first: a sent message cannot be taken back.
 
 Your admin sets the highest of these that people may choose on your instance. By default it is
 **Auto mode**, so **YOLO mode** is offered only where the admin allows it. Settings
@@ -24,7 +25,7 @@ applies instead, and your choice comes back if the admin raises the limit again.
 only **Always ask**, everyone who never chose a level is on **Always ask** too, and a card that waits
 for that reason says so.
 
-Some actions always ask, whatever you choose:
+Critical actions ask at **Always ask** and **Auto mode**, and run without a card in **YOLO mode**:
 
 - deleting an agent,
 - sharing something with everyone, or making it public,
@@ -34,10 +35,20 @@ Some actions always ask, whatever you choose:
   its own), through a Gmail connection,
 - sending an invitation or creating a calendar event, through any connection,
 - changing which agents may use a data app,
-- plans the agent wants you to approve before it starts,
 - loosening an agent's own approvals or limits: a looser approval level or more tools for its
-  unattended runs, or removing every limit on its allowed actions,
-- adding or changing a trigger, which waits for you in your browser.
+  unattended runs, or removing every limit on its allowed actions.
+
+A few things ask in **YOLO mode** too, because the request is not yours or the card is the point:
+
+- a plan the agent wants you to read before it starts,
+- adding or changing a trigger, whose address and secret are shown only in your browser,
+- pausing the agent you are talking to, which stops the conversation,
+- runs started by text from outside, such as a webhook, and requests from another person's agent,
+- conversations with an artifact's own assistant,
+- a critical action after you only reacted to a message. A 👍, ✅ or 🚀 on what the agent offered counts
+  as your yes and needs no card. After any other reaction the action asks, and it also asks when the
+  agent read something outside Agnes, such as an email, for the answer you agreed to, or the answer
+  repeats a name or a number from there.
 
 A suggested next step can also make an agent ask. When an answer read content from outside
 Agnes, such as an email, a web page or a connected app, whoever wrote that content may have
@@ -54,13 +65,16 @@ refused. Write the request in your own words to work at your usual level.
 Only a person answers a card. An agent, or a script it runs, cannot answer its own cards: the card
 waits for you.
 
-Agnes checks the first two on the server too. If an agent tries to share with everyone or make
-something public from a script, without your OK on a card for that step, Agnes refuses it and the
-agent has to ask you. Your own sharing in the web app is not affected.
+Agnes checks sharing with everyone and making something public on the server too. If an agent
+tries it from a script, without your OK on a card for that step and without **YOLO mode**, Agnes
+refuses it and the agent has to ask you. Your own sharing in the web app is not affected.
 
-The server also checks Slack sends and scheduled messages. Each one needs your approval
-in the active chat for the exact text and destination. A saved tool approval cannot
-replace that decision. Agnes sends using your own Slack connection. If the full text
+The server also checks Slack sends and scheduled messages. Below **YOLO mode** each one needs your
+approval for the exact text and destination, and a saved tool approval cannot
+replace that decision. The exception is a channel or a person you always allow: your messages there go out
+without a card, whatever their text, from chats and schedules (see
+[Approval cards](approval-cards.md)). In a run nobody is watching any other message waits for your
+tap. Agnes sends using your own Slack connection. If the full text
 and destination do not fit on the card, shorten the message and try again.
 
 Spending more than an agent's wallet budget is refused by the wallet itself. Raise the budget
@@ -77,11 +91,14 @@ needs you waits in the agent's conversation, on the run's card, with its exact c
 - **Edit** opens a message to the agent about the run, so you can ask for a change first.
 - **Dismiss** drops it.
 
-You get a notification when a run finishes with something waiting. In the iPhone and Android
+You get a notification when a run finishes with something waiting, and also when a message one
+of your agents sent to another agent could not be delivered, so the work it asked for was not
+done. An agent set to **Tools only** cannot leave an action waiting: it skips the action, and the
+run is marked as needing your attention. If another agent asked for that work, you get a notification too. In the iPhone and Android
 apps the action is under **Agents** in **Needs you**, with the same choices except **Edit** (see
 [the iPhone app guide](iphone-app.md)). At **Always ask**, an action
 from a scheduled run also offers **Always allow and send** (or **Always allow and do it**): it does the
-action now, and later runs of that schedule do it without a card. A message to people (an email, for example) always asks, at any level, so its card offers the same at every level, bound to its recipients and settings: the card lists the recipients, later runs send to exactly those people without a card as long as only the subject, text or attachments change, and a message to anyone else, a reply into another thread or any other changed setting waits again. A connection that confirms every message itself (a personal Google or Slack sign-in, for example) never offers it: each of its messages waits for your tap, except a message to a Google Chat space, whose card offers **Always allow for this Google Chat space** for every chat and schedule of yours (see [Approval cards](approval-cards.md)). Other actions that always ask never offer it either. The schedule's row under **When it runs** in the
+action now, and later runs of that schedule do it without a card. A message to people (an email, for example) asks in **Auto mode** too, so its card offers the same there, bound to its recipients and settings: the card lists the recipients, later runs send to exactly those people without a card as long as only the subject, text or attachments change, and a message to anyone else, a reply into another thread or any other changed setting waits again. A Slack message, or a message to a Google Chat space, works by destination instead: **Always allow and send** lets your later messages to that Slack channel, that person on Slack or that space go out without a card, from every chat and schedule of yours (see [Approval cards](approval-cards.md)). Any other message that your own Google sign-in confirms each time, such as an email, never offers it and waits for your tap. Other critical actions never offer it either. The schedule's row under **When it runs** in the
 agent panel lists what it always allows as **Always allowed**; the × beside an item takes it
 back, and the next run asks again.
 
@@ -99,9 +116,9 @@ level there. In a chat with Agnes it changes your default; in a chat with one of
 changes your choice for that agent only, and **Use my default** goes back to your default.
 
 While you are on **Always ask**, an approval card in a chat also offers **Allow and switch to Auto mode**. It allows that action and switches you to **Auto mode** in one click (for
-that agent only, in a chat with an agent). Cards for the actions that always ask do not offer it.
+that agent only, in a chat with an agent). Cards for critical actions do not offer it.
 
-The work you started continues as yours after you answer a card: once you are on **Auto mode**, the rest of that answer runs without further cards, except for the actions that always ask.
+The work you started continues as yours after you answer a card: once you are on **Auto mode**, the rest of that answer runs without further cards, except for critical actions.
 
 ## A different choice for one agent
 
@@ -123,8 +140,8 @@ does and what allowing it changes. One click pre-approves exactly that tool, as 
 section.
 
 A tool that sends something to other people (it sends, forwards or replies to a message, invites
-someone, shares something or creates a calendar event) always asks, from any connection, and so do
-the other actions in the list above. These tools are not offered for pre-approval, and approving a
+someone, shares something or creates a calendar event) asks at **Always ask** and **Auto mode**,
+from any connection, and so do the other actions in the list above. These tools are not offered for pre-approval, and approving a
 whole connection does not cover them.
 
 A schedule you set up with the agent in chat follows your level too: nobody lists its tools in

@@ -325,9 +325,9 @@ list down to refresh it.
   of the conversation is a menu: choose **Main conversation** or one of your
   open topics, or **New topic…** to start one with a title. Each shows when it was last active, and a dot marks a topic
   with something you have not read. A number beside the name means other
-  topics have new messages. **All topics…** also lists your done topics;
-  the **⋯** beside a topic renames it, marks it done, reopens it or deletes it.
-  Deleting cannot be undone. A done topic can be read; choose **Reopen** to
+  topics have new messages. **All topics…** also lists your archived topics;
+  the **⋯** beside a topic renames it, archives it, restores it or deletes it.
+  Deleting cannot be undone. An archived topic can be read; choose **Restore** to
   write in it. See
   [Topics with an agent](agent-topics.md) for how topics work.
 - **Sending.** Type your message and press the send button. You can
@@ -631,9 +631,9 @@ web:
 
 - **Always ask**: every change waits for your OK.
 - **Auto mode**: ordinary actions run without a card, schedules too.
-- **YOLO mode**: also changes to an agent's own settings.
+- **YOLO mode**: nothing waits for your OK, critical actions too.
 
-Critical actions always ask, whichever level you choose. A level above the
+Critical actions, such as sending an email, ask at the first two levels. A level above the
 highest one your admin allows is greyed out with the reason. Switching to a
 less safe level asks you to confirm what it means and then asks for Face ID or
 your passcode; going back to a safer level needs no check. The level applies

@@ -17,9 +17,10 @@ conversation starts as a topic of an agent, see
 [Topics with an agent](agent-topics.md).
 
 Conversations from before every chat belonged to an agent are topics of
-Agnes, marked done, with their whole history. Done topics are hidden by
-default: on Agents, open **Display** and under **Show** tick **Done
-topics**.
+Agnes, archived, with their whole history. Archived topics are hidden from
+your lists: on Agents, **Show** beside **Archived** at the bottom of the
+list unfolds the latest of them and your earlier conversations, and **Show all** opens
+all of them in one list with a search box.
 
 The conversation is yours alone. The agent's own
 credentials cannot read it. You cannot rename, archive or delete it, and you cannot invite another
@@ -37,8 +38,8 @@ with that agent from Slack, Teams and the API. With `--once`, piped input,
 `--jsonl` or an agent token, `--new` opens a new API conversation instead, listed
 under the agent's From Slack, Teams and API. When
 you already have the most open topics allowed with that agent, your least
-recently active topic that is not answering and has no open task is marked done
-first, and you can reopen it:
+recently active topic that is not answering and has no open task is archived
+first, and you can restore it:
 
 ```bash
 agnes chat revenue-analyst
@@ -47,7 +48,7 @@ agnes chat revenue-analyst --new
 
 `agnes chat conversations` lists your main conversation with Agnes and with
 each of your agents, with its open topics under it, and marks with a `*` what
-has something you have not read. Your earlier chats are done topics of
+has something you have not read. Your earlier chats are archived topics of
 Agnes or of the agent they were with. `agnes chat conversations <agent>`
 lists your main conversation and open topics with that one agent, then your
 conversations with it from Slack, Teams and the API; `--done` lists the done
@@ -91,7 +92,7 @@ Your agents with a main conversation appear in the **Agents** section of the nav
 
 A conversation from Slack, Teams or the API opens in the web read only: it has no message box, and a line under it says where it was started ("Started through the API · read only"). Reply where it started, or press **Open main conversation** to go on in your main conversation with that agent in the web.
 
-Earlier chats in the web that were not part of an agent's conversation became topics of the agent they were with, or of Agnes; the most recent stay open and the rest are marked done, so you can reopen any of them.
+Earlier chats in the web that were not part of an agent's conversation became topics of the agent they were with, or of Agnes; the most recent stay open and the rest are archived, so you can restore any of them.
 
 You can reach a conversation from:
 
@@ -105,12 +106,12 @@ When you open a long conversation you see its latest messages first; scroll up t
 ## Where did chat go?
 
 Every chat you had is still there; nothing was deleted. Your earlier web chats became topics of the agent they were
-with, or of Agnes when they were with no agent. Conversations that no agent shows any more became done topics
+with, or of Agnes when they were with no agent. Conversations that no agent shows any more became archived topics
 of Agnes as well: the conversations of an agent of yours that was deleted (also an unused **New agent** removed
 overnight), archived Slack, Teams and API conversations with Agnes, and a conversation about an artifact, an app
 or a workflow whose page is gone. Each of them says where it came from under its title, for example
-**Earlier · Weekend failures** or **Earlier · API**. Show done topics under Agnes on Agents to find
-them, and press **Reopen** to continue one with Agnes. A conversation with a colleague's agent that was once
+**Earlier · Weekend failures** or **Earlier · API**. **Archived** at the bottom of the list on Agents finds
+them, and press **Restore** to continue one with Agnes. A conversation with a colleague's agent that was once
 shared with you stays closed.
 
 ## Artifact updates reach you here

@@ -39,16 +39,16 @@ Two rules hold for every agent:
 Agnes itself is your default agent: your home conversation is with
 it, it uses everything you can reach, and it cannot be deleted.
 Agents is where all your conversations are: it shows Agnes
-on its own at the top, then your other agents under the heading **Custom agents**
+first, then your other agents
 (see [The agents list](#the-agents-list)). Every conversation
 belongs to an agent, and a new conversation starts as a
 [topic](agent-topics.md) of Agnes or of another agent.
 
 With no agents yet, Agents explains what they are. Describe a job
 in a sentence and Agnes opens with your sentence ready to send, or choose
-**New agent** to create an agent at once. The list still shows the **Custom agents**
-heading with **+ New agent** beside it, and one short line under it says your agents
-will show up there. If you cannot make agents, the line says an admin can give you access.
+**New agent** to create an agent at once. The list still shows Agnes, one short
+line under her says your agents will show up there, and **New agent** sits below it.
+If you cannot make agents, the line says an admin can give you access.
 
 ## Creating an agent in conversation
 
@@ -58,7 +58,7 @@ The new agent uses only the resources both you and the agent helping you can alr
 
 ## Creating and setting up an agent
 
-**+ New agent** beside the **Custom agents** heading on Agents creates an agent at once and opens its conversation. It is called
+**New agent**, the last row of the list on Agents, with a plus where a picture would be, creates an agent at once and opens its conversation. It is called
 **New agent** and asks what it should do for you.
 When you answer, it names itself after the job, and the answer shows **Rename** and **Undo**.
 Its first setup (name, role, instructions and the data, plugins and connections you can use yourself) applies at once
@@ -351,8 +351,8 @@ with one next step:
   you (**Ask it now**) opens the conversation with the request ready too. This also covers a run
   that never tried the tool because it knew it would be refused: it says which
   tool it needed in its report, and the run shows as **Needs you** instead of
-  finishing quietly. An action that always waits for you (sending email,
-  deleting an agent) cannot be allowed for unattended runs; the run says so and
+  finishing quietly. A critical action (sending email, deleting an agent),
+  which waits for you below **YOLO mode**, cannot be allowed for unattended runs; the run says so and
   **Ask it now** asks the agent in its conversation to do that step while you
   are there to approve it. The request names that run and shows in the
   conversation; once the agent has it, the run and every run stopped on the
@@ -607,26 +607,26 @@ line: `agnes agent accounts <agent> --connection <connection> --use <label>`
 ## The agents list
 
 The list on
-Agents starts with Agnes, on her own above the others with a star
-on her picture, because she is your default agent. Opening her shows your one lasting
+Agents starts with Agnes, with her own picture, because she is your default agent; her
+row looks like every other agent's. Opening her shows your one lasting
 conversation with her in the middle of the page. She is
 [your agent](your-agent.md), so it is your home conversation and stays pinned in
-the navigation too. Below her, under the heading **Custom agents**, are your other agents in one list, ordered by
+the navigation too. Below her are your other agents in one list, ordered by
 the newest message from you or another agent, its opening message, or the
 newest finished run: an agent that just received work, such as a handoff, or
 that Agnes just created for you, moves up under Agnes.
 Changing an agent's settings doesn't move it. **Display** (the sliders above
-the list) orders the list by **Name** instead, hides the preview line (the rows then shrink to one line) and chooses
-whether topics and done topics show under each agent; the list remembers your choice in this browser.
+the list) orders the list by **Name** instead and hides the preview line under each agent and each topic (the rows then
+shrink to one line); the list remembers your choice in this browser.
 Every agent's open topics show under it; the arrow on its row hides them, and the list remembers that too.
-Clicking the **Custom agents** heading folds the group so only Agnes shows, and clicking it again unfolds it; while it is folded, a dot on the heading's arrow means one of those agents has something new (red for a failed run, amber when one needs you, blue for unread messages), and pointing at the heading says how many. A search still shows every match, and the collapsed strip of pictures folds the same way. This browser remembers the fold.
+When the list is collapsed to a strip of pictures, a button under Agnes's picture folds your other agents away; this browser remembers it.
 **+** on an agent's row, beside the arrow, starts a new [topic](agent-topics.md) with that agent. Each row shows the agent's
-picture, name and a one-line preview of its last message. A dot and a bold
+picture, name and, under the name, when it last wrote and a one-line preview of that message. A dot and a bold
 name mean it posted something you haven't read yet, including the greeting of
 an agent Agnes created for you; opening the agent clears it. A separate mark shows when it needs you: a question, a failed run or one
 running too long. The **⋯** menu, or a right-click on the row, has **Mark as
 unread** (**Mark as read** while it is unread) and, on your own agents,
-**Rename** and **Delete**. **+ New agent** beside **Custom agents** creates a New agent and opens its chat. The magnifier above the list
+**Rename** and **Delete**. **New agent**, the last row of the list, creates a New agent and opens its chat. The magnifier above the list
 opens a search box. The gear beside it holds the settings of Agents: **When you open Agents from the menu**
 chooses what the **Agents** entry in the left menu opens. **Always start a new topic** (the default) opens
 Agnes on a new topic; **Continue my last conversation** opens Agnes on your latest topic, with its history.

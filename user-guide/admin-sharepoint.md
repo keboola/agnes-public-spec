@@ -307,8 +307,7 @@ change travels, and what hides a document, is in
   limits one pass, whatever started it (1000 by default, 0 for no limit). Past
   it the pass stops and the source shows "N documents left, limit reached". The
   next pass picks up from there.
-- **A start date** keeps older documents out. With **Start fact extraction
-  from a date** on in Instance settings (off by default), `agnes admin
+- **A start date** keeps older documents out. `agnes admin
   sharepoint facts-config <connection-id> --extract-since 2026-11-10` makes
   that connection read only documents changed in SharePoint on or after the
   date. Otherwise turning extraction on reads every document never read

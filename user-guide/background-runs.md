@@ -26,7 +26,7 @@ while it works; those questions do not change the background task.
 
 Closing the page does not stop accepted work. Return to the conversation
 to see its progress and result. The result arrives once in the conversation
-that started it. A topic marked done receives no new result posts.
+that started it. An archived topic receives no new result posts.
 When the conversation is open, the result can appear while another answer
 is still arriving; you can continue reading that answer without reloading.
 

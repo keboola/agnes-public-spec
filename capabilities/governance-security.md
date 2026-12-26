@@ -41,7 +41,7 @@ One instance serves one organization. Users inside an instance are separated by 
 
 - Each chat or agent session runs in its own hardened container: non-root, all capabilities dropped, no privilege escalation, resource limits, no container-runtime socket inside. Killing a session destroys its sandbox.
 - Cloud metadata endpoints are unreachable from sandboxes; a sandbox where this cannot be confirmed is not used.
-- In chat, the agent asks the person on an approval card before it: calls a tool of a connected service (unless an admin has marked that tool read-only), runs a deleting or otherwise high-impact shell command, makes an admin or app change through the Agnes CLI, or leaves plan mode. A call that would share something with everyone or publicly always asks. Admin changes from an admin's own chat follow per-category Allow, Ask or Deny settings.
+- In chat, the agent asks the person on an approval card before it: calls a tool of a connected service (unless an admin has marked that tool read-only), runs a deleting or otherwise high-impact shell command, makes an admin or app change through the Agnes CLI, or leaves plan mode. A call that would share something with everyone or publicly asks unless the person chose YOLO mode, which an admin has to allow first. Admin changes from an admin's own chat follow per-category Allow, Ask or Deny settings.
 - Hosted data apps run in their own containers behind an access-checked proxy, wake on request and sleep when idle.
 - Rendering and screenshotting of published pages run in disposable, read-only, capability-less browser containers on isolated networks with hard lifetimes.
 

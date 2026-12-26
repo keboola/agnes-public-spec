@@ -33,9 +33,9 @@ gone. Nothing was lost:
 - **Your conversations are in Agents.** You talk with Agnes, your default
   agent, on the Agents page. Your main conversation is there,
   and every chat you had before is one of its
-  [topics](agent-topics.md), marked done, with its whole history.
-  Done topics are hidden by default: on Agents, open **Display** and under
-  **Show** tick **Done topics**. A new conversation is a new topic.
+  [topics](agent-topics.md), archived, with its whole history.
+  Archived topics and your earlier conversations are behind **Archived** at the
+  bottom of the Agents list. A new conversation is a new topic.
 - **Agnes is beside every page.** A round Agnes button, or a bar
   if you chose that placement, is on Workflows, Artifacts, Apps, the Library,
   People, the Inbox and the admin pages; on the Dashboard the ask box opens

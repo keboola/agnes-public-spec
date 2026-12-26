@@ -45,7 +45,7 @@ newly imported documents and calls the model at most once a day.
   collection is unshared later.
 - It spends from the same daily cap as claim extraction
   (an instance setting, $50 when unset). With the cap
-  reached, off or set to 0, it does not run.
+  reached or set to 0, it does not run.
 
 ## The words
 

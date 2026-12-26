@@ -1,22 +1,28 @@
 # Report actions: define your own action
 
-Let a report open a ready-made chat with one of your agents, with your task and the reader's own numbers already written in.
+Let a report open a ready-made request to one of your agents, with your task and the reader's own numbers already written in.
 
 Audience: administrators.
 
 ## What it is
 
-A **report action** is a button in a published report that opens a chat. The
-chat is an ordinary conversation with an agent you choose, and its message box
-is already filled with a task you wrote, with the reader's own numbers from
-the report put in. For example: "File a task about this drop in revenue:
-..." sent to an agent that has your tracker connected.
+A **report action** is a button in a published report that opens the
+reader's topic with Agnes about that report. Its message box is already
+filled with a request to an agent you choose, carrying a task you wrote, with
+the reader's own numbers from the report put in. For example: "Ask Tracker
+(agent id ...) to do this and bring its answer back here: File a task about
+this drop in revenue: ..." for an agent that has your tracker connected. The
+agent id makes sure the task reaches the agent the report chose, even when
+another of the reader's agents has a similar name. When the report chose
+Agnes itself, the message box holds just the task.
 
 Nothing is sent on its own. The reader sees who proposed the task, reads it,
-changes it if they want, and presses Send. From then on it is a normal
-conversation: the agent works with the reader's own permissions, and anything
-it wants to change in a connected system asks for the reader's approval the
-way it does in any chat.
+changes it if they want, and presses Send. Agnes then passes the task to
+the agent, which does it with its own instructions and connections and the
+reader's own permissions, and its answer comes back to the same topic. The
+agent works in its own topic under Agents: anything it wants to
+change in a connected system asks for the reader's approval there, not in the
+topic about the report.
 
 ## Before you start
 
@@ -48,10 +54,14 @@ section *Actions in a report*.
    author wrote it, with the reader's own numbers filled in, how many rows each
    input has, whether it was cut short and when the numbers were computed. It
    also names the agent that will receive it.
-2. **Open in chat.** The chat opens with the task in the message box and a line
-   saying it was proposed by the report author. The reader can edit it. Nothing
-   is sent until they press Send.
-3. **Send.** From here it is an ordinary chat with that agent.
+2. **Open in chat.** The reader's open topic with Agnes about the report
+   opens, or a new one when none is open (one marked done is never reused).
+   The request to the agent is in the message box, with a line saying the task
+   was proposed by the report author. The reader can edit it. Nothing is sent
+   until they press Send.
+3. **Send.** Agnes asks the agent to do the task and brings its answer
+   back to the topic. To approve what the agent wants to change, open its topic
+   under Agents.
 
 A prepared task is private to the reader and valid for ten minutes. If the
 report is republished, the reader loses access to the numbers, or the agent is

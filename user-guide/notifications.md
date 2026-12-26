@@ -119,7 +119,8 @@ Once the work behind an item is done, by you or by someone else, it is marked **
 
 - an access request: "Approved by Petr Novák", "Declined by …", "They already had access", "No longer needed", "Artifact moved to the bin" or "Artifact deleted";
 - an expiring artifact: "Expiry date changed", "Expiry removed", "Moved to the bin" or "Replaced by a newer reminder";
-- live data held for review: "Approved by …" or "Approved by the automatic review".
+- live data held for review: "Approved by …" or "Approved by the automatic review";
+- actions a run left waiting for your OK, or a task that failed, when you delete the agent: "Agent deleted".
 
 When you are the one who handled it, the name reads "by you": "Approved by you". Everyone else still sees your name.
 

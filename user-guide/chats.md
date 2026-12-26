@@ -13,7 +13,7 @@ separate conversation, start a new topic of an agent: **New topic** in the
 **⋯** menu of the agent's row on Agents or of a conversation, or
 `agnes chat <agent> --new` from the command line. When you already have the
 most open topics allowed with that agent, 20 by default, your least recently
-active topic is marked done first; you can reopen it. See
+active topic is archived first; you can restore it. See
 [Topics with an agent](agent-topics.md).
 
 On an instance with nothing connected yet, admins see how
@@ -733,13 +733,13 @@ pinned at the top. Under each agent you find:
   with a particular agent show under Agnes.
 
 The agent's conversations pane on Agents lists the same. A topic is
-renamed, marked done, reopened or deleted from its **⋯** menu; a main
+renamed, archived, restored or deleted from its **⋯** menu; a main
 conversation cannot be archived or deleted. See
 [Talking to an agent in one conversation](agent-conversations.md)
 and [Topics with an agent](agent-topics.md). Earlier chats in the
 web that were not part of an agent's conversation became topics of the agent
 they were with, or of Agnes; the most recent stay open and the rest are
-marked done, so you can reopen any of them.
+archived, so you can restore any of them.
 
 A conversation keeps its title automatically once it gets going; rename a
 topic to something you will recognize later.
@@ -1056,8 +1056,8 @@ web chat; Agnes posts a link to continue there when that happens.
   conversation.
 - **Attach the source when you have it.** A spreadsheet or PDF you already
   have is faster and more exact than describing it.
-- **Mark a topic done rather than delete it** when you are tidying up — you
-  can always reopen a done topic.
+- **Archive a topic rather than delete it** when you are tidying up — you
+  can always restore an archived topic.
 
 ## Long messages
 

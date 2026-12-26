@@ -113,8 +113,9 @@ without a link.
 
 Each time someone reads the graph, Agnes asks whether that person may open
 the artifact, the table, the metric, the skill or the memory item the claim cites. A metric needs
-access to every table it names, as it does in the metric catalog, so a metric that names no table is
-visible to everyone, even when its formula links it to one in the graph. Someone who can't read that table still
+access to every table it names, as it does in the metric catalog. A metric that names no table follows
+the semantic model that declares it. One defined directly, with neither a table nor a model, is
+visible to everyone, even when its formula links it to a table in the graph. Someone who can't read that table still
 sees that the metric uses a table, as an entity with no name. A plugin's skill needs a grant on the plugin, and a Store skill needs what the
 Store listing needs. A memory item needs what delivery needs, so someone who dismissed an item stops
 seeing its claims.
