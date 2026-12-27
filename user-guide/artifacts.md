@@ -1822,7 +1822,18 @@ Stored credentials are never shown again, not even to admins.
 
 ## Exporting an artifact
 
-An Editor can download a whole artifact as one ZIP file. Unzip it
+Anyone who can open an artifact can download it as one ZIP file and import it into another
+Agnes instance. What the file holds depends on your role:
+
+| Your role | What you get |
+|---|---|
+| Reader, Commenter, or signed in with an open public link | The version you can open, with its look, Pages, images and files. Older versions, comments, form answers, decisions and live-data queries are left out. |
+| Editor | Everything described below, with the whole history. |
+
+Run `agnes artifact export <id>` in both cases. `--scope history` needs the Editor role.
+If the artifact's link has a password, only an Editor can export it. Sheets and Brain pages cannot be exported.
+
+As an Editor you download the whole artifact. Unzip it
 and open the folder as a vault in Obsidian, or read it in any Markdown editor:
 `Home.md` and one file per Page show what each Page displayed when you exported,
 and a `README.md` explains the rest. Images, video, audio and files you uploaded to the
