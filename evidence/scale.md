@@ -1,24 +1,24 @@
 # Scale and maturity in numbers
 
-Measured on 2026-12-27 from the product's source tree and version history by an automated script.
+Measured on 2026-12-28 from the product's source tree and version history by an automated script.
 The numbers describe size and pace only; they do not reveal how the product is built.
 
 | Metric | Value |
 |---|---|
-| REST API operations | 3,649 |
+| REST API operations | 3,646 |
 | MCP tools | 773 |
-| CLI commands | 1,597 |
+| CLI commands | 1,595 |
 | Data and document connectors | 12 |
 | Web application pages | 279 |
 | User documentation pages | 134 |
 | Automated test files | 5,582 |
 | Formal models | 22 |
 | Months in development | 9 |
-| Commits on the main line | 60,109 |
-| Merged pull requests, last 30 days | 2,157 |
-| Active contributors, last 90 days | 33 |
+| Commits on the main line | 60,135 |
+| Merged pull requests, last 30 days | 2,088 |
+| Active contributors, last 90 days | 30 |
 | Versioned releases, last 90 days | 60 |
-| Main-line builds, last 30 days | 1,210 |
+| Main-line builds, last 30 days | 1,176 |
 
 ## What each number means
 

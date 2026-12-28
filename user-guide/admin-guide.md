@@ -2204,8 +2204,8 @@ can be compared.
 Each chat gets the tools it will probably need loaded up front, so the
 assistant does not have to look them up first. It learns them from earlier chats: an
 agent's scheduled or API runs get the tools of the same agent and person's
-last three runs, and a person gets the tools they used in two or more chats in
-the last 30 days plus the ten most used on the instance. This is tool memory.
+last three runs and the tools its recent runs looked up, and a person gets the tools they used in at least a third,
+and at least two, of their last 20 chats with that agent. This is tool memory.
 It never shows anyone a tool they could not use already.
 
 One chat in ten is a holdout that gets nothing, so you can compare.
