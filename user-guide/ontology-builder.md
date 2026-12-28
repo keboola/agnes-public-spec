@@ -132,6 +132,8 @@ use them.
 | 5. Test | `agnes admin ontology dry-run <id> --collection <collection id> --file <file id>` | `admin_ontology_dry_run` |
 | Estimate per type | `agnes admin ontology estimate <id>`, then `agnes admin ontology show <id>` | `admin_ontology_estimate`, `admin_ontology_draft_get` |
 | 6. Publish | `agnes admin ontology save <id>` | `admin_ontology_save` |
+| List saved versions | `agnes admin ontology versions <model>` | `admin_ontology_versions` |
+| Read one saved version | `agnes admin ontology version <model> <number>` (`--document` prints only the document) | `admin_ontology_version` |
 | Import a file | `agnes admin ontology import <id> <file>` | `admin_ontology_import` |
 | Delete a draft | `agnes admin ontology delete <id>` | `admin_ontology_draft_delete` |
 
@@ -139,6 +141,12 @@ An agent publishes only when you say so, and in a chat it asks you first, by
 default, before it publishes or deletes a draft. Publishing changes what extraction
 reads on its next pass; reading documents again is a separate step with its own
 price, as [What publishing changes](#what-publishing-changes) says.
+
+Each publish that changes the ontology also keeps a numbered version of it, the
+latest 50 per ontology; publishing the same ontology again adds none. Reading the
+versions is available to an admin only, through the two rows above or
+the REST API, where `<model>` is the
+ontology's semantic model id or slug. Restoring a version is not available yet.
 
 ## Advanced
 

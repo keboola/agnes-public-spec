@@ -1415,7 +1415,10 @@ documents must not go to the provider selected for fact extraction. The call fol
 provider, a named gateway included. A source connection's own provider setting does
 not apply to it, because a file does not record which connection it came from. Assistants read the card with a file's first
 page and still search by chunk; a document without a card reads as before. Files
-already ingested get a card when they are reingested.
+already ingested get a card when they are reingested, or all at once for one Collection with
+`agnes admin jobs enqueue corpus-document-cards --payload '{"corpus_id": "col_..."}'`, which
+reads the stored copies again and does not touch the chunks. It makes the same one model call per
+file, runs in slices of a minute, and does nothing while the setting is off.
 
 When a reader opens a report that shows each reader their own data, its
 queries run in parallel on the server under two limits in
@@ -2669,6 +2672,9 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   such entries; the run's `tool_denials` count keeps the full number. Filter
   the action an instance setting to count refusals per day, or run
   `agnes admin activity --action chat.tool_denied --since 24h`.
+  A skill that chat could not load, for example because the top block of its
+  `SKILL.md` is not valid YAML, writes a an instance setting entry with the
+  conversation, the skill's file and the reason.
   For what changed rather than every row, `agnes admin activity summary`
   (or `--period this_week`) lists the newest changes with who changed what,
   before and after, and a count per action; the MCP tool `activity_summary`
