@@ -352,15 +352,17 @@ with one next step:
   that never tried the tool because it knew it would be refused: it says which
   tool it needed in its report, and the run shows as **Needs you** instead of
   finishing quietly. A critical action (sending email, deleting an agent),
-  which waits for you below **YOLO mode**, cannot be allowed for unattended runs; the run says so and
+  which waits for you at **Always ask**, and in **Auto mode** when you did not ask for it, cannot be allowed for unattended runs; the run says so and
   **Ask it now** asks the agent in its conversation to do that step while you
   are there to approve it. The request names that run and shows in the
   conversation; once the agent has it, the run and every run stopped on the
   same action count as handled. If the conversation cannot take it (for
   example you sent too many messages), the reason shows and the run keeps
   waiting.
-- **Raise budget** opens the part of the agent that sets its run budget or its
-  monthly token cap; a cause only an admin can fix says so.
+- **Raise budget** opens a chat with the request written for you: the agent's
+  own chat for its run budget, and your chat with Agnes for its monthly
+  token cap, because the agent cannot answer until the cap is higher. A cause
+  only an admin can fix says so.
 
 When one of your own agent's schedules has a problem you have not handled, the
 same notice with the same next steps sits at the top of its conversation, under
@@ -393,17 +395,18 @@ it is never filed as a generic engine error. Raising the budget is the fix.
 Each answer the agent asks for is cut to what is left of its run budget,
 counting the exact size of what the agent sends when the budget is tight, so a
 run stops within its budget instead of overshooting it with one long answer;
-when not even a short answer fits, the next call is refused. When some of the
-agent's runs stopped at a budget in the last 7 days, **Execution** says how
-many under **Run budget**, with **Raise budget**: it shows the limits that
-apply, what one answer of the agent's model can cost at most, and quick picks
-of 1, 2 and 5 USD. The new run budget applies at once to the agent's chats and
+when not even a short answer fits, the next call is refused. To raise the run
+budget, ask the agent in a new topic, or use **Raise budget** on the run. A
+workflow step with a budget of its own is raised in the workflow. The
+new run budget applies at once to the agent's chats and
 schedules and to the next runs of every workflow that uses it, active ones
 included; a step that is already running keeps the budget it started with. An
 amount above what your admin allows cannot be saved.
 An agent that has used up its monthly token cap is refused too: a new run
-fails quickly, before the AI is asked anything, but as a general error.
-Raising the cap or waiting for the next month is the fix. A cap of 0 is always
+fails quickly, before the AI is asked anything, and says that the monthly
+budget is used up. Raising the cap or waiting for the next month is the fix.
+The agent cannot raise it itself while it is refused, so ask Agnes or
+another agent, even a new one. A cap of 0 is always
 used up, so every run is refused until the cap is raised or removed.
 
 A later successful run clears a schedule's earlier failures on its own, and

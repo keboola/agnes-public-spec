@@ -149,6 +149,9 @@ list, each group counted once. While the dialog holds changes you
 have not saved, it says so, and the confirmation still describes the saved
 sharing.
 
+To copy only the address, press the copy icon next to **URL** on the app's
+detail page.
+
 Decide how the app **reads data** before you share it widely:
 
 | Mode | What viewers see |
@@ -1688,7 +1691,9 @@ it stopped goes to sleep instead of failing, and its next visit starts it again
 the same way it wakes from sleep. A pause-mode app starts afresh then, so its
 in-memory state is lost. The same holds when putting an app to sleep or waking it
 takes the server longer than Agnes waits but still finishes: the app ends up
-asleep or running, not failed. An app that crashed is shown as failed and needs a
+asleep or running, not failed. While Agnes cannot tell whether the app went to
+sleep, the app stays shown as running with a note that says so, and Agnes tries
+again by itself; a visit starts the app if it did go to sleep. An app that crashed is shown as failed and needs a
 redeploy.
 
 An always-on internal app, or an internal app using pause mode, restarts briefly

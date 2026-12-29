@@ -253,9 +253,11 @@ When a table is replaced by a new one, retire the old table instead of
 unregistering it. Unregistering removes the table, so people who still ask
 for it are told it does not exist, with no hint of where the data went. A
 retired table stays registered, and every read of it (a query, describe,
-sample, snapshot, download, its catalog page, an agent's tools) answers:
+sample, snapshot, download, an agent's tools) answers:
 
 > Table 'user' was retired; use 'user_v2' instead. Admin note: moved to the new CRM feed.
+
+Its catalog page says the same, with a button that opens the successor.
 
 The successor is named only to people who can read it. Everyone else is told
 the table was retired and can no longer be read, plus your note, so the
@@ -268,7 +270,10 @@ Admins keep reading a retired table, so you can compare it with its
 successor before you unregister it.
 
 The catalog hides a retired table from everyone but admins, who see it
-labelled retired; its successor shows which table it replaces.
+labelled retired, on the table's own page and on the page of each data package
+that holds it; its successor shows which table it replaces. The
+Tables list marks a retired table **Retired** and names the
+table that replaces it.
 
 To retire a table, open it on Tables, turn on **Retired**
 in the Retirement section, name the table that replaces it and add a short

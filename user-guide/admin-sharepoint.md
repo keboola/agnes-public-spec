@@ -444,7 +444,9 @@ nothing else. This needs an instance setting on.
    the script calls `POST …/sites/batch` with up to 100 URLs, or you run
    `agnes admin sharepoint site add <connection-id> --from-file sites.txt`
    with one URL per line. A site that is refused is listed and the others are
-   still added.
+   still added. The command shows its progress while the list is added and
+   exits 1 when a site was refused or the run stopped before the end; it then
+   says how many URLs were not sent, so you can run it again with those.
 
 A site the app is not granted is refused, so the token cannot widen access.
 Each new site gets its own collection, named after the site and shared with

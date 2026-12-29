@@ -39,7 +39,7 @@ organization. For those the approval card is that confirmation: it shows what Go
 you choose **Allow**, Agnes confirms that one call to Google. Such a card always waits for a
 person. In **YOLO mode** Agnes answers Google's question for you. In **Auto mode** it does so when the
 action is not critical, such as reading a Gmail thread that holds a reply from outside your
-organization: the chat, and a schedule or a routine that waits for a reply, go on without a card.
+organization, or when you asked for exactly that action: the chat, and a schedule or a routine that waits for a reply, go on without a card.
 At **Always ask**, when Google asks to confirm an action that ran without a card, the action does
 not happen, and the agent's next try asks for your OK on a card. When Google asks to confirm a read,
 such as opening one spreadsheet, only that same read asks on a card from then on, not every read of
@@ -89,8 +89,11 @@ Under its sentence the card says in one line why it asks:
   step built on content from outside": see [How much agents may do without asking](agent-approvals.md).
 - "Auto mode would have allowed this, but its OK did not reach the agent in time": Auto mode
   allowed the step, but its answer was late, so the card asks you instead. Choose **Allow** to go on.
-- "Critical actions need your OK, except in YOLO mode for work you started yourself": the action is
-  one of the critical ones, such as sending an email or sharing with everyone.
+- "Auto mode stopped here to ask you: …": the action does not match what you asked for, or it looks
+  dangerous. The sentence says what does not fit. See
+  [How Auto mode decides](agent-approvals.md#how-auto-mode-decides).
+- "Critical actions need your OK, unless Auto mode is sure you asked for exactly this, or you use YOLO
+  mode": the action is one of the critical ones, such as sending an email or sharing with everyone.
 - "Google asks a person to confirm this, so it needs your OK": the action is
   not critical, but Google asked a person to confirm it, for example a Gmail search that reads mail
   from people outside your organization. It shows at **Always ask**; in Auto mode and YOLO mode

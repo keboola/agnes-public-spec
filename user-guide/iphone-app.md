@@ -630,10 +630,10 @@ The menu item shows the level in force. The levels are the same as on the
 web:
 
 - **Always ask**: every change waits for your OK.
-- **Auto mode**: ordinary actions run without a card, schedules too.
+- **Auto mode**: what you asked for runs without a card, schedules too. It asks when something does not fit.
 - **YOLO mode**: nothing waits for your OK, critical actions too.
 
-Critical actions, such as sending an email, ask at the first two levels. A level above the
+A critical action, such as sending an email, asks at **Always ask**, and in **Auto mode** when you did not ask for it. A level above the
 highest one your admin allows is greyed out with the reason. Switching to a
 less safe level asks you to confirm what it means and then asks for Face ID or
 your passcode; going back to a safer level needs no check. The level applies

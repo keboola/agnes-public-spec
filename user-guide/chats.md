@@ -201,9 +201,12 @@ missing, the cost is marked partial or unavailable. In a terminal,
 `agnes chat cost <conversation id>` shows the cost of your own conversation.
 
 If the agent reaches its monthly token cap or the conversation's run budget,
-the chat explains which budget was reached. The agent's owner can adjust it
-in the agent's boundaries or execution settings. An earlier partial answer
-does not mean the remaining work finished.
+the chat explains which budget was reached. To raise the monthly token cap,
+the agent's owner asks another agent, even a new one, because the agent itself
+cannot answer: **Ask Agnes to raise it** in the chat opens that request.
+To raise the agent's run budget, the owner asks the agent in a new topic; a
+workflow step can also have a budget of its own, set in the workflow. An earlier
+partial answer does not mean the remaining work finished.
 
 One answer can use a limited number of tool calls (an admin sets it; 50 by
 default). When an answer reaches that limit, the agent stops calling tools and
@@ -714,7 +717,7 @@ In a conversation you can only read, the **⋯** menu stays and offers **Copy**.
 
 ### Pointing at a table, artifact or person
 
-Type **@** in the message box to pick one of your agents, a table or an artifact you can see (and, for admins, a person). The pick goes into your message as plain text with its id, so Agnes knows exactly which one you mean. Asking a mentioned agent for something sends it a message; its answer arrives later in the same conversation. The agent you are talking to is not offered, and a conversation about an artifact offers no agents (one about a data app does). A conversation that read data as you can message only your own agents; the agent tells you when a mentioned agent cannot be reached from it.
+Type **@** in the message box to pick one of your agents, a table or an artifact you can see (and, for admins, a person). Keep typing to narrow the list; in each group, names that start with what you typed come first. Move with the arrow keys and choose with Enter or Tab, or click or tap a row; Escape closes it. The pick goes into your message as plain text with its id, so Agnes knows exactly which one you mean. Asking a mentioned agent for something sends it a message; its answer arrives later in the same conversation. The agent you are talking to is not offered, and a conversation about an artifact offers no agents (one about a data app does). A conversation that read data as you can message only your own agents; the agent tells you when a mentioned agent cannot be reached from it.
 
 ## Your conversations
 
@@ -892,6 +895,10 @@ Ask for the form you need and Agnes delivers it in one of these ways:
   also has a **Publish** action that
   turns it into a page with its own link. See
   [Artifacts](artifacts.md).
+- **From a terminal:** `agnes chat sessions files <conversation id>` lists the
+  files, `agnes chat sessions files save <conversation id> <path>` saves one to
+  your Library, and `agnes chat sessions files publish <conversation id> <path>`
+  publishes an HTML or Markdown file as an artifact.
 
 Each message also has a copy button, and code blocks can be copied on their
 own. A chart Agnes draws always appears as a picture, even when it

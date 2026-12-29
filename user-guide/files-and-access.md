@@ -363,6 +363,10 @@ Microsoft account yet.
 
 *(Technical example omitted from the public copy.)*
 
+Who can open a moved file follows the collection it lands in. A collection of
+yours left empty by the move is removed, unless it is a folder or a connection
+feeds it; the command says when it removed one.
+
 ### Count, average and group files and passages with SQL
 
 Ask your agent for a count, a list or an average over your files: how many files match

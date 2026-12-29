@@ -134,6 +134,8 @@ The question arrives in your Inbox under **Needs you**. Open it to see the quest
 - **Not me** passes the question to the next person likely to know. You are not asked it again.
 - **Dismiss** closes the question for everyone, for a question that isn't a real question or isn't worth keeping. An admin can reopen it.
 
+With your Slack account linked, the same question comes as a Slack message with **Answer**, **Not me** and **Dismiss**, see [answer in Slack](agent-topics.md). Merging questions worded alike and asking the Decision Owners stay here.
+
 When two questions are worded alike, you are asked only one of them and see the other underneath it, so a repeat never costs you an extra ask. A question you leave for a week closes on its own and may go to someone else later. `agnes memory asks list`, `show`, `answer <id> --answer "…" [--merge <question id>]`, `not-me` and `dismiss` do the same from the CLI.
 
 ### Business owners decide for their area

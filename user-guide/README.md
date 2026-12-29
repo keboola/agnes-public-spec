@@ -31,7 +31,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 
 - [Agents](agents.md): Build a named, focused agent over your own access — its role, the data and tools it may use, its schedule — and run it from chat, the CLI or the API.
 - [Creating an agent from chat](creating-agents-from-chat.md): Ask one of your agents to create a new agent for you, in your chat on the web, in Slack or in Teams.
-- [How much agents may do without asking](agent-approvals.md): Choose whether your agents ask before every action, only for critical ones, or never.
+- [How much agents may do without asking](agent-approvals.md): Choose whether your agents ask before every action, only when something does not match what you asked for, or never.
 - [Talking to an agent in one conversation](agent-conversations.md): Every conversation belongs to an agent. You have one lasting main conversation with each agent that keeps its full history, and topics next to it.
 - [Topics with an agent](agent-topics.md): Keep several topics with one agent, each with its own history, and let the agent post a result into the right one.
 - [Agents messaging other agents](messaging-agents.md): Let an agent send a message to another agent, yours or a colleague's, and get the answer back as a new message.

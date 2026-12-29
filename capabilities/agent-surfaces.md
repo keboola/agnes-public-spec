@@ -30,7 +30,8 @@ Agnes is one harness reached from many places. The same person, with the same ac
 - Optional slash commands: ask a question, start a fresh conversation, show active sessions.
 - Mention the app in enabled channels to get an answer in the thread; a channel can be bound to an agent, and each person who mentions it gets their own conversation with it.
 - Answers arrive as cards that fill in while written: formatted text, labelled fields, searchable Slack data tables, chart images, a single-number answer with its sources, and follow-up buttons usable only by the asker.
-- Slack conversations appear in the web chat list. Approvals and other interactive steps continue in the web via a link.
+- Questions that wait for a person can be answered in their own Slack direct message: a question from an agent, a workflow step, a memory question and a report waiting for a reply. A reply in the thread is sent as the answer only after the person confirms it, and an agent can never answer.
+- Slack conversations appear in the web chat list. Other approvals and other interactive steps continue in the web via a link.
 - Works over HTTPS webhooks or, for instances without a public address, over Slack's outbound Socket Mode; an admin switches between them in Instance settings without a restart.
 - The Slack app manifest is generated per instance, with the instance's own name and this server's address filled in.
 

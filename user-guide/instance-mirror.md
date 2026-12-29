@@ -83,13 +83,39 @@ every copy the source no longer lists.
 - `agnes admin mirror reset` deletes every copy and copies everything again.
   People and groups the mirror created stay.
 
+## Copying only coding sessions
+
+Another system can copy people's coding sessions without seeing anything else.
+Mint its service account a token with the scope
+`read:instance-mirror:client_sessions`. That token:
+
+- reads only sessions from Claude Code, Codex, Cowork and Antigravity, their
+  events and their sensitivity rating; Microsoft 365 Copilot chats, sessions
+  from an unrecognized client, Agnes chats, company memory, decisions and
+  session analysis stay hidden;
+- works also when super admin mode is on, without transcript access;
+- gets a session only once it is rated `normal` and the rating covered all of
+  it. A session with new content waits until it is rated again, and one with a
+  learning whose audience is not decided yet waits for that decision; a private,
+  restricted or erased session is never sent. A session that becomes ready is
+  sent about 5 minutes later.
+
+A token with this scope can only be minted for coding sessions; other kinds are
+refused. It is for a system that reads the export itself: another instance needs
+the full `read:instance-mirror` scope to run a mirror, and stops with an error,
+before it changes any copy, when its token is limited to coding sessions.
+
 ## Turning it on
 
 1. On the **source**, an administrator creates a service account, mints it a
-   token with the `read:instance-mirror` scope with **Mint token** on the
-   service account's page (`/admin/service-accounts/<id>`, which
-   `agnes admin service-account create` prints), and, when super admin mode is
-   on, grants the account transcript access. Minting needs your signed-in
+   token with the `read:instance-mirror` scope with
+   the REST API and `"scopes":
+   ["read:instance-mirror"]` (the id is on the account's page,
+   `/admin/service-accounts/<id>`, which `agnes admin service-account create`
+   prints; the **Mint token** dialog does not offer this scope). When super admin mode is on,
+   a token with that scope reads nothing, because a service account cannot be
+   given transcript access; to copy only coding sessions, mint
+   `read:instance-mirror:client_sessions` instead. Minting needs your signed-in
    browser session, so the CLI cannot mint the token.
 2. On the **target**, store that token:
    `agnes admin mirror token set --token-file <file>`.

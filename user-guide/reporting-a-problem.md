@@ -111,7 +111,13 @@ Admins set this up with
 agnes issue report "Revenue dashboard shows zero for June"
 agnes issue list
 agnes issue comment 42 "It happens in Firefox too."
+agnes issue comment 42 "Log attached." --attachment-count 1 --json   # prints the comment id
+agnes issue attach 42 <comment id> error.log
 ```
+
+`agnes issue attach` adds a file to a comment you wrote. Say how many files
+will follow with `--attachment-count` when you write the comment, then attach
+each one: a file added to a comment that announced none may never reach support.
 
 `--attach-doctor` on `agnes issue report` adds a summary of your CLI setup,
 never your token. `agnes issue --help` lists every command.
