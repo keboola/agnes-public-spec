@@ -18,6 +18,7 @@
 **Bring documents in**
 
 - Upload files in the Library or attach them to a chat. Supported documents include PDF, Word, PowerPoint, Visio, EPUB, HTML, RTF, Markdown, plain text and e-mail; images are transcribed by an AI model (on by default, an admin can turn it off); ZIP archives are unpacked into individual documents within size and count limits.
+- Uploads are limited per file, per request and per Collection; an administrator can change the Collection limit without a restart, and a refused upload says which limit it hit so a client can send the files in smaller batches.
 - Data files uploaded to a Collection (CSV, TSV, Excel, JSON, JSONL, Parquet) become SQL tables that follow the file's Collection access.
 - Scanned PDFs are read with OCR by default when the instance has a model credential; a file that cannot be read shows **Needs review** with the reason.
 - Connect document systems (see [data-connectors.md](data-connectors.md)). An administrator can connect SharePoint sites, libraries or folders, a Google Drive folder, a Confluence Cloud space, or Markdown documents from a selected branch of a public or private GitHub repository. Connected documents stay current on the sync schedule and keep an **Open in source** link to the original.

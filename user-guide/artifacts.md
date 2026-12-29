@@ -1352,13 +1352,15 @@ all. Ask your assistant to build the form and to summarise the answers.
 
 ### Mentioning people and linking to a comment
 
-Type `@` in a comment or reply on the review page and pick a name to
-**mention** that person. They get an email and a notice in Agnes with a
+Type `@` and the start of a name in a comment or reply on the review page, or in a reply in your Inbox, and pick
+the person from the list to **mention** them: click the name, or move with the arrow
+keys and press Enter or Tab. Escape closes the list. A name you never picked
+from the list notifies nobody. You can type a surname or a full name; case and accents do not matter. The people you mention get an email and a notice in Agnes with a
 link to your comment; if they have Artifact updates, that notice can
 come from their agent instead (see [Agents](agents.md)). You can only mention people who can read that comment:
 if comments are visible to everyone who can open the artifact, that is
 everyone with access; otherwise only Editors and the person who started the
-thread. The suggestions list offers an Agnes administrator only when they have access of their own (owner, shared with them or one of their groups, and for a private thread, at Editor level); an administrator you type in by hand is still accepted. To bring in someone else, share the artifact with them first.
+thread. The suggestions list offers an Agnes administrator only when they have access of their own (owner, shared with them or one of their groups, and for a private thread, at Editor level); an administrator named by email through the API is still accepted. To bring in someone else, share the artifact with them first.
 
 When someone replies in a comment thread you started or replied in, you may
 also get an email with their reply and a link to it, if your administrator has

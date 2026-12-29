@@ -142,7 +142,9 @@ crawl's own rules; see
 - **Not accepted:** old Office formats (`.doc`, `.xls`) and Outlook `.msg`.
   Save them as `.docx`, `.xlsx` or `.eml` first.
 - **Size:** up to 100 MB per uploaded file, 20 MB for a file attached in a
-  chat.
+  chat. The upload dialog sends large selections in groups of up to 100 MB
+  and 100 files. One Collection holds up to 20 GB of files by default; an
+  administrator can change that limit in the server configuration.
 - **Scanned PDFs:** an uploaded PDF that contains only page images has no
   text to search. Scan OCR is on by default when the instance has an AI model
   credential: the model reads the pages and

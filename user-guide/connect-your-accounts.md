@@ -183,8 +183,12 @@ they are not listed under **Needs you**:
 
 A service can limit how many calls it accepts, for example a daily quota.
 When it answers that it is limiting calls, a tool says the source "is
-rate-limiting calls" and when to try again. Until then Agnes answers
-from that limit without calling the service. The wait applies to the sign-in
+rate-limiting calls". If the service said when to try again, the tool names
+that time, and until then Agnes answers from that limit without calling
+the service. If it gave no time, the tool says so: the limit may be a daily
+quota shared by everyone on your instance, and trying again may not help until
+it resets. Agnes then waits a minute before it calls the service again,
+which doesn't mean the limit is over by then. The wait applies to the sign-in
 that hit the limit: on a connection with your own sign-in, other people are not
 held back; on a connection everyone shares, everyone waits. If it keeps
 happening, ask your administrator to check the service's usage limits.
