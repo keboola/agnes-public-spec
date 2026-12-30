@@ -354,8 +354,9 @@ connectors and group membership. To get a quick answer:
   if there was one.
 - Name the table, package, skill or page involved.
 - For CLI problems, run `agnes doctor`. It writes a support file
-  (`agnes-doctor-<timestamp>.md`) with passwords and tokens removed, which
-  you can attach.
+  (`agnes-doctor-<timestamp>.md`) that you can attach. It holds versions,
+  states, times and error codes. The text of earlier error messages is left
+  out, because it could hold a password.
 - The **Session & troubleshooting** section of your Settings
   shows account details an admin may ask for.
 

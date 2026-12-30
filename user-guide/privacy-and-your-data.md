@@ -243,7 +243,10 @@ after `#`, quotes around an id, a leading `-` and a `.jsonl` ending are fine:
 the id is read out of them. A line with no id at all, such as a heading, is
 ignored and a push run by hand notes it. A transcript that cannot be read while
 any session is marked private is held back too, because it could be a branch
-of a private session. Copies of private sessions and their branches are also
+of a private session. A branch is recognised through the conversation it was
+branched from, so if that middle conversation's file is gone from your computer
+(deleted, or its worktree removed before a push saw it), mark the branch itself
+private. Copies of private sessions and their branches are also
 removed while session export is off. `agnes push`, `agnes push --dry-run` and `agnes status`
 count the sessions they leave out and say why. Once the server has
 recorded the mark, it also refuses to keep an upload of that session, so a copy
