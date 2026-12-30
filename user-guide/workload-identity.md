@@ -119,6 +119,23 @@ Without a provider the account keeps the earlier behaviour: Agnes impersonates t
 service account with its own Google identity, which then needs the Service Account Token Creator
 role on it.
 
+### A view the instance itself cannot read
+
+Registering a table still uses the Google identity Agnes itself runs as. When only the
+dedicated account may read the view, that identity cannot see it, and Agnes reports this in
+up to three places:
+
+- Registering the view can answer with an error (`rebuild_failed`), or be accepted and fail in the
+  background. The view is registered either way.
+- `agnes admin register-table --dry-run` fails with "BigQuery access denied" and advises granting
+  the service account, meaning the instance's own, `roles/bigquery.dataViewer` on the dataset.
+- On Kubernetes, Tables shows the view as **Failed**, with Google's reason on
+  hover. Elsewhere the view stays **Pending**.
+
+None of this stops the app: its reads go to Google as the dedicated account and never use the
+instance's own identity. Do not follow the advice to grant the instance's own identity read access
+to the view; that is the grant the dedicated account exists to avoid. Judge by the read in step 6.
+
 ### What is refused
 
 With a provider set, only a request made by the app that runs as the account reads. These are

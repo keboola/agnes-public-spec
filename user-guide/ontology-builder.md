@@ -134,11 +134,12 @@ use them.
 | 6. Publish | `agnes admin ontology save <id>` | `admin_ontology_save` |
 | List saved versions | `agnes admin ontology versions <model>` | `admin_ontology_versions` |
 | Read one saved version | `agnes admin ontology version <model> <number>` (`--document` prints only the document) | `admin_ontology_version` |
+| Restore a saved version | `agnes admin ontology restore <model> <number>` | `admin_ontology_restore` |
 | Import a file | `agnes admin ontology import <id> <file>` | `admin_ontology_import` |
 | Delete a draft | `agnes admin ontology delete <id>` | `admin_ontology_draft_delete` |
 
 An agent publishes only when you say so, and in a chat it asks you first, by
-default, before it publishes or deletes a draft. Publishing changes what extraction
+default, before it publishes a draft, restores a saved version or deletes a draft. Publishing changes what extraction
 reads on its next pass; reading documents again is a separate step with its own
 price, as [What publishing changes](#what-publishing-changes) says.
 
@@ -146,7 +147,14 @@ Each publish that changes the ontology also keeps a numbered version of it, the
 latest 50 per ontology; publishing the same ontology again adds none. Reading the
 versions is available to an admin only, through the two rows above or
 the REST API, where `<model>` is the
-ontology's semantic model id or slug. Restoring a version is not available yet.
+ontology's semantic model id or slug.
+
+Restoring saves one of those versions as the live ontology again, as a new version, through
+`agnes admin ontology restore <model> <number>`, which asks first unless you pass `--yes`, or
+the REST API. It is the same step as publishing,
+so it changes what extraction reads on its next pass and leaves the documents already read as they are;
+the answer says how many they are and what a re-read would cost. A version whose name differs from the
+ontology's current name is refused.
 
 ## Advanced
 

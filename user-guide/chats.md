@@ -87,6 +87,14 @@ A few things in a conversation are worth knowing:
 - **Jumping between conversations.** Press **Ctrl+K** (**Cmd+K** on a Mac)
   on any page, also while you read an artifact, or choose **Search** in the navigation, and type part of a
   conversation's title to open it.
+- **The browser tab shows the state.** The tab's icon tells you how the
+  conversation open in that tab is doing, so you can work elsewhere and still
+  see it. While it is working, a thin colored line runs around the icon. A dot
+  appears when something happened: a pulsing yellow one when it needs your
+  answer or approval, green when it finished and red when it failed. Green and red go
+  away once you come back to the tab. A conversation that is not open in the
+  tab does not change its icon. Some browsers, such as Safari, may keep
+  showing the plain icon.
 - **Single-key shortcuts.** With the message box empty, press **Esc** to
   leave it; the next key can then be **/** to go back to the message box.
   Each **Esc** allows one shortcut, and any other key, a click or moving to
@@ -778,7 +786,22 @@ a table you made from it with **Spreadsheet to query** goes with it, and it is
 never saved to your Library; a file you picked from another conversation stays
 there. If a message you already sent uses the file, it stays in the
 conversation and a note says so; if removing it fails, the chip comes back. In a terminal,
-`agnes chat upload-remove <upload id>` deletes an upload no message has sent yet.
+`agnes chat upload-remove <upload id>` deletes an upload no message has sent yet,
+`agnes chat uploads` lists the files you uploaded with the conversation each came
+from, and `agnes chat upload-attach <upload id> --chat-id <conversation id>` adds one
+to another conversation of yours, as **From another conversation** does.
+
+**Asking for a file from an earlier conversation.** In a conversation of your own,
+you can say "use the spreadsheet I sent yesterday": the assistant finds the file you
+uploaded and attaches it, so you do not upload it again, and it can read files an
+earlier conversation of yours produced. It does this only in a conversation that is
+yours alone: in a shared conversation, a channel, a scheduled run or an agent that
+someone else owns, it says it cannot. A conversation that holds something the current
+one does not (it read data as you, your knowledge repository or SharePoint documents,
+or received knowledge only some groups may read) keeps its files, the ones you
+uploaded there included; open them in that conversation, or pick them yourself under
+**From another conversation**. A file another agent produced for a request this
+conversation made can always be fetched here.
 
 **Attaching an artifact.** Choose **Artifact** and pick from the list of
 artifacts you can open (the same ones as at Artifacts); the
@@ -898,7 +921,9 @@ Ask for the form you need and Agnes delivers it in one of these ways:
 - **From a terminal:** `agnes chat sessions files <conversation id>` lists the
   files, `agnes chat sessions files save <conversation id> <path>` saves one to
   your Library, and `agnes chat sessions files publish <conversation id> <path>`
-  publishes an HTML or Markdown file as an artifact.
+  publishes an HTML or Markdown file as an artifact. Inside a conversation the
+  assistant uses the same commands on your other conversations, with the limits
+  under **Asking for a file from an earlier conversation**.
 
 Each message also has a copy button, and code blocks can be copied on their
 own. A chart Agnes draws always appears as a picture, even when it

@@ -87,7 +87,10 @@ every copy the source no longer lists.
 
 Another system can copy people's coding sessions without seeing anything else.
 Mint its service account a token with the scope
-`read:instance-mirror:client_sessions`. That token:
+`read:instance-mirror:client_sessions`: in the **Mint token** dialog it is the
+kind **Read coding sessions**, and with **Someone else picks it up** the person
+who runs that system creates the token themselves (see Service
+accounts). That token:
 
 - reads only sessions from Claude Code, Codex, Cowork and Antigravity, their
   events and their sensitivity rating; Microsoft 365 Copilot chats, sessions

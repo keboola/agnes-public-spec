@@ -47,6 +47,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Properties on a revision](artifact-revision-properties.md): Attach a small map of your own fields, such as a kind or an owner, to each revision of an artifact or page.
 - [Review artifacts for clean-up](artifact-content-review.md): List the artifacts you can open with what helps decide what to keep, and move many of them to the trash at once.
 - [Sharing an artifact from the chat](artifact-sharing-from-chat.md): Ask the chat to share an artifact with a person or a group, change their role, and undo it.
+- [Apps and artifacts](apps-and-artifacts.md): What an app does that an artifact does not, and the other way round — who may build each, how each is shared, how each reads data, and what admins can do.
 - [Handing an artifact to someone else](artifact-ownership-offers.md): Offer an artifact you own to another person; it changes hands only when they accept, and you stay an Editor.
 - [Publishing an artifact on a schedule](artifact-scheduled-publishing.md): Let a nightly job or a CI pipeline publish a new version of the same artifact under a service account, so the link never changes and nothing depends on one person.
 - [Report actions: define your own action](report-actions.md): Let a report open a ready-made request to one of your agents, with your task and the reader's own numbers already written in.
@@ -93,6 +94,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Admin guide: importing Microsoft 365 Copilot conversations](admin-m365-copilot.md): Let Agnes learn from your people's Microsoft 365 Copilot chats the way it learns from Claude Code and Codex sessions. How to connect your Microsoft tenant with the provided app or your own app registration, how to limit who is imported and how often.
 - [Admin guide: Google MCP servers (Gmail, Calendar, BigQuery and more)](admin-google-mcp.md): How to create the Google OAuth client that Google's Workspace MCP servers accept, with "Use this client for an AI-powered agent" turned on, and connect Gmail, Google Calendar, Chat, Drive, Docs or Sheets; and what Google BigQuery needs instead.
 - [Admin guide: handing over a leaver's artifacts](admin-artifact-handover.md): Move the artifacts a deactivated person owns to someone else, and what stays the same and what needs setting up again.
+- [Admin guide: handing over a leaver's apps](admin-app-handover.md): See every app with its owner and sharing, find the apps a deactivated person still owns, and move them to someone else.
 - [Admin guide: serving your instance on your own domain](admin-custom-domain.md): How to move Agnes to an address on your organization's domain, what your DNS team and your operator each do, and what changes for your users.
 - [Admin guide: tables the auto-draft sweep cannot read](admin-semantic-drafter.md): Why the semantic auto-draft sweep skips some tables, and how to let it read them.
 - [Build the ontology](ontology-builder.md): The six steps of the guided ontology builder, what each one costs, and what publishing changes.

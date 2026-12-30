@@ -92,7 +92,7 @@ The changes apply without a restart.
 | `no_account` | No account has the assertion's email address. |
 | `account_inactive` | The account is deactivated. |
 | `invalid_email`, `email_domain_not_allowed` | The email address is malformed, or its domain is not in **Allowed email domains**. |
-| `not_a_person` | The email belongs to a service account. |
+| not a person | The email belongs to a service account. |
 
 ## Turn it off
 

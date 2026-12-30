@@ -56,6 +56,7 @@ Each writer only manages its own memberships, so a sync never removes admin-adde
 - CLI sign-in issues a personal access token valid for 90 days; any token is capped at one year. Tokens are stored only as hashes, shown once, individually revocable, and listed instance-wide for offboarding.
 - A token's **surface** narrows authority: a workspace or connector token behaves like the person's own analyst view (no admin reach, filtered by row policies even for admins); an unknown surface fails closed to the narrow one.
 - **Service accounts** for automations hold their own grants and tokens, can never sign in interactively, and can never be added to the Admin group.
+- A service account's token can be set up by an admin for one named person to create from their own sign-in (a **token pickup**, in preview): the admin decides what it may do, how long it lasts and until when the person may renew it, the value is shown only to that person, once, and no token outlives the renewal date.
 - Durable credentials can only be minted from an interactive session.
 
 ### Row and column access policies

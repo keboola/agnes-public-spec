@@ -31,10 +31,10 @@ You can rename an app later: owners, collaborators and admins choose **Rename…
 The description can use Markdown (bold, italics, links, lists); headings show as bold text, images are not shown, and cards in the list show the text without formatting.
 
 A good description is how people and agents find an app: search in
-Artifacts, or ask your agent, which searches names and
-descriptions. Apps live in Artifacts next to your pages:
-choose **Filter → Kind → App** to see only apps, the ones you own and the ones
-shared with you. **Filter → Where it runs** separates apps **In Agnes**, which Agnes runs,
+Apps, or ask your agent, which searches names and
+descriptions. Apps have their own page, separate from your artifacts
+([how they differ](apps-and-artifacts.md)): it lists the apps you
+own and the ones shared with you. **Filter → Where it runs** separates apps **In Agnes**, which Agnes runs,
 from **External** apps, which only point to somewhere else. An app's card shows a picture drawn from its name; its owner
 can replace it with a cover image under **Cover image** on the app's page.
 
@@ -58,8 +58,7 @@ Clicking a running app opens it in a new tab. An app that isn't published yet,
 has failed or is stopped opens its detail page instead, and the row's **⋯**
 menu always reaches it (**Open settings** for owners, **Open details** for
 everyone else). On the detail page you open the app and, as its owner, deploy,
-stop it, read its logs and change who can see it. If Artifacts is turned off
-on your instance, apps have their own Apps page instead.
+stop it, read its logs and change who can see it.
 
 An app that runs as a service account (see *Running an app as a service
 account* below) is a service app. It does a job for the instance, so admins
@@ -140,7 +139,7 @@ instruction, so a row cannot make the conversation publish the app or change its
 You choose who can open an app: **Private** (only you and the people you add
 as collaborators), **Groups**, or **Everyone**. As
 the owner, change it from the app's detail page (reached from its row in
-Artifacts), or ask Agnes in chat.
+Apps), or ask Agnes in chat.
 
 **Copy link** in the Share dialog copies the app's address and confirms who can
 open it today, from the saved sharing: the owner (named, unless that is you),
@@ -315,6 +314,14 @@ label picker suggests both. From a terminal use `agnes app label`, and from an
 agent the `data_app_label` tool.
 
 While your administrator has this switched off, apps cannot be labelled.
+
+## Tags on apps
+
+**Tags** are public: everyone who can open an app sees its tags, unlike your private
+labels. The app's owner, a collaborator or an Administrator changes them in the
+app's details under **Tags**. A tag is trimmed and lower-cased, 1 to 40 characters, and an app holds at most 20. From a
+terminal use `agnes app tag SLUG --add finance`, `--remove` or `--clear`, and
+`agnes app list --tag finance` to find apps; from an agent the `data_app_tags` tool.
 
 ## Putting an app in a space
 
@@ -861,7 +868,7 @@ else can create an app with that slug; a linked app is only hidden, and the app 
 it until you restore it, and its drafts are deleted. **Delete permanently** removes
 the app as described under Collecting data below.
 
-Only the owner and admins see an app in trash, in the Trash view of Artifacts (admins also
+Only the owner and admins see an app in trash, in the Trash view of Apps (admins also
 see it in Admin → Apps, marked "In trash"). **Restore from trash** on the app, or
 **Restore** in the list's ⋯ menu, brings it back as it was, with its code, settings, collaborators and
 sharing. A hosted app that was running comes back stopped; deploy it to start it again, and a
@@ -1599,7 +1606,7 @@ are not opens, and the app itself is not told anything.
 The Usage section shows the number of opens, how many different people opened
 the app, when it was last opened, a day-by-day count and who opened it. Only
 the owner, collaborators and admins see these numbers, and the same two numbers appear on the
-app in the Artifacts list (turn on the **Opens** column under **Display**). Agnes keeps one counter per app, day and person, not
+app in the Apps list (turn on the **Opens** column under **Display**). Agnes keeps one counter per app, day and person, not
 a log of every visit, and deletes the counters with the app. Turning tracking
 off stops counting and keeps what was already counted. Tell the people who use
 your app that opens are recorded under their name while it is on.
@@ -1607,7 +1614,7 @@ your app that opens are recorded under their name while it is on.
 Unless your administrator has turned off **Count opens of artifacts and apps**, Agnes
 counts the opens of every hosted app, whether or not usage tracking is on, and
 everyone who can see an app sees its number of opens and of different people in
-Artifacts (or on the Apps page). Usage tracking then decides only whether
+Apps. Usage tracking then decides only whether
 names are kept: **Who opened it** lists only opens counted while tracking was on,
 so nobody is named for opening an app whose tracking was off.
 

@@ -240,6 +240,10 @@ your user folder and upgrades itself there.
   tables). `agnes query` runs those on the server automatically. Seeing no
   local copy for them is normal.
 - `agnes diagnose` checks your setup and points out what's wrong.
+- If a command says the local database was written by a newer DuckDB, run
+  `agnes pull`. It rebuilds the database from the tables you downloaded and
+  keeps the old file next to it, in `user/duckdb/`. Tables you created in it
+  yourself are only in the kept file, which DuckDB 2 can open.
 - If the data is out of date for everyone, not just you, the problem is on
   the server side. Tell an admin which table is affected and when you expected
   it to update.

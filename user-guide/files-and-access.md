@@ -298,7 +298,12 @@ See [Which read model to choose](admin-sharepoint.md#which-read-model-to-choose)
 A document or image you attach to a chat is used in that chat. Agnes
 also keeps it in your Library as a private one-file item, so you can search
 it later; nobody else sees it until you share it. A spreadsheet or other data
-file you attach stays in the chat only.
+file you attach stays in the chat only, until you, or the assistant in another
+conversation that is yours alone, add it to that other conversation too. Nobody
+else's conversation can reach it, and a shared conversation, a channel or a
+scheduled run cannot either. The assistant does not carry a file out of a
+conversation that holds something the other one does not, such as data read as you
+or SharePoint documents.
 
 A file the agent saves to the Library, and a document published as an
 artifact, are new copies with their own access. Whoever saves or publishes

@@ -84,7 +84,18 @@ laptop are not uploaded.
 `agnes push` also uploads sessions that ran in a git worktree of your
 workspace's repository, for example when a tool starts each session in its own
 worktree. The same export policy, private marking and secret removal apply to
-them.
+them. A worktree with its own settings keeps them: when it is bound to another
+profile or server, its sessions are left to that workspace's own push, and when
+its export policy is off or its own private list names a session, that session
+is not uploaded. A worktree bound to another profile is left alone even when that
+profile uses the same server, because a profile is another sign-in. A transcript that Claude Code filed under your workspace's
+folder name but that ran in another existing folder (two folders such as
+an instance setting and `client-a` share one folder name there) is not uploaded either.
+One without a recorded folder, one from a workspace you renamed together with
+its Claude Code history folder, and one that recorded a container path are
+uploaded as before. When the recorded folder has your workspace's folder name
+but no longer exists, `agnes push` cannot tell whose session it is: it holds it
+back and says so.
 
 The server accepts at most 50 MiB per session. A longer session is not left
 out: `agnes push` uploads a shortened copy in which long pieces of text are cut
@@ -217,7 +228,24 @@ administrator has turned that on:
 
 That session is then skipped by every later `agnes push`, from any of your
 workspaces on this computer and also after you switch your default workspace,
-and the Claude Code status bar shows it is private. Once the server has
+and the Claude Code status bar shows it is private. The mark also covers the
+session's subagent transcripts and any session forked or branched from it, and
+their own children, in Claude Code and in Codex; copies of them uploaded before
+you marked it are removed. `agnes collab promote` refuses them too. A session marked while `agnes push` is running is not sent by
+that push, and a copy it already sent is removed before it ends. If a private
+list on your computer cannot be read (for example because an editor saved it
+as UTF-16, or a line looks like a damaged session id), `agnes push` uploads no session until the file is fixed, still
+removes copies of private sessions, says so when run by hand, and `agnes status`
+and the status bar show "private list unreadable"; `agnes collab promote` shares
+no session until then. The ids on the list that can be read still keep their
+sessions home and their server copies are still removed. In a list, a comment
+after `#`, quotes around an id, a leading `-` and a `.jsonl` ending are fine:
+the id is read out of them. A line with no id at all, such as a heading, is
+ignored and a push run by hand notes it. A transcript that cannot be read while
+any session is marked private is held back too, because it could be a branch
+of a private session. Copies of private sessions and their branches are also
+removed while session export is off. `agnes push`, `agnes push --dry-run` and `agnes status`
+count the sessions they leave out and say why. Once the server has
 recorded the mark, it also refuses to keep an upload of that session, so a copy
 sent by an older Agnes CLI or from another computer is not stored. This
 needs a server that keeps its app data in PostgreSQL, the usual setup. Marking a session private also removes
@@ -271,7 +299,8 @@ agnes mark-private
 ```
 
 From a terminal outside the session, `agnes mark-private --session <id>` does
-the same for the session id you give it. As in Claude Code, a copy that was
+the same for the session id you give it, also in the `codex-<id>` form the
+upload ledger shows, and in capital letters. As in Claude Code, a copy that was
 already uploaded is removed, and its content is erased from the live session
 telemetry of it.
 
