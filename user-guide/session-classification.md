@@ -92,9 +92,8 @@ when it is restricted or to be erased.
 
 You can download each of your own sessions at any time with **Download** on
 its row, also while it is in the queue. A note above the table counts the
-sessions of the page that are in the queue. A session that came over telemetry can be
-downloaded only when your administrator turned telemetry download on; a row
-without a file says **No file on the server**.
+sessions of the page that are in the queue. This includes a session that came over
+telemetry. A row without a file says **No file on the server**.
 
 ## Report a wrong rating
 

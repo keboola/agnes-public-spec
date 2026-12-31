@@ -11,14 +11,14 @@ The numbers describe size and pace only; they do not reveal how the product is b
 | Data and document connectors | 12 |
 | Web application pages | 283 |
 | User documentation pages | 137 |
-| Automated test files | 5,693 |
+| Automated test files | 5,698 |
 | Formal models | 22 |
 | Months in development | 9 |
-| Commits on the main line | 62,413 |
-| Merged pull requests, last 30 days | 2,065 |
+| Commits on the main line | 62,486 |
+| Merged pull requests, last 30 days | 2,043 |
 | Active contributors, last 90 days | 30 |
 | Versioned releases, last 90 days | 59 |
-| Main-line builds, last 30 days | 1,179 |
+| Main-line builds, last 30 days | 1,170 |
 
 ## What each number means
 
@@ -28,7 +28,7 @@ The numbers describe size and pace only; they do not reveal how the product is b
 - **Data and document connectors.** Built-in source connectors for warehouses, lakehouses, issue trackers, document systems and MCP servers. Each one feeds the same governed catalog, so access rules and audit apply to all of them alike.
 - **Web application pages.** Distinct pages of the web application, each built from a shared set of page archetypes so pages of one kind look and behave alike.
 - **User documentation pages.** End-user and admin guide pages shipped inside every instance and kept in step with the product in the same change that alters behaviour.
-- **Automated test files.** Test files across the server (4,397), the web application (1,217) and the native clients (79). Server and web application tests run automatically on proposed changes before they merge; native-client tests run automatically when native-client code changes.
+- **Automated test files.** Test files across the server (4,402), the web application (1,217) and the native clients (79). Server and web application tests run automatically on proposed changes before they merge; native-client tests run automatically when native-client code changes.
 - **Formal models.** Formal specifications of concurrency- and safety-critical protocols (agent runs, sharing, approvals, payments), model-checked in addition to tests.
 - **Months in development.** Time since the first commit (2026-03). The product has been built continuously, not assembled for a launch.
 - **Commits on the main line.** Total commits reachable from the main line. Indicates the volume of reviewed change behind the current product.

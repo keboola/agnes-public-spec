@@ -3060,7 +3060,7 @@ These are estimates from one measured instance of about 370,000 files. Watch the
   lists the ones that need attention on the **Topic Findings** tab of
   Improvement: work there succeeds much less often than elsewhere, people
   keep running into knowledge nobody wrote down, or people keep teaching or
-  correcting the assistant. With the `brain_home` switch on, this list is the
+  correcting the assistant. With the Brain on, this list is the
   **Findings** tab of Admin › Brain and Health & impact is
   its **Health** tab; Improvement no longer shows either, and their old links
   open the Brain tabs. A finding closes itself once the problem has

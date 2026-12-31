@@ -187,7 +187,7 @@ again**, while the others still show. Messages are not searched when you chose
 **Don't remember** in your memory settings or personal memory is off on your
 instance; quick search then says so under **Messages**.
 
-Where the new Brain menu is on, quick search also finds what the Brain holds
+Where the Brain is on, quick search also finds what the Brain holds
 under **Brain**: matching topics first, then decisions, metrics, terms and
 memory, up to three of each, each row named by its kind, and Brain pages. It
 searches only what you may read, the same as the search on Brain › Overview,
