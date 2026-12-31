@@ -307,6 +307,8 @@ upload ledger shows, and in capital letters. As in Claude Code, a copy that was
 already uploaded is removed, and its content is erased from the live session
 telemetry of it.
 
+A fork or a child of a private session is private too, also when it ran in another folder, a git worktree or a sibling worktree: `agnes push` and `agnes collab promote` read the private lists in the folders of every session in the chain, but a folder that no longer exists on this computer adds nothing, so a mark that lived only there is not seen, and a parent whose transcript is gone from this computer adds nothing either (one that exists but cannot be read stops `agnes collab promote`, which names the file).
+
 ### Keep a session or a chat stored but readable only by the people in it
 
 When your administrator has turned on session sensitivity, Agnes scores each

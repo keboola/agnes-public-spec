@@ -209,7 +209,8 @@ table, so it can carry an access policy and is never copied to laptops; a later
 upload replaces its data. Add it to a data package so people can see it. Each
 file may be at most **Largest uploaded table file** on
 Instance settings (2 GiB by default); split a bigger
-table into several files.
+table into several files. Files with Brotli compression are refused; save them
+with Snappy or Zstandard compression.
 
 A table that came from a spreadsheet or CSV uploaded to a collection belongs
 to that file. It cannot be unregistered or moved to another source on Tables;
@@ -705,7 +706,14 @@ compute anything, so this step pays off quickly.
   --interval 24`.
 - **Semantic layer health.** Semantic layer shows
   how complete and healthy the definitions are, for example which sources
-  are still missing metrics or a glossary, and whether any sync failed. Tables
+  are still missing metrics or a glossary, and whether any sync failed.
+  **Missing** means there is nothing yet. **Not linked** means the content is
+  already in Agnes but is not tied to that source: open the cell to see
+  what it found and the next step. For a Snowflake or Databricks semantic
+  source, choose **Link the source**, tick **Link to the … connection** and
+  save, or run `agnes admin semantic source update <id> --connection
+  <connection-id>`. For metrics, register the tables they read. Glossary terms added by hand belong to no source and need no
+  link. Tables
   the auto-draft sweep cannot read are covered in [Admin guide: tables the
   auto-draft sweep cannot read](admin-semantic-drafter.md).
 - **What analysts see.** Semantic layer is the page

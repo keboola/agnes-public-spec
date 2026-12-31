@@ -20,7 +20,7 @@ To go straight to a list, open All metrics or All glossary. With metric governan
 The metric catalog and certified queries show **Deleted user** for a saved
 user reference whose account has been removed.
 
-You see a metric when you can read every table it uses. A metric that names no table shows only when you can read the semantic model that declares it; if one is missing, ask an admin to share the model or a Data Package that contains it. A metric an admin defined directly, with neither a table nor a model, is visible to everyone.
+You see a metric when you can read every table it uses. If its semantic model has been shared with particular groups, you also need access to that model, so a draft definition shared with a test group shows only to that group and to admins. A metric that names no table shows only when you can read the semantic model that declares it; if one is missing, ask an admin to share the model or a Data Package that contains it. A metric an admin defined directly, with neither a table nor a model, is visible to everyone.
 
 Click a metric in the metric list to open it. Depending on how it was defined, you'll see:
 

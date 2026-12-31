@@ -771,7 +771,7 @@ message; the bottom group sets something up:
 | Upload files | Data exports (CSV, Parquet, Excel), screenshots, PDFs, Word, PowerPoint, text and Markdown files. Pick several at once; each lands in the conversation the same way as dropping it on the message box. Rename a CSV saved as `.txt` to `.csv` first; save old `.xls` files as `.xlsx` or CSV. | 20 MB each |
 | From another conversation | Reuse a file you already uploaded in another conversation. | — |
 | Artifact | A published document you can read — a report, a dashboard, a write-up — for Agnes to read with your next message. Only where your instance has Artifacts turned on; see [Artifacts](artifacts.md). | 5 per message |
-| Spreadsheet to query | A CSV, Parquet or `.xlsx` file Agnes should query like a table. **Query it like a table** is ticked; untick it to just attach the file, and optionally name the table. Whole numbers in a CSV too large for a 64-bit integer keep their exact value. Excel columns with data but no heading get a generated name. The upload confirmation names any Excel columns loaded as text because they contain mixed types. | 20 MB |
+| Spreadsheet to query | A CSV, Parquet or `.xlsx` file Agnes should query like a table. **Query it like a table** is ticked; untick it to just attach the file, and optionally name the table. Whole numbers in a CSV too large for a 64-bit integer keep their exact value. Excel columns with data but no heading get a generated name. The upload confirmation names any Excel columns loaded as text because they contain mixed types. A Parquet file with Brotli compression is attached but not loaded as a table; save it with Snappy or Zstandard compression first. | 20 MB |
 | Skill, agent or plugin | A packaged skill, agent or plugin (ZIP or `.skill`). It goes to Plugins, private to you unless you choose to share it. | 50 MB |
 | Connections | See which services Agnes can use for you, and connect more. In an agent's conversation it reads **Connect a service** and connects one to that agent. Only where connections are turned on. | — |
 
@@ -802,6 +802,23 @@ or received knowledge only some groups may read) keeps its files, the ones you
 uploaded there included; open them in that conversation, or pick them yourself under
 **From another conversation**. A file another agent produced for a request this
 conversation made can always be fetched here.
+
+**What the assistant reads of your other conversations.** The same rule holds
+for what was said in them. In a conversation that is yours alone, the assistant can
+list your conversations and read one (`agnes chat sessions`, `agnes chat transcript`,
+`agnes chat conversations`, `agnes chat topics`), and read your agents' runs and
+their transcripts, your notifications and the session files you uploaded. A shared
+conversation, a channel, a Slack or Teams thread, a conversation someone else has
+driven and a scheduled, webhook or agent-API run cannot read your other conversations,
+their runs or your notifications: someone else in a shared conversation cannot ask your
+agent to read them. A conversation that holds something the current one does not keeps
+its messages, title and runs too. A list leaves those conversations out and says that
+some were left out. It reads on to fill its page, so a page can come back empty with a
+note on how to see the next one. A copy of a conversation, such as a topic continued from it, holds
+everything its source held. The conversation itself, conversations delegated from it and runs
+it started stay readable; an agent's own scheduled runs still see its other topics as
+under [Agnes knows its other topics](agnes-beside-the-page.md), and you
+read everything yourself in Agnes or with your own sign-in or token.
 
 **Attaching an artifact.** Choose **Artifact** and pick from the list of
 artifacts you can open (the same ones as at Artifacts); the

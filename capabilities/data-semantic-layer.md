@@ -48,7 +48,7 @@ Models are stored in the open, vendor-neutral Apache Ossie semantic model format
 **Keep the layer honest**
 
 - Report an answer that looks wrong from the chat ("flag it as a semantic-layer issue") or the CLI; the report carries the question, SQL, metric and comment and goes to admins for review. The agent asks before filing.
-- Admins see per-source sync status and counts, orphaned definitions from removed connections, coverage gaps (tables without metrics or glossary), and layer health.
+- Admins see per-source sync status and counts, orphaned definitions from removed connections, coverage gaps (tables without metrics or glossary), definitions that exist but are not linked to their source, and layer health.
 - Imported models are read-only in Agnes; the source system stays the owner, and a sync prunes only the definitions that source itself contributed.
 
 **In preview** (off unless an admin enables metric governance or the related option):

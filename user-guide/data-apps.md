@@ -32,7 +32,14 @@ The description can use Markdown (bold, italics, links, lists); headings show as
 
 A good description is how people and agents find an app: search in
 Apps, or ask your agent, which searches names and
-descriptions. Apps have their own page, separate from your artifacts
+descriptions. `agnes search`, your agent's `knowledge_search` and the quick
+search ("Ask or search") also find apps, next to documents, memory and tables:
+a hit is labelled as a data app and opens the app's page. They match the name,
+the address words, the public tags and the description, and show only apps you
+can open, the same ones your Apps page lists; an Admin finds there the apps
+they own, collaborate on or were granted, not every app on the instance. Your
+private labels are never searched, and owners' names and emails are not
+searched either (filter the Apps page for those). Apps have their own page, separate from your artifacts
 ([how they differ](apps-and-artifacts.md)): it lists the apps you
 own and the ones shared with you. **Filter → Where it runs** separates apps **In Agnes**, which Agnes runs,
 from **External** apps, which only point to somewhere else. An app's card shows a picture drawn from its name; its owner
@@ -237,6 +244,32 @@ receives that account's credentials, only the rows: an app's code gets
 exactly the rows the person viewing it may read, so publish Viewer apps only
 from authors you trust. An admin viewing Agnes as someone else cannot
 open such an app's data in that person's name.
+
+## Asking for access to an app
+
+If someone sends you a link to an app that is not shared with you, the page says
+so and offers a **Request access** form with an optional message. The request
+goes to the app's owner. If the owner has not answered within four hours, or has
+been deactivated, the app's collaborators are told too. You hear back in your
+Inbox, and a decline is sent once, without the name of whoever decided.
+
+The owner, any collaborator and any Admin can answer. Open **Access requests** on
+the app's page, or the notice in the Inbox, and choose **Approve** or
+**Decline**. Approving makes that one person a viewer of the app. It never makes
+them a collaborator and does not share the app with a group. Making the app
+private again removes every viewer added this way. A linked app does not take
+requests, because the service that runs it decides who can open it.
+
+An app that reads data as its owner (or a service account) shows everyone who
+opens it the same data. Approving such a request asks you to confirm that the
+person will see data as you. An app that reads data as each viewer needs no
+confirmation, because the person only sees what they could already read.
+
+From a terminal, `agnes app request-access <slug> [--message ...]` sends a
+request, `agnes app access-requests list` shows the ones waiting for you, and
+`agnes app access-requests approve <id> [--confirm-owner-data-access]` or
+`... decline <id>` answers one. An agent can do the same with the
+`data_app_access_requests` and `data_app_access_request_decide` tools.
 
 ## Working together on an app
 

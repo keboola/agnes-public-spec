@@ -186,6 +186,15 @@ client's — one CLI can serve them all. Each instance gets a *CLI profile*: its
 own sign-in, its own workspace folder, and its own plugins. The setup you
 already have is the `default` profile and keeps working as it is.
 
+The CLI itself is one program for all profiles, so only the `default` profile's
+instance decides in the background which build of it you run (the Python one or
+the Go one). Automatic runs for another profile never change it; running
+`agnes self-upgrade --profile acme` yourself follows that profile's instance.
+
+If a power cut or a killed process ever leaves you without a working `agnes`
+in the middle of such a switch, run the install command from Home on your
+server once: `curl -fsSL https://your-agnes.example.com/cli/install.sh | bash`.
+
 Inside a workspace, every `agnes` command talks to the instance that workspace
 was set up for, so you and Claude Code never mix two instances by accident. If
 a command would use one instance's workspace while signed in to another, the
@@ -434,6 +443,16 @@ automatically when a Claude Code session starts or ends in that folder:
   in the background and the new version takes effect from your next command.
   On a CLI profile other than `default`, it only tells you once that a new
   version is available; run `agnes self-upgrade` to install it.
+- **The agnes client written in Go** (being tested) comes inside the same
+  package, with the same install and update commands. Once an admin turns on
+  the `go_client_downloads` feature switch, your next `agnes self-upgrade`
+  (or the update at session start) replaces the Python CLI by the Go program
+  under the same name `agnes`; sign-in, settings and workspaces stay. If it
+  does not start, the Python CLI you had stays. If the admin turns the switch
+  off again, the next update puts the Python CLI back. A CLI installed before
+  this existed needs two updates to get there. Over plain `http://` to another computer it never
+  updates itself; reinstall it from Home, or use the server's https address. `agnes --version` says `agnes-next`
+  for the Go program and `agnes` for the Python CLI.
 - **Also at session start,** Agnes checks how the last updates went. If
   something needs attention, such as a step that failed in two updates in a
   row or a token that's about to expire, Claude tells you. Otherwise it stays
@@ -455,7 +474,15 @@ mark a session in any of your projects. What is uploaded and why is explained in
 
 Put your personal instructions for Claude in `.claude/CLAUDE.local.md`. The
 workspace's main `CLAUDE.md` is rewritten by updates, but your local file is
-kept.
+kept. When you changed `CLAUDE.md` or another file Agnes manages, the update
+first copies your version to `<name>.bak.<timestamp>` and keeps that copy. Where
+Agnes cannot keep its record of what it wrote (for example a read-only config
+folder), it also keeps a copy each time the server's version of the file changes,
+and the update says so once. A `CLAUDE.md`, `settings.json` or other managed file
+that is a link to a place outside the workspace is not updated at all: the update
+names the link in one line; replace the link with a regular file to get updates
+again. When a file cannot be updated without losing your text, `agnes update` says
+which one and ends with an error, so you can fix it and run it again.
 
 ## Keeping it healthy
 

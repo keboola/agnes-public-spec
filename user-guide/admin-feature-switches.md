@@ -37,6 +37,19 @@ to remove the variable first.
 Every read and change is in the audit log. When a group's ability let the
 person in, the row says so (`via_ability`).
 
+## Handing out the Go client
+
+`go_client_downloads` (off by default) lets this server hand out the agnes
+client written in Go, so those clients update themselves from it. Off, the
+server lists and serves no Go client and no Go client updates; the Python
+CLI is not affected. On, a CLI that people installed with uv (the install
+script, or `uv tool install`) updates itself to the Go program of its system
+at its next update, and the install script installs it; a system the server
+has no Go program for, and Alpine Linux, keep the Python CLI. Turn it off to
+stop a bad release at once: at its next update every installed Go program goes
+back to the Python CLI, and sign-in, settings and workspaces stay as they
+are.
+
 ## From the CLI (technical)
 
 ```bash

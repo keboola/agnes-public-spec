@@ -11,7 +11,7 @@ Agnes hosts small web applications next to the organization's data: interactive 
 - **Collaborators**: people or groups an owner adds with edit rights.
 - **Agents**: read what an app shows, call actions it declares, add rows to its tables and act on its screen, within the app's and the agent's limits (in preview).
 - **Admins**: see every app, bind apps to service accounts, set sizes, transfer ownership and remove unused apps.
-- **External systems**: receive signed webhook alerts; apps hosted elsewhere can be listed ("linked") so people find them in Agnes.
+- **External systems**: receive signed webhook alerts; apps hosted elsewhere can be listed ("linked") so people find them in Agnes. Apps appear in the combined search next to documents, memory and tables, for the people who can open them, found by name, description and public tags.
 
 ## What you can do
 
@@ -49,6 +49,7 @@ Agnes hosts small web applications next to the organization's data: interactive 
 | Viewer | Only what each person may see; row-level rules apply to them personally. |
 | Service account (in preview) | What the bound service account may see; the app keeps running when its builder leaves. Only an admin binds or unbinds it. |
 
+- A person who opens an app that is not shared with them can request access from the page that refused them. The owner is told at once, collaborators only if the owner has not answered within four hours or has left, and any of them or an admin can approve (the person becomes a viewer of that app only) or decline. Approving an app that reads the owner's data asks for an explicit confirmation first.
 - Before an owner-identity app is shared broadly, Agnes asks for confirmation, names the data packages that carry row-level rules, and records the confirmation in the audit log; it never switches the identity by itself. Adding a collaborator to an app that reads the owner's (or a service account's) data also asks the owner to confirm first.
 - Owner and viewer apps stop reading data while their owner's account is deactivated, until it is reactivated or the app is transferred. Where BigQuery reads as each person, a viewer app receives rows, never the person's cloud credentials.
 - Keep related apps together in a Space, the same place that groups artifacts: on the Apps page each Space shows as a folder that narrows the list to its apps. Putting an app in a Space never changes who can open it; a person who can open the Space but not an app sees only a count, never its name.

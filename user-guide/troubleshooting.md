@@ -353,10 +353,10 @@ connectors and group membership. To get a quick answer:
 - Say exactly what you tried and what you saw, including the error message
   if there was one.
 - Name the table, package, skill or page involved.
-- For CLI problems, run `agnes doctor`. It writes a support file
-  (`agnes-doctor-<timestamp>.md`) that you can attach. It holds versions,
-  states, times and error codes. The text of earlier error messages is left
-  out, because it could hold a password.
+- For CLI problems, run `agnes doctor`. It says what is wrong and what to do,
+  and writes a support file (`agnes-doctor-<timestamp>.md`) that only you can
+  read. The file holds only fixed words, numbers, times, versions and known
+  routes, never a name, a message or a secret, so you can attach it as it is.
 - The **Session & troubleshooting** section of your Settings
   shows account details an admin may ask for.
 

@@ -135,7 +135,8 @@ crawl's own rules; see
   EPUB, HTML, RTF, Markdown, plain text and e-mail (`.eml`; attachments
   inside an e-mail are skipped).
 - **Data:** CSV, TSV, Excel (`.xlsx`, `.xlsm`), JSON, JSONL and Parquet
-  become tables.
+  become tables. A Parquet file with Brotli compression is not accepted;
+  save it with Snappy or Zstandard compression first.
 - **Images:** PNG, JPEG, GIF and WebP.
 - **Archives:** a ZIP file is unpacked, and each supported file inside it
   becomes its own document (up to 1,000 files and 1 GB unpacked).
@@ -303,7 +304,9 @@ conversation that is yours alone, add it to that other conversation too. Nobody
 else's conversation can reach it, and a shared conversation, a channel or a
 scheduled run cannot either. The assistant does not carry a file out of a
 conversation that holds something the other one does not, such as data read as you
-or SharePoint documents.
+or SharePoint documents. The same holds for the messages and titles of your
+conversations: the assistant reads another of your conversations only from one that
+is yours alone and already holds the same.
 
 A file the agent saves to the Library, and a document published as an
 artifact, are new copies with their own access. Whoever saves or publishes

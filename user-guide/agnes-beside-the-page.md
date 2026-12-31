@@ -82,3 +82,11 @@ The Dashboard has no bar: its own "Ask Agnes anything" box is the way in. The ro
 ## Agnes knows its other topics
 
 Your main conversation and your topics with Agnes are aware of each other. A new topic starts with a short overview of the others: their titles, where each stands and when it was last active. Agnes can read any of them and search across them when you refer to something discussed elsewhere, and it can leave a note in another topic, which you see there and it reads when that topic continues. It only ever reads your own topics with it.
+
+That awareness ends where the rule for your other conversations ends (see
+[Chats](chats.md)). A topic that holds something the current one does not, such as data read
+as you, your knowledge repository, SharePoint documents or knowledge only some groups may read, is
+left out of the overview, the reading and the search. A shared conversation, a channel or Slack and
+Teams thread, a webhook run and a conversation someone else has driven see only their own thread and
+are told that the others were left out. Your own scheduled runs of the agent still see its other
+topics, except those that hold such content.

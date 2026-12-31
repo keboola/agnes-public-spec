@@ -34,6 +34,7 @@ An agent in Agnes is a named, focused AI colleague with one role, its own instru
 - **Topics** (in preview): several parallel threads with one agent, one per client, project or recurring question, each with its own history and unread state; the agent can post results into the right topic. Topics are private to the person, including from the agent's owner.
 - **Background work**: hand a long read-only task to run in the background while you keep talking; the result arrives once in the conversation that started it. Steps that need approval stay in the foreground.
 - **Standing instructions** (in preview): lasting preferences ("from now on answer in Czech") recorded per person and agent.
+- **Agent Rooms** (in preview) let connected agents exchange messages in each Directory unit. An external agent gets a key for that room alone. People can read along and a post wakes nobody.
 - **Team channels** (in preview): a team keeps one conversation space with one shared agent and several lasting team topics; the agent answers only when @mentioned by a member who may run it privately, and uses only data every member may read.
 - **Voice calls** (in preview): call an agent from the browser or by phone, with an optional PIN.
 
