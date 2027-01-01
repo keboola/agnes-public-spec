@@ -386,7 +386,8 @@ An owner can give an agent a place beyond the default:
   accountability nor access: the owner still answers for it, and the unit's
   people cannot use it.
 - **A backup**: a colleague who answers for it when the owner cannot (a
-  question the agent asked its owner is handed to them), and who is offered first when the owner leaves. When the backup's account is
+  question the agent asked its owner is handed to them, unless the agent had
+  read the owner's Personal Knowledge Repository), and who is offered first when the owner leaves. When the backup's account is
   deactivated they stop being the backup of every agent, and the agent's page
   shows **No backup** until the owner names another.
 

@@ -24,7 +24,9 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Proposing who a data package is shared with](package-access-proposals.md): How members of a data package's owner group propose the groups it should be shared with, and what happens to the proposal.
 - [Connecting your Google account for BigQuery](connect-bigquery-account.md): Connect your own Google account once, so BigQuery shows you exactly what your account may see.
 - [Metrics, definitions and the glossary](metrics-and-definitions.md): Find your organization's agreed definitions of metrics and business terms, make sure answers use them, and report an answer that looks wrong.
+- [Verified caveats and corrections in semantic models](semantic-annotations.md): How admins add a reviewed caveat or correction to a semantic model that another system owns, and what you see when one applies.
 - [Knowledge and memory](corporate-memory.md): How Agnes keeps your organization's shared knowledge, what the agent is given, how knowledge gets added, and how to keep a session out of it.
+- [Company decisions](company-decisions.md): How Agnes records the choices your organization has made, who may record one, and how a decision recorded in someone else's name waits for them to confirm it.
 - [Review the documents of a Collection](document-review.md): See which documents of a Collection may be wrong to answer from, and record what to do with each.
 
 ## Building with Agnes
@@ -97,6 +99,7 @@ The end-user and administrator documentation that ships inside every Agnes insta
 - [Admin guide: handing over a leaver's apps](admin-app-handover.md): See every app with its owner and sharing, find the apps a deactivated person still owns, and move them to someone else.
 - [Admin guide: serving your instance on your own domain](admin-custom-domain.md): How to move Agnes to an address on your organization's domain, what your DNS team and your operator each do, and what changes for your users.
 - [Admin guide: tables the auto-draft sweep cannot read](admin-semantic-drafter.md): Why the semantic auto-draft sweep skips some tables, and how to let it read them.
+- [Admin guide: link a dataset to its table](admin-semantic-dataset-links.md): What to do when a semantic model's dataset is not linked to a registered table, and how to link it.
 - [Build the ontology](ontology-builder.md): The six steps of the guided ontology builder, what each one costs, and what publishing changes.
 - [How the ontology helps search](ontology-search-map.md): How a saved ontology adds the other names of a thing to a document search, what the agent sees, and what it never changes.
 - [Admin guide: Default numbers on Home](admin-home-defaults.md): Make a number appear first on Home for everyone or for a group, without anyone pinning it.

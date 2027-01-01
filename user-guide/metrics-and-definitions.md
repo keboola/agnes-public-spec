@@ -186,7 +186,7 @@ You're usually the first person to notice when a number doesn't make sense, so i
 
   *(Technical example omitted from the public copy.)*
 
-This kind of reporting isn't available on every instance. If it's missing on yours, the agent or the CLI will tell you. Admins review these reports and fix the definition, the data or the documentation. Only the question is required, so report it even if you can't say exactly what's wrong. A concept that has no definition at all is exactly the kind of gap admins want to hear about. Where a semantic model is kept in another system, admins on some instances can also add a reviewed caveat or correction to it in Agnes, see Verified caveats and corrections in semantic models.
+This kind of reporting isn't available on every instance. If it's missing on yours, the agent or the CLI will tell you. Admins review these reports and fix the definition, the data or the documentation. Only the question is required, so report it even if you can't say exactly what's wrong. A concept that has no definition at all is exactly the kind of gap admins want to hear about. Where a semantic model is kept in another system, admins on some instances can also add a reviewed caveat or correction to it in Agnes, see [Verified caveats and corrections in semantic models](semantic-annotations.md).
 
 ### If you own a metric
 

@@ -121,10 +121,22 @@ included in that bundle. See [Keeping your access safe](connect-your-tools.md#ke
 `--json`; `--yes` does the same in a terminal and takes the default answer to
 every question. When a sign-in is needed, the browser flow still opens and waits
 up to `--login-timeout`. With `--no-browser` and no sign-in at all, it prints the
-link and waits for you to open it, also up to `--login-timeout`. If the saved
-sign-in has been rejected by the server, onboarding removes it and signs you in
-again the same way; with `--no-browser` it stops instead and the `auth` step is
-reported as failed.
+link and waits for you to open it, also up to `--login-timeout`.
+
+Onboarding uses the first sign-in that works, in this order: the sign-in saved
+for this server; the token file `~/.agnes/token` that the install guide writes,
+when nothing is saved for this server or when the saved sign-in was rejected and
+the file is newer than it, and never when its token is saved for another server;
+then a server setting, when that variable is set for the same server. When the file
+was not used, onboarding says so and leaves it; `agnes auth import-token` signs you in with its
+token instead. A rejected saved sign-in is removed. A token that works is saved as
+your sign-in, so the next command can use it. If nothing works, onboarding signs
+you in again in the browser; with `--no-browser` it stops instead and the `auth`
+step is reported as failed. It also stops at once, naming the file, when the
+token in `~/.agnes/token` was rejected and nothing else is saved, unless you run
+it in a terminal without `--no-browser`.
+`agnes pull --dry-run` changes nothing and prints how many tables a real pull
+would download, for example `Dry run: 2 of 5 table(s) would be downloaded; nothing was written.`
 `agnes onboard --telemetry` also turns on session telemetry after sign-in.
 
 Afterwards, restart Claude Code in the workspace folder. Your plugins, hooks

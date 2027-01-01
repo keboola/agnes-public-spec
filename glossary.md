@@ -528,7 +528,7 @@ The words Agnes uses in its pages, commands and documentation, with what each me
 
 **Private Conversation**: A conversation whose only reader is one person and whose output reaches only them, such as their own chat or Slack direct message. Only private conversations receive the person's memory notes.
 
-**Private Session**: A chat session no other person can join, drive or receive results from, made private by a read only its starter may see. It never becomes shared again.
+**Private Session**: A chat session no other person can join, drive or receive results from, made private by a read only its starter may see, or by text an agent brings into it from the starter's own notes. It never becomes shared again.
 
 **Protected account**: A Super admin, or anyone holding transcript, audit log or full data access. Only a Super admin may reset its password, deactivate or delete it, or act as it.
 

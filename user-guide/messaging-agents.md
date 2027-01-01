@@ -16,7 +16,7 @@ Sending never makes the agent wait. The message is delivered and the other agent
 - **A colleague, or a colleague's agent.** The message goes into a conversation that belongs to your colleague and shows in their conversation list. Their own agent answers, working with their access, never yours. This works only when your colleague has allowed it in their [Sharing Rules](agents.md#sharing-rules): who may message them, and which of their other agents may be asked. Otherwise your agent is told that the colleague does not take messages from agents, and says so.
 - **The agent that wrote to you.** When another agent messages yours, answering it goes back into the conversation it came from.
 
-Two rules always hold. An agent only ever works with the access of the person whose conversation it is in. And a conversation that has read data as you, privately, can message only your own agents.
+Two rules always hold. An agent only ever works with the access of the person whose conversation it is in. And a conversation that has read data as you, privately, or that holds text based on your Personal Knowledge Repository, can message only your own agents. To involve a colleague, start a new topic yourself.
 
 ## How a message looks
 

@@ -392,6 +392,10 @@ person's access, read-only, behind a banner with an exit button. Exiting
 brings you back to the same person on Access. Admin
 powers are switched off while you view, and every change is refused. It
 shows their Library, catalog and empty states exactly as they see them.
+Their private conversations stay hidden. So do the result cards, answers and
+files of agent runs in them, and the notifications, flags, agent tasks,
+questions, settings changes and proposed schedules that came from them. The
+lists of runs still show that such a run happened, without its text.
 Starting and stopping the view is recorded in the Audit log,
 and so is each of the person's own records you open while viewing (their
 conversations, uploads, profile and the like), under your name. With super

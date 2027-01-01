@@ -1028,6 +1028,13 @@ and `agent_ask` marks it retryable. Try again after that wait, a few times, doub
 each time; a slot frees about a minute after another run finishes. If it keeps happening,
 ask your admin to check the server's sandbox limit and memory.
 
+**Runs over your conversation limit are not started.** Your chats and your agents' runs
+count together towards the number of conversations you may have working at the same time.
+A run that starts when you are at that limit is not sent to the agent and is recorded as
+failed with the code `concurrency_cap`; a call to the agent API answers `429`. Run it again
+when one of your conversations finishes. A workflow step waits for a free place instead, and
+a routine that watches for a change tries again by itself.
+
 **Runs that end without a usable answer fail.** When the model provider's content
 filter blocks an agent's final reply, or the run ends with an empty final reply (also
 after it posted progress and used tools), the run is recorded as failed with the code
