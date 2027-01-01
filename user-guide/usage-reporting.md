@@ -195,3 +195,33 @@ but they never make anyone an active person, because a client can say
 anything; only calls the server saw itself do.
 
 If the instance has reporting off, the bridge's reports are discarded.
+
+### When the agnes program updates itself
+
+When the `agnes` program on your computer installs a new version of itself, or
+tries to and fails, it tells your instance how that ended: whether the new
+version was installed, the version before and after, whether each was the
+Python or the native program, your platform (for example `darwin-arm64`), how
+many attempts in a row have failed and, for a failure, a short reason from a
+fixed list: the download, uv missing, the install, the new version failing its
+check, a folder it may not write to, Windows application control, the swap
+taking too long, or other. It never sends an error message, a file path or the
+name of your computer.
+
+Only attempts that changed the program, or tried to, are reported. "Already up
+to date", an instance it could not reach, a copy installed from source and an
+update that waited for another one to finish are not. If the report cannot be
+sent right away, `agnes` keeps the newest one and sends it the next time
+`agnes update` or `agnes self-upgrade` runs. It goes only to the instance you
+are signed in to.
+
+An admin watching a new version roll out finds these as an instance setting events
+(section `system`) in the export:
+
+```bash
+agnes admin product-events export --since 2027-01-01
+```
+
+Each event's `outcome` is `installed` or `failed`, and a failed one names its
+`reason`. Many failures with the same reason for one version are the sign to
+stop offering it.
