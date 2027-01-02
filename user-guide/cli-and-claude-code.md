@@ -466,7 +466,12 @@ automatically when a Claude Code session starts or ends in that folder:
   the Go program or uv refuses it for your system. On macOS older than 12 the
   CLI stays Python. If the admin turns the switch
   off again, the next update puts the Python CLI back. A CLI installed before
-  this existed needs two updates to get there. Over plain `http://` to another computer it never
+  this existed needs two updates to get there. An app that was already open
+  before the first of them, such as Claude Code or Codex, holds the change back
+  until you quit it completely and open it again, because its tools would stop
+  working. `agnes update` and `agnes self-upgrade` name the app to quit; after a
+  day of waiting, the next `agnes` command or Claude at session start reminds
+  you, at most once a day. Everything keeps working while it waits. Over plain `http://` to another computer it never
   updates itself; reinstall it from Home, or use the server's https address. `agnes --version` says `agnes-next`
   for the Go program and `agnes` for the Python CLI.
 - **Also at session start,** Agnes checks how the last updates went. If

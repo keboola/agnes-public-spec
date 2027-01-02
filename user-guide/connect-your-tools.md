@@ -48,6 +48,10 @@ Check the client's activity for an Agnes document search and read, then open the
 
 Native skill support depends on the client, plan, model, and organization policy. Check [Claude's published availability](https://claude.com/changelog/mcp-servers-now-deliver-skills) and the [Claude Code requirements](https://code.claude.com/docs/en/mcp#where-mcp-skills-are-supported). With other clients, an explicit request to use Agnes still works when the connector's document tools are available. See [Skills and plugins](skills-and-plugins.md) for approval and stack requirements.
 
+## Connect a team agent
+
+For your own assistant, keep **Myself** selected. For a team agent that already uses Agent Rooms, add the Agnes server address ending in the REST API as a second server. An admin chooses the service account during browser sign-in. The agent can read and change what that account can. Room access stays separate.
+
 ## Tools that can't do the browser sign-in
 
 Some clients or locked-down setups can't finish a browser sign-in. For those,

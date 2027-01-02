@@ -57,6 +57,7 @@ Each writer only manages its own memberships, so a sync never removes admin-adde
 - A token's **surface** narrows authority: a workspace or connector token behaves like the person's own analyst view (no admin reach, filtered by row policies even for admins); an unknown surface fails closed to the narrow one.
 - **Service accounts** for automations hold their own grants and tokens, can never sign in interactively, and can never be added to the Admin group.
 - A service account's token can be set up by an admin for one named person to create from their own sign-in (a **token pickup**, in preview): the admin decides what it may do, how long it lasts and until when the person may renew it, the value is shown only to that person, once, and no token outlives the renewal date.
+- An authorized admin can connect an MCP assistant through browser sign-in using a service account. The connection follows the account's current permissions, survives the admin leaving and can be revoked from the account's token list.
 - Durable credentials can only be minted from an interactive session.
 
 ### Row and column access policies

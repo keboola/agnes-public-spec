@@ -215,6 +215,10 @@ sent right away, `agnes` keeps the newest one and sends it the next time
 `agnes update` or `agnes self-upgrade` runs. It goes only to the instance you
 are signed in to.
 
+When the native program is ready but waits until you quit an app that was open
+before it, `agnes` reports that too, at most once a day, with how many hours it
+has waited. It does not say which app.
+
 An admin watching a new version roll out finds these as an instance setting events
 (section `system`) in the export:
 
@@ -222,6 +226,7 @@ An admin watching a new version roll out finds these as an instance setting even
 agnes admin product-events export --since 2027-01-01
 ```
 
-Each event's `outcome` is `installed` or `failed`, and a failed one names its
-`reason`. Many failures with the same reason for one version are the sign to
+Each event's `outcome` is `installed`, `failed` or `waiting`. A failed one names its
+`reason`, and a waiting one has `waiting_hours`: someone who waits for days
+needs to quit and reopen the app that has Agnes open. Many failures with the same reason for one version are the sign to
 stop offering it.

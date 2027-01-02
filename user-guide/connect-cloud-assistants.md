@@ -19,6 +19,8 @@ already have added Agnes for the whole workspace. If it isn't there, the
 Claude.ai and Claude Desktop guides have a **Copy request for your admin**
 button with a ready-made message you can send.
 
+For a shared assistant that supports browser sign-in, use a team-managed connector if the vendor offers one. Ask an admin to choose the service account on the sign-in page. The connection survives the admin leaving Agnes, but the vendor may remove a connector owned by that person.
+
 ## Microsoft 365 Copilot
 
 There is nothing to install and no connector URL to copy. Your Microsoft 365

@@ -57,7 +57,9 @@ installed there goes back to it. A CLI from an older release first updates to
 the current Python CLI and moves to the Go program at the update after that, so
 that Claude Code or another app that has Agnes open keeps working through the
 change. If such an app was already open before that first update, the move waits
-until the app is closed.
+until the app is closed. Agnes tells the person which app to quit, and
+[the update reports](usage-reporting.md) show you who is waiting and
+for how long.
 
 `go_client_in_chat` (off by default) does the same for chats that run on a
 person's Computer: the commands the assistant runs and its local tools use the
