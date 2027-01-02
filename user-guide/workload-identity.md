@@ -53,11 +53,40 @@ Nothing rotates on its own. To replace the key, in this order:
 1. **Publish next key.** The new key appears in the key set but does not sign yet.
 2. Give the new key set to every outside system that trusts the issuer. Take it from **Download key
    set**, not from the public address, which can lag by five minutes.
-3. **Sign with this key** on the new key. Tokens are signed with it from now on.
-4. **Retire** the old key, then give the key set to the outside systems once more. A system that
+3. **Check with Google** on the new key, or run `agnes admin workload-identity key check <key id>`.
+   For each hosted app that reads BigQuery through the issuer, the server signs a trial token for the
+   app with the new key and asks Google's token exchange whether it accepts it. Nothing changes, and
+   no Google service account token is created. Each app gets one of four results:
+   - **accepted**: Google accepts the new key for this app.
+   - **refused**: Google accepts the current key but not the new one, so switching would refuse this
+     app. Usually Google does not have the new key set yet.
+   - **refused with the current key too**: Google refuses this app today for another reason, such as
+     a missing grant. It does not hold up the switch.
+   - **not checked**: Google could not be reached or did not answer within the time limit.
+
+   The command exits 1 when the key cannot sign yet, so a script can stop there.
+4. **Sign with this key** on the new key. The server runs the same check first and switches only
+   when no app is refused or not checked; otherwise it changes nothing and lists the apps. Tokens are
+   signed with the new key from the moment the switch succeeds.
+5. **Retire** the old key, then give the key set to the outside systems once more. A system that
    holds an uploaded copy trusts the old key until it has the key set without it.
 
 Until you retire the old key you can go back by choosing **Sign with this key** on it.
+
+### When the switch is refused
+
+A refused switch changes nothing and lists the apps under the keys. For an app shown as refused,
+Google does not have the new key yet: give Google the key set from **Download key set** and try again
+after a few minutes. An app shown as not checked means Google could not be reached; the switch is
+refused then as well.
+
+If someone else switched the signing key while your switch was being checked, your switch is refused
+too, since it was checked against a key that no longer signs. Try again.
+
+**Sign with this key anyway**, next to that list (or
+`agnes admin workload-identity key switch <key id> --force`), switches without asking Google. Use it only when the current key must stop signing at once, for
+example because it leaked: the apps Google does not accept the new key for are refused until Google
+has the key set. The audit log records that the switch was forced.
 
 ### A signing key that cannot be read
 

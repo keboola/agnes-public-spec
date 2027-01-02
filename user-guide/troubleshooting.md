@@ -138,6 +138,10 @@ update has to wait, the status line says so, for example
 retried at the next session start. To install it now, quit Claude, run
 `agnes update` in a terminal and start Claude again. `agnes mcp` servers left
 over from sessions that already closed are stopped by the update itself.
+The Go program waits for the `agnes` command that started its update,
+renames its own running an instance setting aside, puts a copy back under its name so
+`agnes` keeps working, and retries for a while when a file is still in use; if it stays in use, the previous `agnes` is kept and the
+update is tried again at the next session.
 
 ## The CLI is too old to upgrade itself
 

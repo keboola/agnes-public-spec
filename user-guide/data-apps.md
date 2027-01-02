@@ -1613,10 +1613,10 @@ reach an app, so rename it and list the new prefix:
 *(Technical example omitted from the public copy.)*
 
 In **Settings → Cookies** add one line, `myapp_`. Flask then gets its session back on every
-request. When the app is opened under `/apps/<name>/` on the main address (the preview in the
-chat, for example) a cookie whose `Path` points outside `/apps/<name>/` is dropped, so also set
-`app.config["SESSION_COOKIE_PATH"] = "/apps/<name>/"`; on the app's own address this is not
-needed.
+request. On an instance where apps have no address of their own, the preview in the chat opens the
+app under `/apps/<name>/` on the main address, and a cookie whose `Path` points outside
+`/apps/<name>/` is dropped. There also set `app.config["SESSION_COOKIE_PATH"] = "/apps/<name>/"`.
+On the app's own address this is not needed, and a path set this way works there too.
 
 ### Example: Streamlit
 

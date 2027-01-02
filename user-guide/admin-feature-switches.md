@@ -50,6 +50,23 @@ stop a bad release at once: at its next update every installed Go program goes
 back to the Python CLI, and sign-in, settings and workspaces stay as they
 are.
 
+`go_client_systems` chooses which systems get it: `mac`, `mac_and_linux` (the
+default) or `all`, which adds Windows. Start with Macs and widen it step by
+step. People on a system left out keep the Python CLI, and a Go program already
+installed there goes back to it. A CLI from an older release first updates to
+the current Python CLI and moves to the Go program at the update after that, so
+that Claude Code or another app that has Agnes open keeps working through the
+change. If such an app was already open before that first update, the move waits
+until the app is closed.
+
+`go_client_in_chat` (off by default) does the same for chats that run on a
+person's Computer: the commands the assistant runs and its local tools use the
+Go client, so they start faster. The Computer downloads it once per release, in
+the background, and the chat uses the Python client until it is there. Turn it
+off to put new chat sessions back on the Python client; a session that is
+already running keeps the client it started with. Chats in a sandbox container
+always use the Python client.
+
 ## From the CLI (technical)
 
 ```bash

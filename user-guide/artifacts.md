@@ -318,6 +318,9 @@ Editor can click a short piece of plain text, type the new words and press **Ent
 ask Agnes to change them instead. Selecting text on an HTML page also offers
 **Rewrite**, **Shorten** and **Make formal**.
 
+Click words with an unpublished change to see **Undo this change**. Keep typing to go on writing
+where you clicked, or press **Tab** and **Enter** to undo.
+
 An artifact you have unpublished changes in also shows the status
 **Unpublished changes** in the list, to you only; nobody else sees it, and it
 goes away when you publish or discard the working copy.

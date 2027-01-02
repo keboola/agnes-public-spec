@@ -566,7 +566,7 @@ every one of them:
   people who can read every SharePoint document those conversations used. A
   proposal still applies automatically under `approval_policy: auto`, but only
   once Agnes knows which documents its conversations used; until then it
-  waits for a domain owner. Items that already existed when Agnes began
+  waits for an admin with full access. Items that already existed when Agnes began
   recording which documents a conversation used are delivered without this
   check;
 - an **agent memory note** written in a conversation that used SharePoint
@@ -578,6 +578,11 @@ every one of them:
   memory notes add`), are delivered as before, like tables. Agnes cannot see which
   SharePoint documents such a session read, so this content is not checked
   against document permissions;
+- **Memory review** shows a domain owner that a proposal or an item exists,
+  but hides its title, wording, evidence and checks when it comes from a
+  document they cannot open or that changed since, or when Agnes cannot
+  tell which documents a proposal comes from. An admin with full access
+  decides it, or someone who can open the documents;
 - **`agnes pull`** ships knowledge packages without SharePoint content. A
   package built before the switch is refused (`sharepoint_package_withdrawn`)
   until the next packaging run rebuilds it, and `agnes pull` removes the old
@@ -594,10 +599,8 @@ each person's SharePoint permissions in every case:
 - an agent's triggers and schedules run with the agent owner's access;
 - a chat that continues after a person lost access still has its earlier
   answers;
-- memory review shows domain owners and admins the text of proposals and items
-  without the document check, and a proposal that contradicts existing items
-  copies their text into a decision request for the domain's owners and
-  voters;
+- a memory proposal that contradicts existing items copies their text into a
+  decision request for the domain's owners and voters;
 - a chat file saved to the Library and a file published as an artifact are
   new content with their own access: whoever saves or publishes the copy
   decides who can read it;

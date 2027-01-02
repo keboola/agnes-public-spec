@@ -460,7 +460,11 @@ automatically when a Claude Code session starts or ends in that folder:
   the `go_client_downloads` feature switch, your next `agnes self-upgrade`
   (or the update at session start) replaces the Python CLI by the Go program
   under the same name `agnes`; sign-in, settings and workspaces stay. If it
-  does not start, the Python CLI you had stays. If the admin turns the switch
+  does not start, the Python CLI you had stays, and the automatic update does
+  not download that Go build again; it keeps installing newer Python versions
+  until the server offers another Go build. The same holds when Windows blocks
+  the Go program or uv refuses it for your system. On macOS older than 12 the
+  CLI stays Python. If the admin turns the switch
   off again, the next update puts the Python CLI back. A CLI installed before
   this existed needs two updates to get there. Over plain `http://` to another computer it never
   updates itself; reinstall it from Home, or use the server's https address. `agnes --version` says `agnes-next`

@@ -133,8 +133,10 @@ Open New semantic model to build a model with the agent. Describe what the model
 
 A model cannot be named `new`, because New semantic model is the page for building one; saving a model with that name is refused, so give it another name.
 
+If another model already has the name you chose, nothing is saved yet: you are asked whether to replace that model or go back and choose another name. If you do not have access to that model, you can only choose another name. A model that a source syncs cannot be replaced here at all. When a hand-made model is replaced, on this page, from the terminal or by an agent, Agnes keeps the document it had, the latest 50 per model (on an instance that stores its data in Postgres). An admin finds them under **Earlier versions** on the model's page, where each one's document can be read and brought back with **Restore**; the version it replaces is kept too. In a terminal, `agnes admin ontology versions <model>` lists them and `agnes admin ontology restore <model> <number>` brings one back.
+
 - **Admins publish.** **Publish** makes the model live at once. Right after it is published, **Link to a Data Package** attaches the model to a package, so everyone who gets that package also gets the model's definitions.
-- **Everyone else submits for review.** **Submit for review** files the model in the review queue, and an admin publishes it. When the review queue is turned off on your instance, the page says so and you can ask an admin to author the model for you.
+- **Everyone else submits for review.** **Submit for review** files the model in the review queue, and an admin publishes it. The admin sees a warning when the proposal replaces a live model. When the review queue is turned off on your instance, the page says so and you can ask an admin to author the model for you.
 
 If you leave the page with an unsaved draft, Agnes asks before discarding it.
 
